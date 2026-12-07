@@ -1,0 +1,11 @@
+/* The redesign's rationale shares the existing numbered annotation component.
+   These additions do not restyle the original critique. */
+:root .ux-pin.improvement {
+  --pin-accent: #627d6d;
+  --pin-tint: #f5f5f6;
+  --pin-border: #d9dadd;
+}
+:root .ux-pin.improvement .ux-severity-chip { background: #edf1ee; color: #506d5a; }
+:root .redesign-annotation-legend .annotation-severity-dot { background: #627d6d; }
+:root .redesign-annotation-legend .annotation-legend-title { color: #65656b; }
+:root .annotation-layer.redesign-language-annotations { z-index: 90; }

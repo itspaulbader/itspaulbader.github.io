@@ -1,0 +1,5 @@
+{
+  "site": "https://bershka-kiosk.paulbader.chatgpt.site/",
+  "commit": "ab5bbee73647979f30c25ff97bb5c4496af8669c",
+  "note": "Complete kiosk runtime imported into this portfolio. Editable source is in modules/bershka; public/prototypes/bershka is generated. External Site authentication is not part of the runtime."
+}

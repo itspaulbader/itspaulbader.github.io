@@ -1,0 +1,58 @@
+/* Portfolio-only presentation. Keep the original kiosk styles isolated. */
+html:has(body[data-embed="true"]), body[data-embed="true"] { overflow: hidden; }
+.portfolio-return { display: none; }
+body[data-embed="false"] .portfolio-return {
+  display: block;
+  align-self: flex-start;
+  margin: 0 auto 8px;
+  width: min(1024px, 100%);
+  color: #5e5e58;
+  font: 400 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-decoration: none;
+}
+.portfolio-return:hover { color: #111; text-decoration: underline; text-underline-offset: 4px; }
+.portfolio-return:focus-visible { outline: 2px solid #6f897e; outline-offset: 5px; }
+/* Keep layout geometry for the bridge, while rendering readable notes in the parent. */
+.portfolio-annotations #annotation-layer { visibility:hidden; pointer-events:none; }
+/* The embed viewport ends exactly at the kiosk's outer black bezel. */
+:root body[data-embed="true"] { width:100%; min-height:0; gap:0; padding:0; background:transparent; }
+:root body[data-embed="true"] .viewer-stage { width:100%; max-width:none; margin:0; }
+:root body[data-embed="true"] .kiosk-frame { box-shadow:none; }
+
+.portfolio-demo-tap{position:fixed;z-index:9999;width:26px;height:26px;border:2px solid #fff;border-radius:50%;background:#25252566;box-shadow:0 0 0 1px #0005;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(1.5);transition:opacity .2s,transform .65s}
+.portfolio-demo-tap.visible{opacity:1;transform:translate(-50%,-50%) scale(.8)}
+
+/* Transparent document corners; the bezel is the sole outer edge. */
+html:has(body[data-embed="true"]) { background:transparent !important; }
+:root body[data-embed="true"] .viewer-stage { overflow:hidden; border-radius:1.5625% / 2.6667%; background:#111; }
+
+:root .ux-pin { --pin-accent:#ff4055; --pin-tint:#ffffffdf; --pin-border:#ffffffa6; }
+:root .ux-pin.warning { --pin-accent:#ffad00; }
+:root .ux-pin.minor { --pin-accent:#737373; }
+:root .ux-pin.improvement { --pin-accent:#00cb78; }
+:root .ux-pin-button { background:#ffffffda; border:1px solid #ffffffb3; backdrop-filter:blur(24px) saturate(1.35); box-shadow:0 4px 16px #14182026,inset 0 1px 0 #fff; }
+:root .ux-pin-button::before { width:8px;height:8px;right:0;bottom:0;background:var(--pin-accent);box-shadow:0 0 0 2px #fff; }
+:root .ux-popover { background:#fffffff0;backdrop-filter:blur(24px) saturate(1.35);border:1px solid #ffffffab;box-shadow:0 10px 35px #12182026; }
+:root .ux-pin.improvement .ux-severity-chip { background:#e2fff0;color:#007344; }
+:root .annotation-severity-dot { background:#ff4055; }
+:root .annotation-severity-dot.medium { background:#ffad00; }
+:root .annotation-severity-dot.low { background:#737373; }
+:root .redesign-annotation-legend .annotation-severity-dot { background:#00cb78; }
+
+/* Keep the fixed tablet canvas faithful when Safari embeds it at phone width.
+   iOS text inflation otherwise enlarges legal copy independently of the keyboard. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+.portfolio-card-tap{position:fixed;z-index:10000;width:16px;height:16px;border:1.5px solid #66686f;border-radius:50%;background:#6e6e7324;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+.portfolio-card-tap.tapping{animation:card-tap .9s ease-out both}
+@keyframes card-tap{0%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}20%{opacity:1;transform:translate(-50%,-50%) scale(.7)}40%{opacity:.9;transform:translate(-50%,-50%) scale(.85)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.portfolio-card-tap{display:none}}
+
+/* Two severity levels throughout the case and full prototype. */
+:root .ux-pin{--pin-accent:#ef4444;}
+:root .ux-pin.warning,:root .ux-pin.minor,:root .ux-pin.improvement{--pin-accent:#f59e0b;}
+:root .annotation-severity-dot{background:#ef4444;}
+:root .annotation-severity-dot.medium,:root .redesign-annotation-legend .annotation-severity-dot{background:#f59e0b;}
+
+:root .redesign-annotation-legend .annotation-severity-dot:not(.medium){background:#ef4444;}
+

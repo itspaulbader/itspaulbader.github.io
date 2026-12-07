@@ -1,0 +1,2 @@
+sheer-profile.webp: UI capture from Paul Bader’s Sheer Profile prototype, https://sheer-profile-prototype.paulbader.chatgpt.site, captured 23 October 2026. Prototype viewer toolbar removed.
+grundfos-guide.webp: Optimized copy of the existing portfolio asset /images/grundfos-hero.png.
