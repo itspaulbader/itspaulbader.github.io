@@ -1,0 +1,13 @@
+/* Layer order: Tailwind, then the legacy Bershka/homepage internals. Unlayered system CSS beats all of them. */
+@layer theme, base, components, utilities, legacy;
+
+@import 'tailwindcss' theme(static);
+@import '../styles/tokens.css';
+@import '../styles/base.css';
+@import '../styles/legacy/home-objects.css';
+@import '../styles/legacy/bershka.css';
+@import '../styles/system.css';
+@import '../styles/bershka.css';
+@import '../styles/pages.css';
+
+@custom-variant dark (&:where(html[data-theme='night'], html[data-theme='night'] *));

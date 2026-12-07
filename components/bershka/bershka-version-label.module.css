@@ -1,0 +1,13 @@
+.label {
+  display: inline-block;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.label[data-view='after'] {
+  color: var(--accent-foreground);
+}

@@ -1,0 +1,88 @@
+.slide.slide { flex: 0 0 min(884px, calc(100vw - 52px)); padding-left: 20px }
+.frame { container-type: inline-size; width: 100% }
+.card {
+  --plate: url('/images/bershka-friction/station.webp');
+  --phone: url('/images/bershka-friction/station-mobile.webp');
+  position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 3/2;
+  border-radius: 28px; color: #201c17; background: #ded0bb var(--plate) center bottom / cover no-repeat;
+}
+.card:is([data-story=start],[data-story=tags]) {
+  --plate: url('/images/bershka-friction/reader.webp'); --phone: url('/images/bershka-friction/reader-mobile.webp');
+}
+.card[data-story=tax] {
+  --plate: url('/images/bershka-friction/passport.webp'); --phone: url('/images/bershka-friction/passport-mobile.webp');
+}
+.copy { position: absolute; z-index: 3; top: 5%; left: 5%; right: 4%; line-height: 1.2; color: #201c17 }
+.copy > span { display: block; font-size: 14px; font-weight: 550; margin-bottom: .5em }
+.card .copy h3 { margin: 0; color: inherit; font-family: inherit; font-size: 28px; line-height: 1.14; font-weight: 600; max-width: 29ch; text-wrap: balance; letter-spacing: -.025em }
+.device { position: absolute; isolation: isolate; inset-inline: 0; margin-inline: auto; bottom: 18%; width: 44% }
+.device::after { content: ''; position: absolute; z-index: -1; left: 28%; width: 50%; height: 3%; bottom: -.6%; background: #412a1660; border-radius: 100%; filter: blur(3px) }
+.bezel { position: relative; z-index: 1; padding: 3.4% 3.4% 4%; border-radius: 6% / 9%; overflow: hidden; background: linear-gradient(150deg,#111,#161616 65%,#202020); box-shadow: inset 0 1px 1px #ffffff25,inset 0 -1px 0 #ffffff30,0 1px 0 #050505,0 8px 14px -10px #0009 }
+.display { position: relative; aspect-ratio: 1024/600; background: #111; overflow: hidden; border-radius: 1.5625% / 2.6667%; clip-path: inset(0 round 1.5625% / 2.6667%) }
+.display iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent }
+.display iframe[hidden] { display: none }
+.support { display: block; position: relative; width: 44%; height: auto; margin: -.3% auto 0; pointer-events: none }
+.garment { position: absolute; z-index: 2; pointer-events: none; width: 28%; transform-origin: 50% 95%; filter: drop-shadow(0 2px 2px #24160748) }
+.reaction {
+  --size: clamp(32px, 6cqw, 50px);
+  position: absolute; z-index: 2; right: calc(var(--size)*-.28); top: calc(var(--size)*-.26);
+  width: var(--size); aspect-ratio: 1; display: grid; place-items: center; border-radius: 32%;
+  color: #272522; background: white; border: 1px solid #d4d4d4; box-shadow: 0 4px 12px #0002;
+  font-size: calc(var(--size)*.5); font-weight: 600; pointer-events: none; opacity: 0; transform: translateY(5px) scale(.7);
+  transform-origin: 36% 100%; transition: opacity .14s ease,transform .25s cubic-bezier(.2,.9,.3,1.18);
+}
+.reaction::after { content: ''; position: absolute; bottom: -9%; left: 28%; width: 20%; aspect-ratio: 1; transform: rotate(45deg); background: inherit; border: solid #d4d4d4; border-width: 0 1px 1px 0 }
+.reaction svg { width: 53%; height: 53%; stroke-width: 2.5 }
+.reaction:not([data-state=""]) { opacity: 1; transform: none }
+.reaction[data-state=up] { color: #15803d }
+.reaction[data-state=down] { color: #e11d48 }
+.exit { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .22s ease }
+.gates { position: absolute; height: 100%; aspect-ratio: 3/2; left: 50%; transform: translateX(-50%); background: #e6d6c4 }
+.gates img { width: 100%; height: 100%; object-fit: cover }
+.gates::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom,#f5eee4da,#f5eee466 22%,transparent 42%) }
+.gates i { position: absolute; top: 30.25%; left: 37.9%; width: 6%; aspect-ratio: 1; transform: translate(-50%,-50%); opacity: var(--alarm,0); background: radial-gradient(ellipse,#ff4138aa,#e52c2838 40%,transparent 70%) }
+.gates i + i { left: 61.8% }
+.card[data-exit=true] .exit { opacity: 1 }
+.card[data-exit=true] :is(.device,.garment) { visibility: hidden }
+.footer { position: absolute; z-index: 3; bottom: 2%; inset-inline: 5%; border-radius: 16px; padding: 7px 14px 3px; background: #fffcf5ed; color: #241c16 }
+.caption { font-size: 13px; font-weight: 500; line-height: 1.3 }
+/* The first row is the centerline shared by both tracks and the playback icon. */
+.playback {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 44px;
+  grid-template-rows: 3px auto;
+  gap: 4px 12px;
+  align-content: center;
+  min-height: 36px;
+}
+.phase, .pause { border: 0; background: transparent; color: inherit; cursor: pointer }
+.phase { display: grid; grid-row: 1 / span 2; grid-template-rows: subgrid; position: relative; padding: 0; text-align: left; font-size: 12px; font-weight: 500; line-height: 1.2 }
+.phase { color: var(--color-neutral-950) }
+.phase[data-view=after] .phaseLabel { color: var(--color-blue-700) }
+.phase::after { content: ''; position: absolute; inset: -7px 0 }
+.phase[aria-pressed=true] { font-weight: 600 }
+.track { display: block; height: 3px; background: #c9c2b9; border-radius: 4px; overflow: hidden }
+.track i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: currentColor }
+.pause { grid-area: 1 / 3; align-self: center; height: 44px; padding: 0; display: grid; place-items: center }
+.pause::before { content: ''; grid-area: 1/1; width: 28px; aspect-ratio: 1; border-radius: 50%; background: #e7e2da }
+.pause svg { grid-area: 1/1; width: 14px; height: 14px; color: #342c26; fill: currentColor; stroke-width: 2 }
+.pause:focus-visible, .phase:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+@media (max-width: 700px) {
+  .slide.slide { flex-basis: calc(100vw - 28px); padding-left: 14px }
+}
+@container (max-width: 600px) {
+  .card { aspect-ratio: 1122/1192; background: #ded0bb var(--phone) center bottom / 100% auto no-repeat; border-radius: 24px }
+  .copy { top: 4.5%; inset-inline: 6% }
+  .card .copy h3 { font-size: clamp(22px, 6.5cqw, 31px) }
+  .device { width: 61%; bottom: 22.5cqw }
+  .garment { width: 39% }
+  .footer { inset-inline: 4% }
+  .playback { min-height: 40px }
+}
+@container (max-width: 343px) {
+  .card { aspect-ratio: 1122/1288 }
+  .card:is([data-story=tax],[data-story=tags]) { aspect-ratio: 1122/1360 }
+  .footer { bottom: 1.5%; padding: 4px 10px 2px }
+  .playback { min-height: 36px }
+}
+@media (prefers-reduced-motion: reduce) { .reaction, .exit { transition: none } }

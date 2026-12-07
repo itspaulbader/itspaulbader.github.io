@@ -1,0 +1,18 @@
+import { Rail } from './rail';
+import { Section, SectionHead } from './section';
+import { MediaImage } from '@/components/media-image';
+
+export type Highlight = { title: string; image: string; alt: string; tone?: 'light' | 'dark'; focusMobile?: string; copyWidth?: string };
+
+/** "Get the highlights." The same rail of image cards on every case study. */
+export function Highlights({ items }: { items: Highlight[] }) {
+  return <Section id="highlights" className="highlights" labelledBy="highlights-title">
+    <div className="container"><SectionHead id="highlights-title" title="Get the highlights."/></div>
+    <Rail label="Highlights" autoplayMs={5500} slideClassName="highlight-slide" items={items.map(item =>
+      <article className={`highlight-card${item.tone === 'dark' ? ' highlight-card--dark' : ''}`}
+        style={{ ...(item.focusMobile ? { '--focus-mobile': item.focusMobile } : {}), ...(item.copyWidth ? { '--copy-width': item.copyWidth } : {}) } as React.CSSProperties}>
+        <MediaImage src={item.image} alt={item.alt} loading="lazy" width={1536} height={1024}/>
+        <h3>{item.title}</h3>
+      </article>)}/>
+  </Section>;
+}

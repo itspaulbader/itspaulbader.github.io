@@ -1,0 +1,95 @@
+/* Reset and element defaults. Lives in the `base` layer so every component class wins over it. */
+@layer base {
+  @font-face {
+    font-family: Inter;
+    src: url('/inter.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  :root {
+    /* Aliases kept for the Bershka and homepage object components, which were authored against these names. */
+    --paper: var(--c-bg);
+    --ink: var(--c-ink);
+    --muted: var(--c-muted);
+    --radius-intro-card: 32px;
+    --radius-intro-inset: 26px;
+    --radius-project-cover: var(--r-lg);
+    --radius-highlight-card: var(--r-xl);
+    --radius-demo-card: var(--r-xl);
+    --surface-inset: var(--c-surface-2);
+    --surface-placeholder: #dedfe2;
+    --control-surface: #e8e9ec;
+    --control-border: #dedfe3;
+    --control-ink: #62656d;
+    --control-selected: #fff;
+    --control-selected-ink: var(--c-ink);
+    --control-shadow: 0 1px 5px #0000000d;
+  }
+  html[data-theme='night'] {
+    --surface-placeholder: #36383e;
+    --control-surface: #292b30;
+    --control-border: #41434a;
+    --control-ink: #b4b5bb;
+    --control-selected: #484b53;
+    --control-shadow: 0 1px 5px #0003;
+  }
+  @media (max-width: 760px) {
+    :root { --radius-intro-card: 30px; --radius-intro-inset: 24px; }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    overscroll-behavior-x: none;
+  }
+  body { margin: 0; overflow-x: clip; }
+
+  h1, h2, h3, h4, p, figure, blockquote, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; }
+  h1, h2, h3, h4 { font-weight: var(--fw-title); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img, svg, video, iframe { display: block; max-width: 100%; }
+  img { height: auto; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:disabled { cursor: default; }
+  input, select, textarea { font: inherit; }
+
+  ::selection { background: #dbdce0; }
+  html[data-theme='night'] ::selection { background: #53505f; color: #fff; }
+
+  :where(a, button, [tabindex], summary):focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 4px;
+  }
+  section[tabindex='-1']:focus { outline: none; }
+
+  /* Image loading states used by <MediaImage>. */
+  img[data-media-state='loading'] {
+    color: transparent;
+    background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 0.44) 45%, transparent 65%) 0 0 / 220% 100% #e7e8ea;
+    animation: media-shimmer 1.8s ease-in-out infinite;
+  }
+  img[data-media-state='ready'] { animation: media-reveal 0.3s ease-out both; }
+  img[data-media-state='error'] { background: #e7e8ea; }
+  html[data-theme='night'] img[data-media-state='loading'] { background-color: #303237; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@keyframes media-shimmer { from { background-position: 180% 0; } to { background-position: -40% 0; } }
+@keyframes media-reveal { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,41 @@
+/*
+  Bershka harmonisation. The checkout visuals live untouched in legacy/bershka.css;
+  this file only aligns their headings, spacing and widths with the shared system.
+*/
+
+/* Section shells: the system owns padding, width and background. */
+.ec-bershka .section.bj-finish-group,
+.ec-bershka .section.bf-map,
+.ec-bershka .section.bj-issues,
+.ec-bershka .section.bs-summary { padding-inline: 0; margin: 0; border-radius: 0; }
+.ec-bershka .section.bj-finish-group:not(.section--band),
+.ec-bershka .section.bf-map,
+.ec-bershka .section.bj-issues { background: transparent; }
+.ec-bershka .section--band.bj-finish-group,
+.ec-bershka .section--band.bs-summary { background: var(--c-band); }
+.ec-bershka .bj-finish-comparison { width: var(--container); margin-inline: auto; }
+
+/* Account scene keeps its store backdrop, but uses the shared head. */
+.ec-bershka .section.bj-account-scene { display: block; padding-inline: 0; }
+.ec-bershka .bj-account-content { display: grid; justify-items: center; }
+.ec-bershka .bj-account-content > .section-head { width: 100%; justify-self: stretch; }
+.ec-bershka .bj-account-description { display: grid; }
+.ec-bershka .bj-account-description p { grid-area: 1 / 1; font-size: var(--fs-lede); line-height: 1.55; color: #404040; transition: opacity 0.25s; }
+.ec-bershka .bj-account-description p[data-active='false'] { opacity: 0; visibility: hidden; }
+html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040; }
+.ec-bershka .bj-account-scene .section-head h2 { color: #171717; }
+
+/* Issue rail starts at the container edge like every other rail. */
+.ec-bershka .bj-static-issues .bj-issue-carousel { margin-left: var(--rail-edge); padding-right: var(--rail-edge); }
+
+/* Sub-headings inside the visuals, on the shared scale. */
+.ec-bershka .bj-immersive-copy h3,
+.ec-bershka .bj-comparison-mobile-heading h3 { font-size: var(--fs-h3); font-weight: var(--fw-title); line-height: 1.15; letter-spacing: var(--ls-h3); }
+.ec-bershka .bj-notice h3,
+.ec-bershka #checkout-recap h3 { font-size: var(--fs-h4); font-weight: var(--fw-strong); letter-spacing: var(--ls-h4); }
+.ec-bershka .bj-notice p { font-size: 15px; line-height: 1.5; }
+.ec-bershka .bf-route-summary { font-size: 15px; line-height: 1.5; }
+
+/* Research drawer heading on the shared scale. */
+.case-detail-sheet .case-sheet-heading h2, .case-detail-sheet [data-slot='drawer-title'] { font-size: var(--fs-h3-lg); font-weight: var(--fw-display); letter-spacing: var(--ls-h2); line-height: 1.08; }
+.case-detail-sheet .bj-route-sheet-grid h3 { font-size: var(--fs-h4); font-weight: var(--fw-strong); letter-spacing: var(--ls-h4); }

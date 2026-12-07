@@ -1,0 +1,53 @@
+{
+  "name": "Paul Bader",
+  "title": "Product & Brand Designer",
+  "location": "Copenhagen, Denmark",
+  "email": "itspaulbader@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/itspaulbader/",
+  "portfolio": "https://paul-bader-portfolio.paulbader.chatgpt.site",
+  "summary": "Product and brand designer with a background in UX/UI, research and design systems. Curious about people and the reasons behind their behaviour. Currently the solo UX/UI designer at Sheer.",
+  "experience": [
+    {
+      "id": "sheer", "company": "Sheer", "logo": "/images/sheer-icon.jpeg",
+      "role": "UX/UI Designer", "dates": "January 2026 – present", "years": "2026–now",
+      "description": "End-to-end design for an influencer SaaS platform, from user interviews and behavioural insights to flows and detailed interfaces. Working across onboarding, dashboards, reporting and creator profiles with product and engineering.",
+      "caseId": "sheer"
+    },
+    {
+      "id": "neeo", "company": "Neeo Lab", "logo": "",
+      "role": "Principal Designer", "dates": "March 2023 – December 2025", "years": "2023–2025",
+      "description": "Product and brand design for early-stage businesses. Designed Mimiry’s MVP and a scalable design system, and created the brand, website and pitch deck for Alvas.ai.",
+      "caseId": ""
+    },
+    {
+      "id": "make-influence", "company": "Make Influence", "logo": "/images/make-influence-icon.png",
+      "role": "Product Designer", "dates": "August 2023 – February 2024", "years": "2023–2024",
+      "description": "Expanded the design system to align web and mobile products, redesigned the core dashboard for clarity and usability, and shipped interface improvements with product and development teams.",
+      "caseId": ""
+    },
+    {
+      "id": "custimy", "company": "Custimy", "logo": "/images/custimy-icon.png",
+      "role": "Product Designer & Branding", "dates": "April 2022 – July 2023", "years": "2022–2023",
+      "description": "Led user research to inform interface updates and improved onboarding with social login and a walkthrough. Developed a rebrand and new website, connecting the product experience with how the business presented itself.",
+      "caseId": ""
+    },
+    {
+      "id": "grundfos", "company": "Grundfos", "logo": "/images/grundfos-icon.png",
+      "role": "Junior Designer", "dates": "October 2018 – January 2022", "years": "2018–2022",
+      "description": "Improved internal websites and interactive content, and designed and built an event guide in Power Apps. Created videos, branding and campaign visuals within the communications team.",
+      "caseId": "grundfos"
+    }
+  ],
+  "education": [
+    {"title": "BA Digital Concept Development", "school": "University College of Northern Denmark", "dates": "2019–2021", "focus": "Holistic research, user understanding and project management."},
+    {"title": "AP Multimedia Design Communication", "school": "Business Academy Aarhus", "dates": "2017–2019", "focus": "Interaction, UX, marketing strategies and business understanding."}
+  ],
+  "certifications": [
+    {"title": "User Research – Methods and Best Practices", "provider": "Interaction Design Foundation"},
+    {"title": "Interaction Design for Usability", "provider": "Interaction Design Foundation"},
+    {"title": "Design Thinking", "provider": "Interaction Design Foundation"},
+    {"title": "UX Design", "provider": "Google"}
+  ],
+  "skills": ["Figma", "Design systems", "UX research", "Wireframing", "Usability testing", "Responsive design", "Journey mapping", "Agile", "Framer"],
+  "languages": ["English · fluent (C1)", "Danish · basic (A2)", "German · basic (A2)"]
+}
