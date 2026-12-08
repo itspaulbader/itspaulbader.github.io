@@ -496,10 +496,17 @@ html[data-theme='night'] .cta-band__panel .accordion-body { color: var(--c-muted
 .feature-card__before, .feature-card__after { font-size: clamp(19px, 1.6vw, 22px); font-weight: var(--fw-title); letter-spacing: -0.02em; color: var(--c-muted); }
 .feature-card--stat strong { font-size: clamp(52px, 5vw, 76px); font-weight: var(--fw-strong); line-height: 1; letter-spacing: -0.05em; color: var(--c-ink); white-space: nowrap; }
 @media (max-width: 900px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phones: one swipeable row instead of a long stack. Cards peek at the edge to show there's more. */
 @media (max-width: 600px) {
-  .feature-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .feature-card { min-height: 0; }
-  .feature-card__visual { min-height: 180px; }
+  .feature-grid {
+    grid-template-columns: none; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: 78%;
+    gap: 0 12px; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .feature-grid::-webkit-scrollbar { display: none; }
+  .feature-card { min-height: 0; padding: 26px 22px; scroll-snap-align: start; }
+  .feature-card__visual { min-height: 170px; padding-bottom: 20px; }
+  .feature-card--visual > p { font-size: 15px; }
   .feature-card--stat { min-height: 220px; }
 }
 
