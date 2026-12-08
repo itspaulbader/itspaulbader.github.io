@@ -1,5 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { BadgeCheck, Check, Globe, Headset, UserRound, type LucideIcon } from 'lucide-react';
+'use client';
+
+import { useState, type CSSProperties, type ReactNode } from 'react';
+import { BadgeCheck, Check, Globe, Headset, Plus, UserRound, type LucideIcon } from 'lucide-react';
 
 /* ───────────── Who uses the kiosk ─────────────
    Shopper groups as seen on the shop floor. Each card leads with a fragment of the kiosk
@@ -27,28 +29,33 @@ const shoppers: { icon: LucideIcon; name: string; who: string; need: string; bro
     visual: <img src="/images/bershka-shoppers/staff.webp" alt="The redesigned staff screen saying a colleague is on the way, checkout 04" width={800} height={600} loading="lazy"/> },
 ];
 
-/** Apple “compare models” style: four columns, the same rows for each group. */
+/** Product-page gallery: one tall card per group with its kiosk screen. The plus turns the card over to
+    what the group needed, where the original failed them and what the redesign does instead. */
 export function ShopperTypes() {
-  const rows: { key: 'need' | 'broke' | 'fix'; label: string; kind?: string }[] = [
-    { key: 'need', label: 'Needs' },
-    { key: 'broke', label: 'Where it broke', kind: 'issue' },
-    { key: 'fix', label: 'In the redesign', kind: 'solution' },
-  ];
-  return <div className="shoppers" role="table" aria-label="Shopper groups compared" data-reveal>
-    <div className="shoppers__row shoppers__row--head" role="row">
-      {shoppers.map(({ icon: Icon, name, who, visual }, i) => <div key={name} className="shoppers__col" role="columnheader" style={{ '--i': i } as CSSProperties}>
-        <div className="shopper__visual">{visual}</div>
-        <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
-        <h4>{who}</h4>
-      </div>)}
-    </div>
-    {rows.map((row, r) => <div key={row.key} className="shoppers__row" role="row" data-kind={row.kind}>
-      {shoppers.map((shopper, i) => <div key={shopper.name} className="shoppers__col" role="cell" style={{ '--i': i + (r + 1) * 2 } as CSSProperties}>
-        <p className="shoppers__label">{row.label}</p>
-        <p className="shoppers__text">{shopper[row.key]}</p>
-      </div>)}
-    </div>)}
-  </div>;
+  const [open, setOpen] = useState<number | null>(null);
+  return <ul className="shoppers" aria-label="Shopper groups" data-reveal>
+    {shoppers.map(({ icon: Icon, name, who, need, broke, fix, visual }, i) => {
+      const isOpen = open === i;
+      const id = `shopper-${i}`;
+      return <li key={name} className="shopper" data-open={isOpen} style={{ '--i': i } as CSSProperties}>
+        <div className="shopper__front" inert={isOpen}>
+          <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
+          <h4>{who}</h4>
+          <div className="shopper__visual">{visual}</div>
+        </div>
+        <dl id={id} className="shopper__back" inert={!isOpen}>
+          <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
+          <div><dt>Needs</dt><dd>{need}</dd></div>
+          <div data-kind="issue"><dt>Where it broke</dt><dd>{broke}</dd></div>
+          <div data-kind="solution"><dt>In the redesign</dt><dd>{fix}</dd></div>
+        </dl>
+        <button type="button" className="shopper__toggle" aria-expanded={isOpen} aria-controls={id}
+          aria-label={isOpen ? `Close ${name}` : `More about ${name.toLowerCase()}`} onClick={() => setOpen(isOpen ? null : i)}>
+          <Plus aria-hidden="true" strokeWidth={2.4}/>
+        </button>
+      </li>;
+    })}
+  </ul>;
 }
 
 /* ───────────── Heuristic review ─────────────

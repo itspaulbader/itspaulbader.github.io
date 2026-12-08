@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { Check, CircleHelp, Plus, ListOrdered, PackageCheck, Printer, ReceiptText, ScanLine, ShoppingBag, Megaphone, Tags, Timer, UserRound, UserRoundX, type LucideIcon } from 'lucide-react';
 import { BeforeAfterToggle } from '@/components/before-after-toggle';
 import { BershkaScreen, bershkaFrames as frames, type KioskFrame } from './bershka-excerpts';
@@ -215,6 +215,54 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
         })}
       </ol>
       </div>
+    </div>
+  </div>;
+}
+
+/**
+ * Product-page showcase: one kiosk centred on its own, a Before / After switch above it and a row of
+ * icon tabs below. Each tab holds the kiosk on its screen and names the issue or the fix underneath.
+ * Used for the account chapter so it reads differently from the pinned kiosk stories.
+ */
+export function KioskShowcase({ chapter }: { chapter: StoryKey }) {
+  const [view, setView] = useStableSwitch('before');
+  const [active, setActive] = useState(0);
+  const steps = stories[chapter][view];
+  const current = Math.min(active, steps.length - 1);
+  const step = steps[current];
+  const tabsId = `${chapter}-showcase`;
+  const onKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!delta) return;
+    event.preventDefault();
+    const next = (index + delta + steps.length) % steps.length;
+    setActive(next);
+    document.getElementById(`${tabsId}-tab-${next}`)?.focus();
+  };
+  return <div className="kiosk-showcase container" data-view={view}>
+    <div className="kiosk-showcase__switch"><BeforeAfterToggle value={view} onChange={setView} label={storyFrames[chapter].label}/></div>
+    <div className="kiosk-showcase__screens">
+      {(['before', 'after'] as const).map(side => (
+        <div key={side} className="kiosk-showcase__screen" data-active={side === view} inert={side !== view}>
+          <BershkaScreen frame={{ ...storyFrames[chapter][side], annotations: false }} controls={false}
+            showSequence={false} showVersionLabel={false} step={side === view ? (step.screen ?? current) : 0}/>
+        </div>
+      ))}
+    </div>
+    <div className="kiosk-showcase__tabs" role="tablist" aria-label={view === 'before' ? 'Issues in the original' : 'Fixes in the redesign'}>
+      {steps.map((item, index) => {
+        const Icon = item.icon;
+        return <button key={`${view}-${index}`} id={`${tabsId}-tab-${index}`} type="button" role="tab"
+          className="kiosk-showcase__tab" aria-selected={index === current} aria-controls={`${tabsId}-panel`}
+          tabIndex={index === current ? 0 : -1} onClick={() => setActive(index)} onKeyDown={event => onKey(event, index)}>
+          <Icon aria-hidden="true" strokeWidth={1.7}/>
+          <span>{item.title}</span>
+        </button>;
+      })}
+    </div>
+    <div id={`${tabsId}-panel`} className="kiosk-showcase__caption" role="tabpanel" aria-labelledby={`${tabsId}-tab-${current}`} aria-live="polite">
+      <p className="kiosk-story__meta"><span data-kind={view === 'before' ? 'issue' : 'solution'}>{view === 'before' ? 'Issue' : 'Solution'}</span>{step.label}</p>
+      <p>{step.copy}</p>
     </div>
   </div>;
 }
