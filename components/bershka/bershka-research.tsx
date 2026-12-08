@@ -1,6 +1,4 @@
-'use client';
-
-import { useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { BadgeCheck, Check, Globe, Headset, Printer, UserRound, type LucideIcon } from 'lucide-react';
 
 /* ───────────── Who uses the kiosk ─────────────
@@ -34,44 +32,30 @@ const shoppers: { icon: LucideIcon; name: string; who: string; need: string; bro
     need: 'Shoppers who can finish alone, and clear calls when they can’t.',
     broke: 'Tags, tax-free and errors ended in a wait with no status.',
     fix: 'A request confirms that staff were notified, with the checkout number.',
-    visual: <div className="sh-call"><span className="sh-call__icon"><Headset size={18} strokeWidth={1.8}/></span><span><b>A colleague is on the way</b><small>Checkout 04 · Staff notified</small></span></div> },
+    visual: <div className="sh-call"><span className="sh-call__icon"><Headset size={18} strokeWidth={1.8}/></span><span><b>Colleague on the way</b><small>Staff notified</small></span></div> },
 ];
 
-/** One panel at a time, picked with a segmented control. */
+/** Apple “compare models” style: four columns, the same rows for each group. */
 export function ShopperTypes() {
-  const [active, setActive] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const pick = (index: number, focus = false) => {
-    const next = (index + shoppers.length) % shoppers.length;
-    setActive(next);
-    if (focus) tabs.current[next]?.focus();
-  };
-  const current = shoppers[active];
-  return <div className="shoppers">
-    <div className="shoppers__tabs" role="tablist" aria-label="Shopper groups">
-      {shoppers.map(({ icon: Icon, name }, index) => <button key={name} type="button" role="tab"
-        ref={el => { tabs.current[index] = el; }}
-        id={`shopper-tab-${index}`} aria-controls="shopper-panel" aria-selected={index === active} tabIndex={index === active ? 0 : -1}
-        onClick={() => pick(index)}
-        onKeyDown={e => {
-          if (e.key === 'ArrowRight') { e.preventDefault(); pick(index + 1, true); }
-          if (e.key === 'ArrowLeft') { e.preventDefault(); pick(index - 1, true); }
-        }}>
-        <Icon size={17} strokeWidth={1.9} aria-hidden="true"/>{name}
-      </button>)}
+  const rows: { key: 'need' | 'broke' | 'fix'; label: string; kind?: string }[] = [
+    { key: 'need', label: 'Needs' },
+    { key: 'broke', label: 'Where it broke', kind: 'issue' },
+    { key: 'fix', label: 'In the redesign', kind: 'solution' },
+  ];
+  return <div className="shoppers" role="table" aria-label="Shopper groups compared">
+    <div className="shoppers__row shoppers__row--head" role="row">
+      {shoppers.map(({ icon: Icon, name, who, visual }) => <div key={name} className="shoppers__col" role="columnheader">
+        <div className="shopper__visual" aria-hidden="true">{visual}</div>
+        <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
+        <h4>{who}</h4>
+      </div>)}
     </div>
-    <div className="shopper" id="shopper-panel" role="tabpanel" aria-labelledby={`shopper-tab-${active}`} key={active}>
-      <div className="shopper__visual" aria-hidden="true">{current.visual}</div>
-      <div className="shopper__body">
-        <p className="shopper__tag">{current.name}</p>
-        <h4>{current.who}</h4>
-        <dl>
-          <div><dt>Needs</dt><dd>{current.need}</dd></div>
-          <div data-kind="issue"><dt>Where it broke</dt><dd>{current.broke}</dd></div>
-          <div data-kind="solution"><dt>In the redesign</dt><dd>{current.fix}</dd></div>
-        </dl>
-      </div>
-    </div>
+    {rows.map(row => <div key={row.key} className="shoppers__row" role="row" data-kind={row.kind}>
+      {shoppers.map(shopper => <div key={shopper.name} className="shoppers__col" role="cell">
+        <p className="shoppers__label">{row.label}</p>
+        <p className="shoppers__text">{shopper[row.key]}</p>
+      </div>)}
+    </div>)}
   </div>;
 }
 
