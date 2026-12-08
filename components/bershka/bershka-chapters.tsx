@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Check, CircleHelp, ListOrdered, PackageCheck, Printer, ReceiptText, ScanLine, ShoppingBag, Megaphone, Tags, Timer, UserRound, UserRoundX, type LucideIcon } from 'lucide-react';
+import { Check, CircleHelp, Plus, ListOrdered, PackageCheck, Printer, ReceiptText, ScanLine, ShoppingBag, Megaphone, Tags, Timer, UserRound, UserRoundX, type LucideIcon } from 'lucide-react';
 import { BeforeAfterToggle } from '@/components/before-after-toggle';
 import { BershkaScreen, bershkaFrames as frames, type KioskFrame } from './bershka-excerpts';
 import { ComparisonSide, chapters } from './bershka-journey';
@@ -181,7 +181,6 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
   return <div ref={root} className="kiosk-story" data-view={view} style={{ '--story-steps': longest } as CSSProperties}>
     <div className="kiosk-story__pin">
       <div className="kiosk-story__stage">
-        <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={storyFrames[chapter].label}/></div>
         <div className="kiosk-story__screens">
           {(['before', 'after'] as const).map(side => (
             <div key={side} className="kiosk-story__screen bj-immersive-visual bj-material" data-active={side === view} inert={side !== view}>
@@ -191,6 +190,9 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
           ))}
         </div>
       </div>
+      {/* The switch sits with the list it changes. On phones the aside dissolves so the switch can lead the pinned stack. */}
+      <div className="kiosk-story__aside">
+        <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={storyFrames[chapter].label}/></div>
       <ol className="kiosk-story__steps" aria-label={view === 'before' ? 'Original checkout, step by step' : 'Redesigned checkout, step by step'}>
         {steps.map((step, index) => {
           const Icon = step.icon;
@@ -198,6 +200,7 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
           const id = `${chapter}-${view}-step-${index}`;
           return <li key={`${view}-${index}`} className="kiosk-story__step" data-active={open} data-done={index < current}>
             <button type="button" className="kiosk-story__trigger" aria-expanded={open} aria-controls={id} onClick={() => jumpTo(index)}>
+              <span className="kiosk-story__plus" aria-hidden="true"><Plus strokeWidth={2.6}/></span>
               <Icon className="kiosk-story__icon" aria-hidden="true" strokeWidth={1.7}/>
               <span>{step.title}</span>
             </button>
@@ -211,6 +214,7 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
           </li>;
         })}
       </ol>
+      </div>
     </div>
   </div>;
 }

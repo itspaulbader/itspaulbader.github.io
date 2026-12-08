@@ -55,7 +55,7 @@ export default function BershkaPreview() {
     ]}/>
 
     <BershkaChapters>
-      <Chapter id="research" tone="band" eyebrow="The problem"
+      <Chapter id="research" tone="band" eyebrow="The problem."
         title="Shoppers needed help with more than payment."
         intro={<><strong>During three months working at Bershka,</strong> I saw customers hesitate at account choices, backtrack through checkout and miss instructions after payment. I reconstructed the checkout from reference photos, mapped it against what I saw on the shop floor and reviewed every screen against usability heuristics.</>}
         action={<ResearchNote/>}>
@@ -70,43 +70,43 @@ export default function BershkaPreview() {
         </ChapterStep>
       </Chapter>
 
-      <Chapter id="journey-begin" eyebrow="Starting checkout"
+      <Chapter id="journey-begin" eyebrow="Starting checkout."
         title="Account choices interrupted the purchase."
         intro={<><strong>The original asked shoppers to sign in, join or continue as a guest before they could see what had been scanned.</strong> The redesign shows the clothes first.</>}>
         <KioskStory chapter="begin"/>
       </Chapter>
 
-      <Chapter id="account-choices" tone="band" eyebrow="Account and receipt"
+      <Chapter id="account-choices" tone="band" eyebrow="Account and receipt."
         title="Account and receipt choices, together."
         intro={<><strong>Once the clothes are reviewed,</strong> shoppers choose how to check out and how to get their receipt, without being asked for details they don’t need.</>}>
         <KioskStory chapter="account"/>
       </Chapter>
 
-      <Chapter id="design-details" eyebrow="Along the way"
+      <Chapter id="design-details" eyebrow="Along the way."
         title="More interactions that added friction."
         intro={<><strong>Four smaller moments,</strong> each played back in the original and then the redesign.</>}>
         <BershkaIssueRail bare/>
       </Chapter>
 
-      <Chapter id="journey-finish" tone="band" eyebrow="After payment"
+      <Chapter id="journey-finish" tone="band" eyebrow="After payment."
         title="Guide shoppers beyond payment."
         intro={<><strong>Paying wasn’t the end.</strong> Receipts printed, a VAT question arrived late and security tags were still being removed. The redesign explains each remaining step.</>}>
         <KioskStory chapter="finish"/>
       </Chapter>
 
-      <Chapter id="kiosk-system" eyebrow="Kiosk system"
+      <Chapter id="kiosk-system" eyebrow="Kiosk system."
         title="One system across every screen."
         intro={<><strong>Black, white and grey, with green only for “ready”.</strong> One type scale, one layout and touch targets that never drop below 48 pixels.</>}>
         <div className="container"><KioskSystem/></div>
       </Chapter>
 
-      <Chapter id="changes" tone="band" eyebrow="In summary"
+      <Chapter id="changes" tone="band" eyebrow="In summary."
         title="What changed in the checkout."
         intro={<><strong>Six changes,</strong> from the first moment at the tray to leaving with the clothes.</>}>
         <div className="container"><FeatureGrid items={changes} label="What changed in the checkout"/></div>
       </Chapter>
 
-      <Chapter id="outcome" tone="dark" eyebrow="What’s next"
+      <Chapter id="outcome" tone="dark" eyebrow="What’s next."
         title="Testing the redesign in store."
         intro={<><strong>The prototype shows the proposed flow.</strong> Testing with shoppers and working hardware would establish whether it reduces confusion and requests for help.</>}
         action={<a className="btn btn--light" href={PROTOTYPE} target="_blank" rel="noreferrer">Explore the full prototype<ArrowRight aria-hidden="true"/></a>}>

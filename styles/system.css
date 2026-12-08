@@ -31,7 +31,7 @@
 
 .h-display, .case-hero h1 {
   font-size: var(--fs-display); font-weight: var(--fw-display);
-  line-height: 0.98; letter-spacing: var(--ls-display); text-wrap: balance;
+  line-height: 1; letter-spacing: var(--ls-display); text-wrap: balance;
 }
 .h2, .section-head h2 {
   font-size: var(--fs-h2); font-weight: var(--fw-display);
@@ -463,22 +463,16 @@ html[data-theme='night'] .cta-band__panel .accordion-body { color: var(--c-muted
 .chapter--band { background: var(--c-band); }
 .chapter--dark { --c-ink: #f5f5f7; --c-muted: #a1a1a6; background: #000; color: var(--c-ink); }
 .chapter__head { margin-bottom: clamp(40px, 5vw, 72px); }
-.chapter__eyebrow { font-size: clamp(17px, 1.5vw, 21px); font-weight: var(--fw-strong); line-height: 1.2; letter-spacing: -0.01em; color: var(--c-muted); }
+/* Label above the headline, in ink and ending in a full stop, like a product page's "Design." */
+.chapter__eyebrow { font-size: clamp(21px, 2vw, 28px); font-weight: var(--fw-strong); line-height: 1.15; letter-spacing: var(--ls-h4); color: var(--c-ink); }
 .chapter__title {
-  max-width: 14ch; margin-top: var(--space-3);
-  font-size: clamp(40px, 5.6vw, 80px); font-weight: var(--fw-display); line-height: 1.04; letter-spacing: var(--ls-display);
+  max-width: 16ch; margin-top: var(--space-3);
+  font-size: clamp(40px, 5.6vw, 80px); font-weight: var(--fw-display); line-height: var(--lh-tight); letter-spacing: var(--ls-display);
   text-wrap: balance;
 }
-.chapter__intro { display: grid; justify-items: start; gap: var(--space-6); max-width: 46ch; margin-top: var(--space-6); }
-.chapter__intro p { font-size: clamp(18px, 1.55vw, 21px); font-weight: var(--fw-title); line-height: 1.45; letter-spacing: -0.015em; color: var(--c-muted); }
-.chapter__intro strong { font-weight: inherit; color: var(--c-ink); }
-/* Wide screens: headline left, intro right, so the head fills the width instead of leaving it empty. */
-@media (min-width: 1000px) {
-  .chapter__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: end; }
-  .chapter__eyebrow { grid-column: 1; }
-  .chapter__title { grid-column: 1; }
-  .chapter__intro { grid-column: 2; grid-row: 2; align-self: end; margin-top: 0; padding-bottom: 0.6em; }
-}
+.chapter__intro { display: grid; justify-items: start; gap: var(--space-6); max-width: 54ch; margin-top: var(--space-6); }
+.chapter__intro p { font-size: clamp(17px, 1.45vw, 21px); font-weight: var(--fw-body); line-height: 1.45; letter-spacing: -0.012em; color: var(--c-muted); }
+.chapter__intro strong { font-weight: var(--fw-strong); color: var(--c-ink); }
 .chapter__panel { padding: clamp(16px, 3vw, 40px); border-radius: var(--r-lg); background: var(--c-surface); }
 .chapter__step { margin-top: clamp(80px, 10vw, 140px); }
 .chapter__step-head { margin-bottom: clamp(28px, 3vw, 40px); }
@@ -502,7 +496,7 @@ html[data-theme='night'] .cta-band__panel .accordion-body { color: var(--c-muted
 .feature-card--stat p { grid-row: 1 / -1; }
 .feature-card--stat p { display: grid; gap: 8px; }
 .feature-card__before, .feature-card__after { font-size: clamp(19px, 1.6vw, 22px); font-weight: var(--fw-title); letter-spacing: -0.02em; color: var(--c-muted); }
-.feature-card--stat strong { font-size: clamp(52px, 5vw, 76px); font-weight: var(--fw-strong); line-height: 1; letter-spacing: -0.05em; color: var(--c-ink); white-space: nowrap; }
+.feature-card--stat strong { font-size: clamp(52px, 5vw, 76px); font-weight: var(--fw-strong); line-height: 1; letter-spacing: var(--ls-display); color: var(--c-ink); white-space: nowrap; }
 @media (max-width: 900px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Phones: one swipeable row instead of a long stack. Cards peek at the edge to show there's more. */
 @media (max-width: 600px) {
