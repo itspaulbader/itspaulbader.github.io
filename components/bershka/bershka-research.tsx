@@ -1,47 +1,43 @@
 'use client';
 
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { BadgeCheck, Check, Globe, Headset, Plus, UserRound, type LucideIcon } from 'lucide-react';
 
 /* ───────────── Who uses the kiosk ─────────────
-   Shopper groups as seen on the shop floor. Each card leads with a fragment of the kiosk
-   that matters most to that group, on its own colour. No stock portraits. */
-const shoppers: { icon: LucideIcon; name: string; who: string; need: string; broke: string; fix: string; visual: ReactNode }[] = [
+   Shopper groups as seen on the shop floor. Each card is the group's name, one line and a
+   large icon. No stock portraits. */
+const shoppers: { icon: LucideIcon; name: string; who: string; need: string; broke: string; fix: string }[] = [
   { icon: BadgeCheck, name: 'Members', who: 'Regulars with the MMBRS app.',
     need: 'Identify in one scan and keep the receipt in the app.',
     broke: 'They had to find their QR code before they could see what had been scanned.',
-    fix: 'Clothes come first. Members identify afterwards, by QR or phone.',
-    visual: <img src="/images/bershka-shoppers/member.webp" alt="The redesigned kiosk asking members to scan their MMBRS QR code" width={800} height={600} loading="lazy"/> },
+    fix: 'Clothes come first. Members identify afterwards, by QR or phone.' },
   { icon: UserRound, name: 'Guests', who: 'Shoppers who just want to pay and leave.',
     need: 'A receipt without signing up for anything.',
     broke: 'Choosing “no account” still asked for a phone number or email.',
-    fix: 'Phone, email and print are equal choices. Print needs no details.',
-    visual: <img src="/images/bershka-shoppers/guest.webp" alt="The redesigned receipt choice with Email and Print shown as equal options" width={800} height={600} loading="lazy"/> },
+    fix: 'Phone, email and print are equal choices. Print needs no details.' },
   { icon: Globe, name: 'Visitors', who: 'Tourists, often in another language.',
     need: 'Their language, and tax-free help before they pay.',
     broke: 'The tax-free question only came after payment.',
-    fix: 'Language is always in the header, and tax-free help is offered before paying.',
-    visual: <img src="/images/bershka-shoppers/taxfree.webp" alt="The redesigned tax-free screen listing three steps before payment" width={800} height={600} loading="lazy"/> },
+    fix: 'Language is always in the header, and tax-free help is offered before paying.' },
   { icon: Headset, name: 'Store staff', who: 'Colleagues on the floor, me included.',
     need: 'Shoppers who can finish alone, and clear calls when they can’t.',
     broke: 'Tags, tax-free and errors ended in a wait with no status.',
-    fix: 'A request confirms that staff were notified, with the checkout number.',
-    visual: <img src="/images/bershka-shoppers/staff.webp" alt="The redesigned staff screen saying a colleague is on the way, checkout 04" width={800} height={600} loading="lazy"/> },
+    fix: 'A request confirms that staff were notified, with the checkout number.' },
 ];
 
-/** Product-page gallery: one tall card per group with its kiosk screen. The plus turns the card over to
+/** Product-page gallery: one tall card per group with a large icon. The plus turns the card over to
     what the group needed, where the original failed them and what the redesign does instead. */
 export function ShopperTypes() {
   const [open, setOpen] = useState<number | null>(null);
   return <ul className="shoppers" aria-label="Shopper groups" data-reveal>
-    {shoppers.map(({ icon: Icon, name, who, need, broke, fix, visual }, i) => {
+    {shoppers.map(({ icon: Icon, name, who, need, broke, fix }, i) => {
       const isOpen = open === i;
       const id = `shopper-${i}`;
       return <li key={name} className="shopper" data-open={isOpen} style={{ '--i': i } as CSSProperties}>
         <div className="shopper__front" inert={isOpen}>
-          <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
+          <p className="shopper__tag">{name}</p>
           <h4>{who}</h4>
-          <div className="shopper__visual">{visual}</div>
+          <Icon className="shopper__icon" aria-hidden="true" strokeWidth={1.25}/>
         </div>
         <dl id={id} className="shopper__back" inert={!isOpen}>
           <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
@@ -134,9 +130,9 @@ export function KioskSystem() {
         <li style={{ background: 'oklch(55.6% 0 0)' }}><span>Grey</span></li>
         <li style={{ background: 'oklch(92.2% 0 0)' }}><span>Line</span></li>
         <li style={{ background: '#fff' }}><span>White</span></li>
-        <li className="is-ok" style={{ background: 'oklch(52.7% 0.154 150.069)' }}><span>Ready</span></li>
+        <li className="is-ok" style={{ background: 'var(--c-positive)' }}><span>Ready</span></li>
       </ul>
-      <figcaption><b>One palette.</b> Black, white and grey carry the interface. Green appears only when something is ready.</figcaption>
+      <figcaption><b>One palette.</b> Black, white and grey carry the interface. Blue appears only when something is ready.</figcaption>
     </figure>
 
     <figure className="ks-tile ks-type" data-reveal style={{ '--d': 1 } as CSSProperties}>
