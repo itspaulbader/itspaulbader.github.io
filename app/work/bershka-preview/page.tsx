@@ -17,15 +17,10 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-// Every figure is taken from the flow map: 11 critical findings in the original,
-// and the account choice moving from the 2nd main stage to the 4th.
 const changes: Feature[] = [
   { kind: 'visual', title: 'Start at the tray.', text: 'One clear first step replaces the red standby screen.', visual: <TrayVisual/> },
   { kind: 'visual', title: 'Review items first.', text: 'See what was scanned before any account choice.', visual: <ReviewVisual/> },
   { kind: 'visual', title: 'Add a bag in place.', text: 'A stepper on each bag, with no detour through a photo.', visual: <BagVisual/> },
-  { kind: 'stat', before: 'Built on', value: '3 months', after: 'on the shop floor' },
-  { kind: 'stat', before: 'Found', value: '11', after: 'critical issues in the original' },
-  { kind: 'stat', before: 'Account choice moves from step', value: '2 → 4', after: 'after items and bags' },
   { kind: 'visual', title: 'Tax-free help on demand.', text: 'Ask from review or payment, not after you’ve paid.', visual: <TaxFreeVisual/> },
   { kind: 'visual', title: 'Take your items.', text: 'Alarm removal, item by item, before you leave.', visual: <AlarmVisual/> },
   { kind: 'visual', title: 'Get a paper receipt.', text: 'No account needed to take a receipt home.', visual: <ReceiptVisual/> },
