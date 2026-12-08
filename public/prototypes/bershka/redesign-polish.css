@@ -186,3 +186,11 @@
 :root body .rd-member-label { font-size: 15px; line-height: 1.4; color: var(--rd-neutral-300); }
 :root body .rd-member-value.word { font-size: 13px; letter-spacing: .08em; }
 :root body .rd-progress > span:only-child { font-size: 12px; }
+
+/* Guest receipt: three equal choices, none preselected. */
+:root body .rd-guest-choice { display: flex; flex: 1; align-items: center; min-height: 0; }
+:root body .rd-guest-choice[hidden] { display: none; }
+:root body .rd-receipt-choices { margin-top: 8px; }
+:root body .rd-account-choice.receipt { min-height: 230px; background: #fff; color: var(--rd-neutral-950); border-color: var(--rd-neutral-300); }
+:root body .rd-account-choice.receipt:active { background: var(--rd-neutral-100); }
+:root body .rd-account-choice.receipt::after { border-color: var(--rd-neutral-300); }

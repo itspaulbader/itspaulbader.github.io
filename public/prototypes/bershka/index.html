@@ -3180,8 +3180,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
           </div>
 
           <div class="rd-account-detail" id="rd-account-guest" hidden>
-            <div class="rd-detail-head"><h1 class="rd-detail-title">Receive your receipt by phone</h1></div>
-            <div class="rd-default-method">
+            <div class="rd-detail-head"><h1 class="rd-detail-title" id="rd-guest-title">How would you like your receipt?</h1></div>
+            <div class="rd-guest-choice" id="rd-guest-choice">
+              <div class="rd-account-choices rd-receipt-choices" role="group" aria-labelledby="rd-guest-title">
+                <button class="rd-account-choice receipt" type="button" onclick="showRedesignGuestPhone()"><span class="rd-choice-eyebrow">Text message</span><strong class="rd-choice-title">Phone</strong><span class="rd-choice-copy">We send the receipt to your number.</span></button>
+                <button class="rd-account-choice receipt" type="button" onclick="openRedesignReceiptEntry('Email receipt')"><span class="rd-choice-eyebrow">Inbox</span><strong class="rd-choice-title">Email</strong><span class="rd-choice-copy">We send the receipt to your email.</span></button>
+                <button class="rd-account-choice receipt" type="button" onclick="selectRedesignReceipt('Printed receipt')"><span class="rd-choice-eyebrow">No details needed</span><strong class="rd-choice-title">Print</strong><span class="rd-choice-copy">Printed here when you pay.</span></button>
+              </div>
+            </div>
+            <div class="rd-default-method" id="rd-guest-phone-method" hidden>
               <div class="rd-phone-fields">
                 <div class="rd-phone-prefix"><div class="rd-entry-label">Prefix</div><div class="rd-phone-prefix-value">+45</div></div>
                 <div class="rd-phone-input"><label class="rd-entry-label" for="rd-guest-phone-input">Telephone</label><input class="rd-entry-input" id="rd-guest-phone-input" type="tel" inputmode="none" aria-describedby="rd-guest-phone-error" autocomplete="tel" maxlength="18" placeholder="20 58 47 13" required><p class="rd-field-error" id="rd-guest-phone-error" aria-live="polite"></p></div>
@@ -3194,9 +3201,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
               </div>
             </div>
             <div class="rd-account-footer">
-              <button class="rd-text-action rd-detail-back" type="button" onclick="closeRedesignAccountPath()">Back</button>
-              <div class="rd-method-tabs" aria-label="Receipt method"><button class="rd-method-tab active" type="button" aria-pressed="true">Phone</button><button class="rd-method-tab" type="button" onclick="openRedesignReceiptEntry('Email receipt')">Email</button><button class="rd-method-tab" type="button" onclick="selectRedesignReceipt('Printed receipt')">Print</button></div>
-              <button class="rd-primary" type="button" onclick="confirmDefaultPhone('guest')">Continue</button>
+              <button class="rd-text-action rd-detail-back" type="button" onclick="backRedesignGuest()">Back</button>
+              <div class="rd-method-tabs" id="rd-guest-tabs" aria-label="Receipt method" hidden><button class="rd-method-tab active" type="button" aria-pressed="true">Phone</button><button class="rd-method-tab" type="button" onclick="openRedesignReceiptEntry('Email receipt')">Email</button><button class="rd-method-tab" type="button" onclick="selectRedesignReceipt('Printed receipt')">Print</button></div>
+              <button class="rd-primary" id="rd-guest-continue" type="button" onclick="confirmDefaultPhone('guest')" hidden>Continue</button>
             </div>
           </div>
 
@@ -3657,9 +3664,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       { number:1, x:79, y:31, category:'behavior', title:'Errors stay beside the field', body:'A compact number pad supports the phone task. An invalid number gets a specific inline message and the input keeps focus, instead of replacing the whole form with a generic error screen.' },
       { number:2, x:63, y:88, placement:'above', category:'experience', title:'Alternatives remain available', body:'Phone is the starting method, with MMBRS QR and Email kept in the same footer. Customers can switch method without leaving the membership task.' }
     ],
+    'rd-guest-choice': [
+      { number:1, x:50, y:22, category:'experience', title:'No method is preselected', body:'Phone, Email and Print are offered as equal choices. Nothing is chosen for the customer, so nobody starts typing a number they did not mean to share.' },
+      { number:2, x:80, y:58, category:'experience', title:'Print is a real alternative', body:'Print continues straight to payment without any contact information. Guest checkout never requires creating an account.' }
+    ],
     'rd-guest-phone': [
       { number:1, x:79, y:31, category:'behavior', title:'A keyboard suited to the task', body:'Phone entry uses a number pad and checks the eight-digit Danish number before continuing. Feedback appears beside the field, so customers can correct it in place.' },
-      { number:2, x:62, y:88, placement:'above', category:'experience', title:'Print is a real alternative', body:'Phone, Email and Print are grouped together as receipt choices. Print continues without entering contact information; guest checkout does not require creating an account.' }
+      { number:2, x:62, y:88, placement:'above', category:'experience', title:'Switch without starting over', body:'The customer chose Phone, but Email and Print stay one tap away in the footer. Changing method keeps the purchase and returns no error.' }
     ],
     'rd-join-phone': [
       { number:1, x:77, y:24, category:'flow', title:'Sign-up is a deliberate branch', body:'This form appears only after choosing Join MMBRS. Customers who already have an account or want guest checkout can take their own paths.' },
@@ -3706,7 +3717,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     if (screenId !== 'imp-account') return screenId;
     if (!document.getElementById('rd-receipt-entry').hidden) return 'rd-receipt-email';
     if (!document.getElementById('rd-account-member').hidden) return document.getElementById('rd-qr-method').hidden ? 'rd-member-phone' : 'rd-member-qr';
-    if (!document.getElementById('rd-account-guest').hidden) return 'rd-guest-phone';
+    if (!document.getElementById('rd-account-guest').hidden) return document.getElementById('rd-guest-phone-method').hidden ? 'rd-guest-choice' : 'rd-guest-phone';
     if (!document.getElementById('rd-account-join').hidden) return 'rd-join-phone';
     return screenId;
   }
@@ -4126,6 +4137,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     if (memberPhone) memberPhone.value = '';
     if (joinPhone) joinPhone.value = '';
     if (guestPhone) guestPhone.value = '';
+    showRedesignGuestChoice(false);
     redesignAccountPath = null;
     const heading = document.getElementById('rd-account-heading');
     if (heading) heading.textContent = 'Bershka MMBRS';
@@ -4143,8 +4155,39 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     const headings = { member: 'Identify', join: 'Join MMBRS', guest: 'Receipt' };
     const inputs = { member: 'rd-member-phone-input', join: 'rd-join-phone-input', guest: 'rd-guest-phone-input' };
     if (heading) heading.textContent = headings[path];
-    document.getElementById(inputs[path])?.focus({ preventScroll: true });
+    if (path === 'guest') showRedesignGuestChoice(false);
+    else document.getElementById(inputs[path])?.focus({ preventScroll: true });
     refreshRedesignAnnotations();
+  }
+
+  function showRedesignGuestChoice(refresh = true) {
+    const choice = document.getElementById('rd-guest-choice');
+    if (!choice) return;
+    choice.hidden = false;
+    document.getElementById('rd-guest-phone-method').hidden = true;
+    document.getElementById('rd-guest-tabs').hidden = true;
+    document.getElementById('rd-guest-continue').hidden = true;
+    document.getElementById('rd-account-guest').querySelector('.rd-account-footer').classList.add('no-methods');
+    document.getElementById('rd-guest-title').textContent = 'How would you like your receipt?';
+    if (refresh) refreshRedesignAnnotations();
+  }
+
+  function showRedesignGuestPhone() {
+    closeRedesignReceiptEntry();
+    document.getElementById('rd-guest-choice').hidden = true;
+    document.getElementById('rd-guest-phone-method').hidden = false;
+    document.getElementById('rd-guest-tabs').hidden = false;
+    document.getElementById('rd-guest-continue').hidden = false;
+    document.getElementById('rd-account-guest').querySelector('.rd-account-footer').classList.remove('no-methods');
+    document.getElementById('rd-guest-title').textContent = 'Receive your receipt by phone';
+    document.getElementById('rd-guest-phone-input')?.focus({ preventScroll: true });
+    renderPrototypeControls();
+    refreshRedesignAnnotations();
+  }
+
+  function backRedesignGuest() {
+    if (document.getElementById('rd-guest-choice').hidden) showRedesignGuestChoice();
+    else closeRedesignAccountPath();
   }
 
   function closeRedesignAccountPath() {
@@ -4485,6 +4528,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   }
 
   function showRedesignPhoneMethod() {
+    if (redesignAccountPath === 'guest') return showRedesignGuestPhone();
     closeRedesignReceiptEntry();
     resetRedesignQrMethod();
     renderPrototypeControls();
@@ -4500,6 +4544,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       document.getElementById('rd-join-phone-input')?.focus({ preventScroll: true });
       return;
     }
+    if (redesignAccountPath === 'guest') { closeRedesignReceiptEntry(); showRedesignGuestChoice(); return; }
     closeRedesignAccountPath();
   }
 

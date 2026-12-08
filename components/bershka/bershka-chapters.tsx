@@ -127,7 +127,7 @@ const stories: Record<StoryKey, Record<View, StoryStep[]>> = {
       { label: 'Account choice', icon: ListOrdered, screen: 0, title: 'Different choices look different', copy: 'Member, join and guest each get their own label and look, with the purchase still shown above them.' },
       { label: 'Account choice', icon: Megaphone, screen: 0, title: 'One offer, in its place', copy: 'The welcome offer sits inside the join option instead of a second banner.' },
       { label: 'Guest', icon: UserRound, screen: 1, title: 'Guest is named plainly', copy: '“Continue as guest” says outright that no account is created.' },
-      { label: 'Guest', icon: Printer, screen: 1, title: 'Print is a real option', copy: 'Print sits beside phone and email as an equal choice, and needs no phone number or email.' },
+      { label: 'Guest', icon: Printer, screen: 1, title: 'Print is a real option', copy: 'Phone, email and print are three equal choices with none preselected. Print needs no phone number or email.' },
     ],
   },
 };
