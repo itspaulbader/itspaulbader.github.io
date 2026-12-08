@@ -55,7 +55,15 @@ function ScreenCanvas({ frame, immediate = false, revision = 0, onSceneChange, c
   const [visible, setVisible] = useState(immediate);
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
-    if (command && loadState === 'ready') iframe.current?.contentWindow?.postMessage({type:command.type,index:command.index},window.location.origin);
+    if (!command || loadState !== 'ready') return;
+    const win = iframe.current?.contentWindow;
+    // 'goto' holds the demo on one step: seek to it, then stop the autoplay there.
+    if (command.type === 'portfolio:kiosk-goto') {
+      win?.postMessage({type:'portfolio:kiosk-seek',index:command.index},window.location.origin);
+      win?.postMessage({type:'portfolio:kiosk-pause'},window.location.origin);
+      return;
+    }
+    win?.postMessage({type:command.type,index:command.index},window.location.origin);
   }, [command, loadState]);
   const [attempt, setAttempt] = useState(0);
   const [notes, setNotes] = useState<Annotation[]>([]);
@@ -154,10 +162,11 @@ function sequenceFor(frame: KioskFrame, branch = 0): SequenceStep[] {
   return routes[`${frame.view}:${frame.scene}`] || [];
 }
 
-export function BershkaScreen({ frame, inspectable = true, controls = true, className = '', station = false, showSequence = true, showVersionLabel = true, onProgress }: { frame: KioskFrame; inspectable?: boolean; controls?: boolean; className?: string; station?: boolean; showSequence?: boolean; showVersionLabel?: boolean; onProgress?: (index:number, branch:number) => void }) {
+export function BershkaScreen({ frame, inspectable = true, controls = true, className = '', station = false, showSequence = true, showVersionLabel = true, onProgress, step }: { frame: KioskFrame; inspectable?: boolean; controls?: boolean; className?: string; station?: boolean; showSequence?: boolean; showVersionLabel?: boolean; onProgress?: (index:number, branch:number) => void; /** Hold the demo on this step (scroll-driven stories). */ step?: number }) {
   const [demo,setDemo] = useState<DemoState>({index:0,playing:false,duration:4500,tick:0});
   const [command,setCommand] = useState<{type:string;index?:number;nonce:number}>();
   const send = (type:string,index?:number) => setCommand({type,index,nonce:Date.now()});
+  useEffect(() => { if (step !== undefined) setCommand({type:'portfolio:kiosk-goto',index:step,nonce:Date.now()}); }, [step]);
   const branch = 0;
   useEffect(() => { onProgress?.(demo.index, branch); }, [demo.index, branch, onProgress]);
   const sequence = sequenceFor(frame,branch);

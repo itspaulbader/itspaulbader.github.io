@@ -65,3 +65,67 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
 /* Legacy rules paint these with !important via --background; let the chapter colour show through. */
 .case--chapters .bj-journey .bj-static-issues,
 .case--chapters .bf-map--bare { --background: transparent; }
+
+/* ── Scroll-driven kiosk story ────────────────────────────────
+   Desktop: the kiosk is pinned on the left; step cards scroll past on the right
+   and the one crossing the middle of the viewport drives the kiosk.
+   Phones: the kiosk is pinned to the top and the cards scroll underneath. */
+.kiosk-story {
+  --story-top: 96px;
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); column-gap: clamp(28px, 4vw, 64px);
+  width: min(1320px, calc(100% - 2 * var(--gutter))); margin-inline: auto;
+}
+.kiosk-story__stage {
+  position: sticky; top: var(--story-top); align-self: start;
+  height: calc(100vh - var(--story-top) - 24px); min-height: 460px; max-height: 860px;
+  display: grid; grid-template-rows: auto auto; align-content: center; gap: 20px;
+}
+.kiosk-story__switch { display: flex; justify-content: center; }
+.kiosk-story__screens { position: relative; display: grid; }
+.kiosk-story__screen { grid-area: 1 / 1; transition: opacity .35s ease, visibility 0s linear .35s; }
+.kiosk-story__screen[data-active='false'] { opacity: 0; visibility: hidden; }
+.kiosk-story__screen[data-active='true'] { transition-delay: 0s; }
+.case--chapters .kiosk-story .bj-immersive-visual { width: 100%; max-width: none; margin: 0; padding: 0; background: transparent; }
+.kiosk-story .bk-sequence-screen, .kiosk-story .bk-screen { width: 100%; }
+.kiosk-story__screen { overflow: hidden; border-radius: 28px; }
+/* Zoom the whole counter as one piece so the monitor reads larger; the tray stays in frame. */
+.kiosk-story .bk-screen { transform: scale(1.15); transform-origin: 80% 22%; }
+
+/* Steps: each card owns most of a viewport of scroll; the list keeps the length of the longer side. */
+.kiosk-story__steps {
+  list-style: none; margin: 0; padding: 30vh 0 34vh;
+  min-height: calc(var(--story-steps) * 70vh + 64vh);
+}
+.kiosk-story__step { min-height: 70vh; display: flex; align-items: center; }
+.kiosk-story__card {
+  display: grid; gap: 10px; width: 100%; padding: 28px 28px 30px; border-radius: 24px;
+  background: var(--c-surface); color: var(--c-ink);
+  opacity: .32; transform: scale(.97); transform-origin: left center;
+  transition: opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.kiosk-story__step[data-active='true'] .kiosk-story__card { opacity: 1; transform: none; }
+.kiosk-story__meta { display: flex; gap: 10px; align-items: baseline; font-size: 13px; font-weight: var(--fw-strong); letter-spacing: .02em; color: var(--c-muted); }
+.kiosk-story__meta span { font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.kiosk-story__icon { width: 30px; height: 30px; margin-top: 14px; color: #e5484d; }
+.kiosk-story__card[data-kind='solution'] .kiosk-story__icon { color: #1f9d55; }
+.kiosk-story__kind { margin-top: 4px; font-size: 12px; font-weight: var(--fw-strong); letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
+.kiosk-story__card h3 { font-size: clamp(24px, 2.1vw, 30px); font-weight: var(--fw-title); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.kiosk-story__card > p:last-child { font-size: 17px; line-height: 1.5; color: var(--c-muted); text-wrap: pretty; }
+
+@media (max-width: 900px) {
+  .kiosk-story { --story-top: 64px; grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .kiosk-story__stage {
+    z-index: 2; height: auto; min-height: 0; max-height: none; gap: 10px;
+    padding: 10px var(--gutter) 14px; background: var(--c-bg);
+    box-shadow: 0 14px 18px -18px rgb(0 0 0 / .35);
+  }
+  .kiosk-story__screen { border-radius: 18px; }
+  .kiosk-story__steps { padding: 6vh var(--gutter) 30vh; min-height: calc(var(--story-steps) * 58vh + 36vh); }
+  .kiosk-story__step { min-height: 58vh; }
+  .kiosk-story__card { padding: 22px 22px 24px; transform: none; }
+  .kiosk-story__card h3 { font-size: 22px; }
+  .kiosk-story__card > p:last-child { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kiosk-story__card, .kiosk-story__screen { transition: none; }
+}

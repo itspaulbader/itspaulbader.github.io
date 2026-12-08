@@ -472,6 +472,13 @@ html[data-theme='night'] .cta-band__panel .accordion-body { color: var(--c-muted
 .chapter__intro { display: grid; justify-items: start; gap: var(--space-6); max-width: 46ch; margin-top: var(--space-6); }
 .chapter__intro p { font-size: clamp(18px, 1.55vw, 21px); font-weight: var(--fw-title); line-height: 1.45; letter-spacing: -0.015em; color: var(--c-muted); }
 .chapter__intro strong { font-weight: inherit; color: var(--c-ink); }
+/* Wide screens: headline left, intro right, so the head fills the width instead of leaving it empty. */
+@media (min-width: 1000px) {
+  .chapter__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: end; }
+  .chapter__eyebrow { grid-column: 1; }
+  .chapter__title { grid-column: 1; }
+  .chapter__intro { grid-column: 2; grid-row: 2; align-self: end; margin-top: 0; padding-bottom: 0.6em; }
+}
 .chapter__panel { padding: clamp(16px, 3vw, 40px); border-radius: var(--r-lg); background: var(--c-surface); }
 .chapter__step { margin-top: clamp(80px, 10vw, 140px); }
 .chapter__step-head { margin-bottom: clamp(28px, 3vw, 40px); }
