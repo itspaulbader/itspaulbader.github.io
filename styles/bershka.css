@@ -80,7 +80,8 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
   display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); column-gap: clamp(28px, 4vw, 64px); align-items: center;
 }
 .kiosk-story__stage { display: grid; gap: 20px; }
-.kiosk-story__switch { display: flex; justify-content: center; }
+.kiosk-story__aside { display: grid; gap: 24px; align-self: center; }
+.kiosk-story__switch { display: flex; justify-content: flex-start; }
 .kiosk-story__screens { position: relative; display: grid; }
 .kiosk-story__screen { grid-area: 1 / 1; overflow: hidden; border-radius: 28px; transition: opacity .35s ease, visibility 0s linear .35s; }
 .kiosk-story__screen[data-active='false'] { opacity: 0; visibility: hidden; }
@@ -126,10 +127,11 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
   .kiosk-story { --story-top: 60px; width: 100%; height: calc(100vh + var(--story-steps) * 50vh); }
   .kiosk-story__pin {
     height: calc(100svh - var(--story-top)); max-height: none;
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; row-gap: 10px;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-content: start; row-gap: 10px;
     padding: 4px var(--gutter) 12px;
   }
-  .kiosk-story__stage { gap: 10px; }
+  .kiosk-story__aside { display: contents; }
+  .kiosk-story__switch { order: -1; justify-content: center; }
   .kiosk-story__screen { border-radius: 18px; }
   .kiosk-story__steps { align-self: start; }
   .kiosk-story__steps { gap: 8px; }

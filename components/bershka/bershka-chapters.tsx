@@ -181,7 +181,6 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
   return <div ref={root} className="kiosk-story" data-view={view} style={{ '--story-steps': longest } as CSSProperties}>
     <div className="kiosk-story__pin">
       <div className="kiosk-story__stage">
-        <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={storyFrames[chapter].label}/></div>
         <div className="kiosk-story__screens">
           {(['before', 'after'] as const).map(side => (
             <div key={side} className="kiosk-story__screen bj-immersive-visual bj-material" data-active={side === view} inert={side !== view}>
@@ -191,6 +190,9 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
           ))}
         </div>
       </div>
+      {/* The switch sits with the list it changes. On phones the aside dissolves so the switch can lead the pinned stack. */}
+      <div className="kiosk-story__aside">
+        <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={storyFrames[chapter].label}/></div>
       <ol className="kiosk-story__steps" aria-label={view === 'before' ? 'Original checkout, step by step' : 'Redesigned checkout, step by step'}>
         {steps.map((step, index) => {
           const Icon = step.icon;
@@ -212,6 +214,7 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
           </li>;
         })}
       </ol>
+      </div>
     </div>
   </div>;
 }
