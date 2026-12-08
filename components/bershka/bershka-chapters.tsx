@@ -76,8 +76,10 @@ export function AccountCompare() {
   </div>;
 }
 
-type StoryStep = { label: string; title: string; copy: string; icon: LucideIcon };
-// Each step matches one state of the kiosk demo, in order, so scrolling to a card can show that screen.
+/** screen: which state of the kiosk demo to hold (defaults to the step's position). tag: a short note such as "Moved". */
+type StoryStep = { label: string; title: string; copy: string; icon: LucideIcon; screen?: number; tag?: string };
+// Before lists the original's screens in order. After answers each issue in the same row, so both sides
+// have the same count; the redesign has fewer screens, so some answers hold the same kiosk screen.
 const stories: Record<keyof typeof chapters, Record<View, StoryStep[]>> = {
   begin: {
     before: [
@@ -87,8 +89,10 @@ const stories: Record<keyof typeof chapters, Record<View, StoryStep[]>> = {
       { label: 'Review items', icon: ShoppingBag, title: 'Items come last', copy: 'Only after all of that do shoppers see the clothes they are paying for.' },
     ],
     after: [
-      { label: 'Place items', icon: ScanLine, title: 'Clear first action', copy: 'The screen tells shoppers to place their clothes in the tray, with the tray shown on screen.' },
-      { label: 'Review items', icon: PackageCheck, title: 'Purchase first', copy: 'Every detected item and the total appear straight away, before any account choice.' },
+      { label: 'Place items', icon: ScanLine, screen: 0, title: 'Clear first action', copy: 'The screen tells shoppers to place their clothes in the tray, with the tray shown on screen.' },
+      { label: 'Account choice', icon: ListOrdered, screen: 1, tag: 'Moved later', title: 'Account choice comes later', copy: 'Signing in, joining or continuing as a guest happens after items and bags, with the purchase still in view.' },
+      { label: 'Receipt details', icon: ReceiptText, screen: 1, title: 'Guest means guest', copy: 'Continuing as a guest offers a paper receipt, with no phone number or email needed.' },
+      { label: 'Review items', icon: PackageCheck, screen: 1, title: 'Items come first', copy: 'Every detected item and the total appear straight away, before any account choice.' },
     ],
   },
   finish: {
@@ -99,8 +103,10 @@ const stories: Record<keyof typeof chapters, Record<View, StoryStep[]>> = {
       { label: 'Thank you', icon: CircleHelp, title: 'Unclear when to collect', copy: 'The thank-you screen leaves shoppers guessing when they can take their items.' },
     ],
     after: [
-      { label: 'Release items', icon: Tags, title: 'Alarm removal is visible', copy: 'Item-by-item progress shows why the clothes need to stay in the tray.' },
-      { label: 'Confirmation', icon: Check, title: 'Clear to collect', copy: 'The final screen tells shoppers when they can take their items and leave.' },
+      { label: 'Processing', icon: Tags, screen: 0, title: 'Clear status', copy: 'After paying, the screen shows each item’s alarm being removed, so shoppers know what is happening.' },
+      { label: 'Printing', icon: Printer, screen: 1, title: 'Receipt after every choice', copy: 'With tax-free help moved before payment, nothing is left to decide once the receipt prints.' },
+      { label: 'Tax free', icon: ReceiptText, screen: 0, tag: 'Moved earlier', title: 'Tax-free help before paying', copy: 'Shoppers can ask for tax-free documents from the review or payment screen, not after paying.' },
+      { label: 'Thank you', icon: Check, screen: 0, title: 'Clear to collect', copy: 'Each item turns ready, then the screen says “Take your items”, so shoppers know when to leave.' },
     ],
   },
 };
@@ -159,7 +165,7 @@ export function KioskStory({ chapter }: { chapter: keyof typeof chapters }) {
           {(['before', 'after'] as const).map(side => (
             <div key={side} className="kiosk-story__screen bj-immersive-visual bj-material" data-active={side === view} inert={side !== view}>
               <BershkaScreen station frame={{ ...chapters[chapter][side].frame, annotations: false }} controls={false}
-                showSequence={false} showVersionLabel={false} step={side === view ? current : 0}/>
+                showSequence={false} showVersionLabel={false} step={side === view ? (steps[current].screen ?? current) : 0}/>
             </div>
           ))}
         </div>
@@ -176,7 +182,7 @@ export function KioskStory({ chapter }: { chapter: keyof typeof chapters }) {
             </button>
             <div id={id} className="kiosk-story__panel" aria-hidden={!open}>
               <div>
-                <p className="kiosk-story__meta"><span data-kind={view === 'before' ? 'issue' : 'solution'}>{view === 'before' ? 'Issue' : 'Solution'}</span>{step.label}</p>
+                <p className="kiosk-story__meta"><span data-kind={view === 'before' ? 'issue' : 'solution'}>{view === 'before' ? 'Issue' : 'Solution'}</span>{step.label}{step.tag && <em>{step.tag}</em>}</p>
                 <p className="kiosk-story__copy">{step.copy}</p>
               </div>
             </div>

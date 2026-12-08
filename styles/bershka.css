@@ -132,3 +132,4 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
 @media (prefers-reduced-motion: reduce) {
   .kiosk-story__panel, .kiosk-story__screen, .kiosk-story__trigger { transition: none; }
 }
+.kiosk-story__meta em { padding: 3px 8px; border: 1px solid var(--c-line); border-radius: 999px; font-style: normal; font-size: 11px; letter-spacing: .04em; color: var(--c-ink); }
