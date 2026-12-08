@@ -7,7 +7,7 @@ import { BershkaFlowMap } from '@/components/bershka/bershka-flow-map';
 import { ResearchNote } from '@/components/bershka/bershka-journey';
 import { BershkaChapters, KioskCompare, AccountCompare } from '@/components/bershka/bershka-chapters';
 import { BershkaIssueRail } from '@/components/bershka/bershka-issue-rail';
-import { BershkaSummary } from '@/components/bershka/bershka-summary';
+import { FeatureGrid, type Feature } from '@/components/site/feature-grid';
 
 // Preview of the chapter-based layout. Not linked anywhere and kept out of search until it replaces /work/bershka.
 export const metadata = {
@@ -15,6 +15,18 @@ export const metadata = {
   description: 'An independent redesign of the Bershka self-checkout.',
   robots: { index: false, follow: false },
 };
+
+const screen = (file: string) => `/images/bershka-summary/${file}.webp`;
+const changes: Feature[] = [
+  { kind: 'image', title: 'Start at the tray.', image: screen('tray'), alt: 'Redesigned start screen: Place all items in the tray', width: 1600, height: 938 },
+  { kind: 'image', title: 'Review items first.', image: screen('review'), alt: 'Redesigned review screen listing the detected items before any account choice', width: 1600, height: 938 },
+  { kind: 'image', title: 'Add a bag in place.', image: screen('bag'), alt: 'Redesigned bag screen with a quantity control on each bag', width: 1600, height: 938 },
+  { kind: 'image', title: 'Tax-free help on demand.', image: screen('tax-free'), alt: 'Redesigned tax-free screen offering to request a colleague', width: 1600, height: 938, focus: '0% 30%' },
+  { kind: 'image', title: 'Take your items.', image: screen('collect'), alt: 'Redesigned final screen: Take your items, all alarms removed', width: 1600, height: 938 },
+  { kind: 'image', title: 'Get a paper receipt.', image: screen('receipt'), alt: 'Redesigned thank-you screen confirming the receipt was printed', width: 1600, height: 938 },
+  { kind: 'stat', before: 'Built on', value: '3 months', after: 'working on the shop floor' },
+  { kind: 'stat', before: 'From', value: '17 → 8', after: 'checkout states' },
+];
 
 const PROTOTYPE = '/prototypes/bershka/index.html?annotations=1&interactive=1&screen=start&view=after';
 
@@ -65,7 +77,7 @@ export default function BershkaPreview() {
       <Chapter id="changes" tone="band" eyebrow="In summary"
         title="What changed in the checkout."
         intro={<><strong>Six changes,</strong> from the first moment at the tray to leaving with the clothes.</>}>
-        <div className="container"><BershkaSummary bare/></div>
+        <div className="container"><FeatureGrid items={changes} label="What changed in the checkout"/></div>
       </Chapter>
 
       <Chapter id="outcome" tone="dark" eyebrow="What’s next"
