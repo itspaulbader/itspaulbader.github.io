@@ -6,7 +6,7 @@ import { BadgeCheck, Check, Globe, Headset, Plus, UserRound, type LucideIcon } f
 /* ───────────── Who uses the kiosk ─────────────
    Shopper groups as seen on the shop floor. Each card is the group's name, one line and a
    large icon. No stock portraits. */
-const shoppers: { icon: LucideIcon; name: string; who: string; need: string; broke: string; fix: string }[] = [
+export const shoppers: { icon: LucideIcon; name: string; who: string; need: string; broke: string; fix: string }[] = [
   { icon: BadgeCheck, name: 'Members', who: 'Regulars with the MMBRS app.',
     need: 'Identify in one scan and keep the receipt in the app.',
     broke: 'They had to find their QR code before they could see what had been scanned.',
@@ -56,7 +56,7 @@ export function ShopperTypes() {
 
 /* ───────────── Heuristic review ─────────────
    Every issue annotated on the original kiosk, grouped by Nielsen's ten heuristics. */
-const heuristics: { name: string; count: number; example: string }[] = [
+export const heuristics: { name: string; count: number; example: string }[] = [
   { name: 'Visibility of system status', count: 10, example: 'Terminal readiness is invisible' },
   { name: 'User control and freedom', count: 8, example: 'Account decision arrives too early' },
   { name: 'Minimalist design', count: 6, example: 'Privacy copy overwhelms the task' },
@@ -93,8 +93,9 @@ export function HeuristicReview() {
 
 /* ───────────── Kiosk system ─────────────
    The redesign's rules, drawn from the prototype's own styles. */
-export function KioskSystem() {
-  return <div className="ks">
+export function KioskSystem({ tiles = false }: { /** Only the three equal tiles: palette, type and targets. */ tiles?: boolean } = {}) {
+  return <div className={tiles ? 'ks ks--tiles' : 'ks'}>
+    {!tiles && <>
     <figure className="ks-tile ks-tile--wide ks-anatomy" data-reveal>
       <div className="ks-anatomy__stage">
         <div className="ks-card" aria-hidden="true">
@@ -123,6 +124,7 @@ export function KioskSystem() {
       </ol>
       <figcaption>Five steps, always in view. Shoppers see what’s done, where they are and what’s left.</figcaption>
     </figure>
+    </>}
 
     <figure className="ks-tile ks-palette" data-reveal>
       <ul className="ks-swatches" role="list">

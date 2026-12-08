@@ -7,10 +7,10 @@ import { BeforeAfterToggle } from '@/components/before-after-toggle';
 
 /* Three layouts for the account and receipt chapter, built from the same four points and four screens. */
 
-type Screen = 'choice' | 'receipt';
-type Point = { icon: LucideIcon; screen: Screen; issue: string; issueCopy: string; fix: string; fixCopy: string };
+export type Screen = 'choice' | 'receipt';
+export type Point = { icon: LucideIcon; screen: Screen; issue: string; issueCopy: string; fix: string; fixCopy: string };
 
-const points: Point[] = [
+export const points: Point[] = [
   { icon: ListOrdered, screen: 'choice', issue: 'Equal visual weight', issueCopy: 'Identify, create an account and continue without one look equally demanding, despite asking very different things.',
     fix: 'Different choices look different', fixCopy: 'Member, join and guest each get their own label and look, with the purchase still shown above them.' },
   { icon: Megaphone, screen: 'choice', issue: 'Repeated promotion', issueCopy: 'A MMBRS banner repeats benefits already shown in the create-account option.',
@@ -32,7 +32,7 @@ const images: Record<'original' | 'redesign', Record<Screen, { src: string; alt:
   },
 };
 
-function Shot({ side, screen, className = '' }: { side: 'original' | 'redesign'; screen: Screen; className?: string }) {
+export function Shot({ side, screen, className = '' }: { side: 'original' | 'redesign'; screen: Screen; className?: string }) {
   const image = images[side][screen];
   // eslint-disable-next-line @next/next/no-img-element -- static export, images are pre-sized webp captures.
   return <img className={`ao-shot ${className}`} src={image.src} alt={image.alt} width={1360} height={844} loading="lazy"/>;
