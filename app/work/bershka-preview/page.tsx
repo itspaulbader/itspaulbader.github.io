@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
 import { ShopperTypes, HeuristicReview, KioskSystem } from '@/components/bershka/bershka-research';
+import { BershkaMotion } from '@/components/bershka/bershka-motion';
 import { Highlights } from '@/components/site/highlights';
 import { Chapter, ChapterStep } from '@/components/site/chapter';
 import { BershkaFlowMap } from '@/components/bershka/bershka-flow-map';
@@ -121,5 +122,6 @@ export default function BershkaPreview() {
         </div>
       </Chapter>
     </BershkaChapters>
+    <BershkaMotion/>
   </CaseLayout>;
 }

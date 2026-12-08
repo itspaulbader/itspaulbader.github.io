@@ -162,7 +162,7 @@ html[data-theme='night'] .shopper__visual { background: #3a3b40; }
   padding: clamp(28px, 4.5vw, 64px); border-radius: 32px; background: var(--c-surface); color: var(--c-ink); }
 .heur__stats { display: grid; align-content: start; gap: 44px; }
 .heur__stats dt { font-size: 15px; color: var(--c-muted); }
-.heur__stats dd { margin-top: 4px; font-size: clamp(64px, 7vw, 112px); font-weight: var(--fw-strong); line-height: .95; letter-spacing: -0.055em; }
+.heur__stats dd { margin-top: 4px; font-variant-numeric: tabular-nums; font-size: clamp(64px, 7vw, 112px); font-weight: var(--fw-strong); line-height: .95; letter-spacing: -0.055em; }
 .heur__critical dd { color: var(--c-critical); }
 .heur__chart-title { margin-bottom: 22px; font-size: 15px; color: var(--c-muted); }
 .heur__bars { display: grid; gap: 16px; list-style: none; }
@@ -271,3 +271,55 @@ html[data-theme='night'] .ks-anatomy { background: radial-gradient(70% 120% at 2
   .ks-steps li + li::before { width: 8px; }
   .ks-steps li:not(.current) { gap: 4px; }
 }
+
+/* ───────────── Scroll motion (Bershka preview) ─────────────
+   Hidden states apply only once BershkaMotion has run (html[data-motion]) and only to
+   [data-reveal] blocks not yet in view. Reduced motion: the script never runs, nothing hides.
+   Individual translate/scale properties keep existing transforms intact. */
+:root { --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); }
+html[data-motion] [data-reveal] :is(.shoppers__col, .heur__stats > div, .heur__chart-title, .heur__count, .heur__example, .ks-pin, .ks-steps i, .ks-swatches li, .ks-targets li, .ks-type__hero, .ks-type li),
+html[data-motion] .ks-tile[data-reveal] {
+  transition: opacity .6s var(--ease-out-strong), translate .6s var(--ease-out-strong), scale .5s var(--ease-out-strong);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+html[data-motion] [data-reveal]:not([data-in]) :is(.shoppers__col, .heur__stats > div, .heur__chart-title, .ks-type__hero, .ks-type li) { opacity: 0; translate: 0 16px; }
+html[data-motion] .ks-tile[data-reveal]:not([data-in]) { opacity: 0; translate: 0 28px; }
+html[data-motion] .ks-tile[data-reveal] { transition-delay: calc(var(--d, 0) * 90ms); }
+
+/* Heuristics: stats rise one after another, bars grow in ranked order. */
+html[data-motion] [data-reveal] .heur__stats > div:nth-child(2) { --i: 1; }
+html[data-motion] [data-reveal] .heur__stats > div:nth-child(3) { --i: 2; }
+html[data-motion] [data-reveal] .heur__bar i { transform-origin: left center; transition: scale .9s var(--ease-out-strong); transition-delay: calc(200ms + var(--i, 0) * 55ms); }
+html[data-motion] [data-reveal]:not([data-in]) .heur__bar i { scale: 0 1; }
+html[data-motion] [data-reveal] :is(.heur__count, .heur__example) { transition-delay: calc(350ms + var(--i, 0) * 55ms); }
+html[data-motion] [data-reveal]:not([data-in]) :is(.heur__count, .heur__example) { opacity: 0; }
+
+/* Kiosk system: pins pop in order, steps fill left to right, swatches fan out. */
+html[data-motion] [data-reveal] .ks-pin { transition-delay: calc(450ms + var(--n) * 110ms); }
+.ks-card__eyebrow .ks-pin { --n: 0; } .ks-card__title .ks-pin { --n: 1; } .ks-card__copy .ks-pin { --n: 2; } .ks-card__arrow .ks-pin { --n: 3; }
+html[data-motion] [data-reveal]:not([data-in]) .ks-pin { opacity: 0; scale: .6; }
+html[data-motion] [data-reveal] .ks-anatomy__notes li { transition: opacity .6s var(--ease-out-strong), translate .6s var(--ease-out-strong); }
+html[data-motion] [data-reveal] .ks-anatomy__notes li:nth-child(1) { transition-delay: 450ms; }
+html[data-motion] [data-reveal] .ks-anatomy__notes li:nth-child(2) { transition-delay: 560ms; }
+html[data-motion] [data-reveal] .ks-anatomy__notes li:nth-child(3) { transition-delay: 670ms; }
+html[data-motion] [data-reveal] .ks-anatomy__notes li:nth-child(4) { transition-delay: 780ms; }
+html[data-motion] [data-reveal]:not([data-in]) .ks-anatomy__notes li { opacity: 0; translate: 12px 0; }
+
+.ks-steps li:nth-child(1) { --s: 0; } .ks-steps li:nth-child(2) { --s: 1; } .ks-steps li:nth-child(3) { --s: 2; } .ks-steps li:nth-child(4) { --s: 3; } .ks-steps li:nth-child(5) { --s: 4; }
+html[data-motion] [data-reveal] .ks-steps i { transition-delay: calc(300ms + var(--s) * 160ms); }
+html[data-motion] [data-reveal]:not([data-in]) .ks-steps i { opacity: 0; scale: .7; }
+html[data-motion] [data-reveal] .ks-steps li + li::before { transform-origin: left center; transition: scale .4s var(--ease-out-strong); transition-delay: calc(220ms + var(--s) * 160ms); }
+html[data-motion] [data-reveal]:not([data-in]) .ks-steps li + li::before { scale: 0 1; }
+
+.ks-swatches li:nth-child(1) { --i: 0; } .ks-swatches li:nth-child(2) { --i: 1; } .ks-swatches li:nth-child(3) { --i: 2; } .ks-swatches li:nth-child(4) { --i: 3; } .ks-swatches li:nth-child(5) { --i: 5; }
+html[data-motion] [data-reveal] .ks-swatches li { transition-delay: calc(200ms + var(--i) * 70ms); }
+html[data-motion] [data-reveal]:not([data-in]) .ks-swatches li { opacity: 0; translate: -18px 0; }
+html[data-motion] [data-reveal]:not([data-in]) .ks-swatches li.is-ok { translate: 0 0; scale: .8; }
+
+.ks-type li:nth-child(1) { --i: 2; } .ks-type li:nth-child(2) { --i: 3; } .ks-type li:nth-child(3) { --i: 4; } .ks-type li:nth-child(4) { --i: 5; }
+.ks-targets li:nth-child(1) { --i: 2; } .ks-targets li:nth-child(2) { --i: 3; } .ks-targets li:nth-child(3) { --i: 4; }
+html[data-motion] [data-reveal]:not([data-in]) .ks-targets li { opacity: 0; translate: 0 12px; }
+
+/* The sample buttons feel pressable. */
+.ks-btn { transition: scale .16s var(--ease-out-strong); }
+@media (hover: hover) and (pointer: fine) { .ks-btn:active { scale: .97; } }

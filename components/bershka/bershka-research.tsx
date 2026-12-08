@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { BadgeCheck, Check, Globe, Headset, UserRound, type LucideIcon } from 'lucide-react';
 
 /* ───────────── Who uses the kiosk ─────────────
@@ -34,16 +34,16 @@ export function ShopperTypes() {
     { key: 'broke', label: 'Where it broke', kind: 'issue' },
     { key: 'fix', label: 'In the redesign', kind: 'solution' },
   ];
-  return <div className="shoppers" role="table" aria-label="Shopper groups compared">
+  return <div className="shoppers" role="table" aria-label="Shopper groups compared" data-reveal>
     <div className="shoppers__row shoppers__row--head" role="row">
-      {shoppers.map(({ icon: Icon, name, who, visual }) => <div key={name} className="shoppers__col" role="columnheader">
+      {shoppers.map(({ icon: Icon, name, who, visual }, i) => <div key={name} className="shoppers__col" role="columnheader" style={{ '--i': i } as CSSProperties}>
         <div className="shopper__visual">{visual}</div>
         <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
         <h4>{who}</h4>
       </div>)}
     </div>
-    {rows.map(row => <div key={row.key} className="shoppers__row" role="row" data-kind={row.kind}>
-      {shoppers.map(shopper => <div key={shopper.name} className="shoppers__col" role="cell">
+    {rows.map((row, r) => <div key={row.key} className="shoppers__row" role="row" data-kind={row.kind}>
+      {shoppers.map((shopper, i) => <div key={shopper.name} className="shoppers__col" role="cell" style={{ '--i': i + (r + 1) * 2 } as CSSProperties}>
         <p className="shoppers__label">{row.label}</p>
         <p className="shoppers__text">{shopper[row.key]}</p>
       </div>)}
@@ -68,16 +68,16 @@ const heuristics: { name: string; count: number; example: string }[] = [
 const max = Math.max(...heuristics.map(h => h.count));
 
 export function HeuristicReview() {
-  return <div className="heur">
+  return <div className="heur" data-reveal>
     <dl className="heur__stats">
-      <div><dt>Screens reviewed</dt><dd>16</dd></div>
-      <div><dt>Issues found</dt><dd>48</dd></div>
-      <div className="heur__critical"><dt>Rated critical</dt><dd>27</dd></div>
+      <div><dt>Screens reviewed</dt><dd data-count="16">16</dd></div>
+      <div><dt>Issues found</dt><dd data-count="48">48</dd></div>
+      <div className="heur__critical"><dt>Rated critical</dt><dd data-count="27">27</dd></div>
     </dl>
     <div className="heur__chart">
       <p className="heur__chart-title">Issues per heuristic</p>
       <ol className="heur__bars">
-        {heuristics.map((h, i) => <li key={h.name} className={i < 2 ? 'is-top' : undefined}>
+        {heuristics.map((h, i) => <li key={h.name} className={i < 2 ? 'is-top' : undefined} style={{ '--i': i } as CSSProperties}>
           <span className="heur__name">{h.name}</span>
           <span className="heur__bar" aria-hidden="true"><i style={{ width: `${(h.count / max) * 100}%` }}/></span>
           <strong className="heur__count">{h.count}</strong>
@@ -92,7 +92,7 @@ export function HeuristicReview() {
    The redesign's rules, drawn from the prototype's own styles. */
 export function KioskSystem() {
   return <div className="ks">
-    <figure className="ks-tile ks-tile--wide ks-anatomy">
+    <figure className="ks-tile ks-tile--wide ks-anatomy" data-reveal>
       <div className="ks-anatomy__stage">
         <div className="ks-card" aria-hidden="true">
           <span className="ks-card__eyebrow">No account<i className="ks-pin">1</i></span>
@@ -110,7 +110,7 @@ export function KioskSystem() {
       <figcaption>Anatomy of a choice card</figcaption>
     </figure>
 
-    <figure className="ks-tile ks-tile--wide ks-tile--dark">
+    <figure className="ks-tile ks-tile--wide ks-tile--dark" data-reveal>
       <ol className="ks-steps" aria-hidden="true">
         <li className="done"><i><Check size={14} strokeWidth={2.6}/></i>Items</li>
         <li className="done"><i><Check size={14} strokeWidth={2.6}/></i>Bags</li>
@@ -121,7 +121,7 @@ export function KioskSystem() {
       <figcaption>Five steps, always in view. Shoppers see what’s done, where they are and what’s left.</figcaption>
     </figure>
 
-    <figure className="ks-tile ks-palette">
+    <figure className="ks-tile ks-palette" data-reveal>
       <ul className="ks-swatches" role="list">
         <li style={{ background: 'oklch(14.5% 0 0)' }}><span>Ink</span></li>
         <li style={{ background: 'oklch(55.6% 0 0)' }}><span>Grey</span></li>
@@ -132,7 +132,7 @@ export function KioskSystem() {
       <figcaption><b>One palette.</b> Black, white and grey carry the interface. Green appears only when something is ready.</figcaption>
     </figure>
 
-    <figure className="ks-tile ks-type">
+    <figure className="ks-tile ks-type" data-reveal style={{ '--d': 1 } as CSSProperties}>
       <p className="ks-type__hero" aria-hidden="true">Aa</p>
       <ul role="list">
         <li><span>Display</span><small>48</small></li>
@@ -143,7 +143,7 @@ export function KioskSystem() {
       <figcaption><b>Four sizes.</b> Nothing else.</figcaption>
     </figure>
 
-    <figure className="ks-tile ks-targets">
+    <figure className="ks-tile ks-targets" data-reveal style={{ '--d': 2 } as CSSProperties}>
       <ul role="list" aria-hidden="true">
         <li><span className="ks-btn ks-btn--primary" style={{ height: 60 }}>Pay 199,00 DKK</span><small>60</small></li>
         <li><span className="ks-btn" style={{ height: 52 }}>← Back</span><small>52</small></li>
