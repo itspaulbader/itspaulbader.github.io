@@ -19,6 +19,17 @@ const shelf = [
   { kind: 'Listening', title: 'Detour', by: 'Album', cover: '/images/shelf/detour.webp', width: 600, height: 600 },
 ];
 
+// Brand and visual work, linking out to the full shots on Dribbble.
+const dribbble = 'https://dribbble.com/itspaulbader';
+const shots = [
+  { title: 'Meta Learn', kind: 'Brand and app launch', image: 'meta-learn', href: '/shots/25290402-Meta-Learn', width: 1200, height: 900 },
+  { title: 'Alvas.ai', kind: 'Identity and investor deck', image: 'alvas', href: '/shots/25290490-Alvas', width: 1200, height: 900 },
+  { title: 'Chicago Burger House', kind: 'Identity and packaging', image: 'chicago-burger-house', href: '/shots/20758611-Chicago-Burger-House', width: 1200, height: 900 },
+  { title: 'Polaris', kind: 'Banking app UI', image: 'polaris', href: '/shots/20758521-Polaris', width: 1200, height: 810 },
+  { title: 'Grundfos', kind: 'Corporate brand and print', image: 'grundfos', href: '/shots/20758621-Grundfos', width: 1200, height: 810 },
+  { title: 'Custimy', kind: 'Product marketing', image: 'custimy', href: '/shots/22894246-Custimy', width: 1200, height: 800 },
+];
+
 const educationLogos: Record<string, string> = {
   'University College of Northern Denmark': '/images/education/ucn.svg',
   'Business Academy Aarhus': '/images/education/baaa.ico',
@@ -114,7 +125,23 @@ export default function About() {
         </div>
       </Section>
 
-      <Section id="shelf" band labelledBy="shelf-title">
+      <Section id="visual-work" band labelledBy="visual-work-title">
+        <div className="container">
+          <SectionHead id="visual-work-title" title="Brand and visual work." lede="Identities, packaging, launch campaigns and app UI, outside the case studies."/>
+          <ul className="shots" aria-label="Selected shots on Dribbble">
+            {shots.map(shot => <li key={shot.title}>
+              <a className="shot" href={`https://dribbble.com${shot.href}`} target="_blank" rel="noreferrer">
+                <span className="shot__media"><MediaImage src={`/images/dribbble/${shot.image}.webp`} alt="" width={shot.width} height={shot.height} loading="lazy"/></span>
+                <span className="shot__text"><strong>{shot.title}</strong><span>{shot.kind}</span></span>
+                <ArrowUpRight className="shot__icon" aria-hidden="true"/>
+              </a>
+            </li>)}
+          </ul>
+          <a className="btn btn--secondary shots__more" href={dribbble} target="_blank" rel="noreferrer">More on Dribbble<ArrowUpRight aria-hidden="true"/></a>
+        </div>
+      </Section>
+
+      <Section id="shelf" labelledBy="shelf-title">
         <div className="container">
           <SectionHead id="shelf-title" title="Off the clock." lede="What I’m watching, reading and listening to right now."/>
           <ul className="shelf" aria-label="Currently on my shelf">

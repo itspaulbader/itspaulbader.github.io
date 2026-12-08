@@ -155,3 +155,20 @@ html[data-theme='night'] .cta-band__list li { border-color: var(--c-line); }
 /* Three covers: keep them book-sized rather than filling each column. */
 .shelf__item .shelf__cover { max-width: 230px; }
 .shelf__item--square .shelf__cover { max-width: 270px; }
+
+/* About: brand and visual work, linking to Dribbble. */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.shot { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-3) var(--space-2); color: inherit; text-decoration: none; }
+.shot__media { grid-column: 1 / -1; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-lg); background: var(--c-surface); }
+.shot__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.shot:hover .shot__media img { transform: scale(1.03); }
+.shot__text { display: grid; gap: 2px; }
+.shot__text strong { font-size: var(--fs-h4); font-weight: var(--fw-strong); letter-spacing: var(--ls-h4); line-height: 1.25; }
+.shot__text span { font-size: 15px; color: var(--c-muted); }
+.shot__icon { width: 18px; height: 18px; color: var(--c-muted); transition: transform .2s ease, color .2s ease; }
+.shot:hover .shot__icon { color: var(--c-ink); transform: translate(2px, -2px); }
+.shot:focus-visible { outline: none; } .shot:focus-visible .shot__media { outline: 2px solid var(--c-ink); outline-offset: 3px; }
+.shots__more { margin-top: var(--space-7); }
+@media (max-width: 900px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .shots { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .shot__media img, .shot__icon { transition: none; } .shot:hover .shot__media img { transform: none; } }
