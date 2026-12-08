@@ -14,7 +14,6 @@ export const metadata = {
 
 // Off-the-clock shelf. Covers are small identifying images only; sources are in public/images/shelf/.
 const shelf = [
-  { kind: 'Watching', title: 'American Horror Story: 13', by: 'FX', cover: '/images/shelf/ahs-13.webp', width: 480, height: 600 },
   { kind: 'Watching', title: 'The Gilded Age', by: 'HBO', cover: '/images/shelf/gilded-age.webp', width: 480, height: 711 },
   { kind: 'Reading', title: 'A Clash of Kings', by: 'George R. R. Martin', cover: '/images/shelf/clash-of-kings.webp', width: 299, height: 450 },
   { kind: 'Listening', title: 'Detour', by: 'Album', cover: '/images/shelf/detour.webp', width: 600, height: 600 },

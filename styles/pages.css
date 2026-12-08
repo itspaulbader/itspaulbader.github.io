@@ -126,7 +126,7 @@ html[data-theme='night'] .cta-band__list li { border-color: var(--c-line); }
 @media (max-width: 860px) { .about-skills { grid-template-columns: minmax(0, 1fr); } }
 
 /* Off-the-clock shelf: covers stand on one plank, bottoms aligned, captions below. */
-.shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: clamp(16px, 3vw, 40px); row-gap: 0;
+.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: clamp(16px, 3vw, 40px); row-gap: 0;
   list-style: none; padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 48px) clamp(28px, 4vw, 40px); border-radius: var(--r-lg); background: var(--c-surface); }
 .shelf__item { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
 .shelf__stand { display: flex; align-items: flex-end; justify-content: center; position: relative; padding-bottom: 12px; margin: 0 calc(clamp(16px, 3vw, 40px) / -2) 18px; }
@@ -152,3 +152,6 @@ html[data-theme='night'] .cta-band__list li { border-color: var(--c-line); }
 .not-found { display: grid; align-content: center; justify-items: start; gap: var(--space-5); min-height: 72svh; padding-top: 140px; padding-bottom: var(--section); }
 .not-found .h-display { max-width: 12ch; }
 .not-found .lede { max-width: 42ch; }
+/* Three covers: keep them book-sized rather than filling each column. */
+.shelf__item .shelf__cover { max-width: 230px; }
+.shelf__item--square .shelf__cover { max-width: 270px; }
