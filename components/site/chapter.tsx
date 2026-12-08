@@ -8,12 +8,13 @@ type Tone = 'light' | 'band' | 'dark';
  * whose first phrase is set in ink and the rest in grey. Then one main visual.
  * Chapters alternate light and band backgrounds; the closing chapter is dark.
  */
-export function Chapter({ id, eyebrow, title, intro, action, tone = 'light', className = '', children }: {
+export function Chapter({ id, eyebrow, title, intro, action, tone = 'light', center = false, className = '', children }: {
   id: string; eyebrow: string; title: ReactNode; intro?: ReactNode; action?: ReactNode;
-  tone?: Tone; className?: string; children?: ReactNode;
+  tone?: Tone; /** Centre the head over a centred visual, for a chapter that should break the rhythm. */ center?: boolean;
+  className?: string; children?: ReactNode;
 }) {
   return <section id={id} aria-labelledby={`${id}-title`} tabIndex={-1}
-    className={`chapter chapter--${tone}${className ? ` ${className}` : ''}`}>
+    className={`chapter chapter--${tone}${center ? ' chapter--center' : ''}${className ? ` ${className}` : ''}`}>
     <div className="container chapter__head">
       <p className="chapter__eyebrow">{eyebrow}</p>
       <h2 id={`${id}-title`} className="chapter__title">{title}</h2>

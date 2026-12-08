@@ -7,7 +7,7 @@ import { Highlights } from '@/components/site/highlights';
 import { Chapter, ChapterStep } from '@/components/site/chapter';
 import { BershkaFlowMap } from '@/components/bershka/bershka-flow-map';
 import { ResearchNote } from '@/components/bershka/bershka-journey';
-import { BershkaChapters, KioskStory } from '@/components/bershka/bershka-chapters';
+import { BershkaChapters, KioskShowcase, KioskStory } from '@/components/bershka/bershka-chapters';
 import { BershkaIssueRail } from '@/components/bershka/bershka-issue-rail';
 import { FeatureGrid, type Feature } from '@/components/site/feature-grid';
 import { TrayVisual, ReviewVisual, BagVisual, TaxFreeVisual, AlarmVisual, ReceiptVisual } from '@/components/bershka/bershka-change-visuals';
@@ -76,10 +76,10 @@ export default function BershkaPreview() {
         <KioskStory chapter="begin"/>
       </Chapter>
 
-      <Chapter id="account-choices" tone="band" eyebrow="Account and receipt."
+      <Chapter id="account-choices" tone="dark" center eyebrow="Before paying."
         title="Account and receipt choices, together."
         intro={<><strong>Once the clothes are reviewed,</strong> shoppers choose how to check out and how to get their receipt, without being asked for details they don’t need.</>}>
-        <KioskStory chapter="account"/>
+        <KioskShowcase chapter="account"/>
       </Chapter>
 
       <Chapter id="design-details" eyebrow="Along the way."
