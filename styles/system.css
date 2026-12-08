@@ -482,6 +482,7 @@ html[data-theme='night'] .cta-band__panel .accordion-body { color: var(--c-muted
 .chapter__panel { padding: clamp(16px, 3vw, 40px); border-radius: var(--r-lg); background: var(--c-surface); }
 .chapter__step { margin-top: clamp(80px, 10vw, 140px); }
 .chapter__step-head { margin-bottom: clamp(28px, 3vw, 40px); }
+.chapter__step-intro { max-width: 52ch; margin-top: var(--space-4); font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--c-muted); }
 .chapter__step-head h3 { max-width: 20ch; font-size: var(--fs-h3-lg); font-weight: var(--fw-title); line-height: 1.1; letter-spacing: var(--ls-h3); text-wrap: balance; }
 .chapter__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .chapter__tile { display: grid; align-content: start; gap: var(--space-4); padding: clamp(28px, 3.5vw, 44px); border-radius: var(--r-lg); background: var(--c-surface); }

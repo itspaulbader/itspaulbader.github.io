@@ -1,8 +1,9 @@
 import { ArrowRight } from 'lucide-react';
 import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
+import { ShopperTypes, HeuristicReview, KioskSystem } from '@/components/bershka/bershka-research';
 import { Highlights } from '@/components/site/highlights';
-import { Chapter } from '@/components/site/chapter';
+import { Chapter, ChapterStep } from '@/components/site/chapter';
 import { BershkaFlowMap } from '@/components/bershka/bershka-flow-map';
 import { ResearchNote } from '@/components/bershka/bershka-journey';
 import { BershkaChapters, KioskStory } from '@/components/bershka/bershka-chapters';
@@ -36,6 +37,15 @@ export default function BershkaPreview() {
       image={{ src: '/images/bershka-checkout-cover.webp', mobile: '/images/bershka-checkout-cover-mobile.webp', width: 1672, height: 941,
         alt: 'A shopper reaches across an oak counter to review items on the Bershka checkout screen.' }}/>
 
+    <div className="container">
+      <dl className="case-facts">
+        <div><dt>Role</dt><dd>Independent redesign: UX, UI and prototype</dd></div>
+        <div><dt>Context</dt><dd>3 months working in a Bershka store</dd></div>
+        <div><dt>Scope</dt><dd>Self-checkout kiosk, from tray to exit</dd></div>
+        <div><dt>Research</dt><dd>In-store observation, flow mapping, heuristic review</dd></div>
+      </dl>
+    </div>
+
     <Highlights items={[
       { title: 'Working in store showed me where shoppers needed help.', tone: 'dark', image: '/images/paul-bershka-checkout.jpeg', alt: 'Paul beside the Bershka self-checkout he worked with in store', focusMobile: '54% 40%' },
       { title: 'Check your items first. Then choose how to check out.', image: '/images/highlights/bershka-garment-scan.webp', alt: 'Hands placing folded clothes into the recessed scanning basket of the checkout', focusMobile: '62% 58%' },
@@ -46,9 +56,17 @@ export default function BershkaPreview() {
     <BershkaChapters>
       <Chapter id="research" tone="band" eyebrow="The problem"
         title="Shoppers needed help with more than payment."
-        intro={<><strong>During three months working at Bershka,</strong> I saw customers hesitate at account choices, backtrack through checkout and miss instructions after payment. I reconstructed the checkout from reference photos and mapped it against what I saw on the shop floor.</>}
+        intro={<><strong>During three months working at Bershka,</strong> I saw customers hesitate at account choices, backtrack through checkout and miss instructions after payment. I reconstructed the checkout from reference photos, mapped it against what I saw on the shop floor and reviewed every screen against usability heuristics.</>}
         action={<ResearchNote/>}>
         <div className="container"><div className="chapter__panel"><BershkaFlowMap bare/></div></div>
+        <ChapterStep id="shoppers" title="One screen, four kinds of shopper."
+          intro={<p className="chapter__step-intro">A self-checkout serves everyone who walks in. From the shop floor, four groups stood out, each with a different need.</p>}>
+          <div className="container"><ShopperTypes/></div>
+        </ChapterStep>
+        <ChapterStep id="heuristics" title="48 issues across 16 screens."
+          intro={<p className="chapter__step-intro">I reviewed each screen of the original against Nielsen’s ten usability heuristics. Most problems came down to the kiosk not saying what was happening, or not letting shoppers change course.</p>}>
+          <div className="container"><HeuristicReview/></div>
+        </ChapterStep>
       </Chapter>
 
       <Chapter id="journey-begin" eyebrow="Starting checkout"
@@ -79,6 +97,12 @@ export default function BershkaPreview() {
         title="What changed in the checkout."
         intro={<><strong>Six changes,</strong> from the first moment at the tray to leaving with the clothes.</>}>
         <div className="container"><FeatureGrid items={changes} label="What changed in the checkout"/></div>
+      </Chapter>
+
+      <Chapter id="kiosk-system" tone="band" eyebrow="Kiosk system"
+        title="One system across every screen."
+        intro={<><strong>Black, white and grey, with green only for “ready”.</strong> One type scale, one layout and touch targets that never drop below 48 pixels.</>}>
+        <div className="container"><KioskSystem/></div>
       </Chapter>
 
       <Chapter id="outcome" tone="dark" eyebrow="What’s next"
