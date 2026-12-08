@@ -1989,6 +1989,7 @@
 <link rel="stylesheet" href="/prototypes/bershka/redesign.css">
 <link rel="stylesheet" href="/prototypes/bershka/redesign-annotations.css">
 <link rel="stylesheet" href="/prototypes/bershka/viewer.css">
+<link rel="stylesheet" href="/prototypes/bershka/redesign-polish.css">
 <style>/* Portfolio-only presentation. Keep the original kiosk styles isolated. */
 html:has(body[data-embed="true"]), body[data-embed="true"] { overflow: hidden; }
 .portfolio-return { display: none; }
@@ -3066,8 +3067,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div class="rd-logo">BERSHKA</div>
         <div class="rd-progress"><span>Self checkout</span></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
-          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()">Help</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
+          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Help</button>
         </div>
       </header>
       <main class="rd-body rd-idle-layout">
@@ -3119,10 +3120,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <div class="rd-shell">
       <header class="rd-header">
         <div class="rd-logo">BERSHKA</div>
-        <div class="rd-progress"><span id="rd-account-heading">Bershka MMBRS</span></div>
+        <div class="rd-progress"><span class="rd-progress-label" id="rd-account-heading">Bershka MMBRS</span><ol class="rd-steps" aria-label="Checkout progress"><li class="rd-step done"><i>1</i>Items</li><li class="rd-step done"><i>2</i>Bags</li><li class="rd-step current" aria-current="step"><i>3</i>Account</li><li class="rd-step todo"><i>4</i>Payment</li><li class="rd-step todo"><i>5</i>Collect</li></ol></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
-          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()">Help</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
+          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Help</button>
         </div>
       </header>
       <main class="rd-body rd-account-layout">
@@ -3233,10 +3234,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <div class="rd-shell">
       <header class="rd-header">
         <div class="rd-logo">BERSHKA</div>
-        <div class="rd-progress"><span>Items</span></div>
+        <div class="rd-progress"><span class="rd-progress-label">Items</span><ol class="rd-steps" aria-label="Checkout progress"><li class="rd-step current" aria-current="step"><i>1</i>Items</li><li class="rd-step todo"><i>2</i>Bags</li><li class="rd-step todo"><i>3</i>Account</li><li class="rd-step todo"><i>4</i>Payment</li><li class="rd-step todo"><i>5</i>Collect</li></ol></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
-          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()">Help</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
+          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Help</button>
         </div>
       </header>
       <main class="rd-body rd-review-layout">
@@ -3262,10 +3263,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <div class="rd-shell">
       <header class="rd-header">
         <div class="rd-logo">BERSHKA</div>
-        <div class="rd-progress"><span>Bags</span></div>
+        <div class="rd-progress"><span class="rd-progress-label">Bags</span><ol class="rd-steps" aria-label="Checkout progress"><li class="rd-step done"><i>1</i>Items</li><li class="rd-step current" aria-current="step"><i>2</i>Bags</li><li class="rd-step todo"><i>3</i>Account</li><li class="rd-step todo"><i>4</i>Payment</li><li class="rd-step todo"><i>5</i>Collect</li></ol></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
-          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()">Help</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
+          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Help</button>
         </div>
       </header>
       <main class="rd-body rd-bag-layout">
@@ -3289,10 +3290,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <div class="rd-shell">
       <header class="rd-header">
         <div class="rd-logo">BERSHKA</div>
-        <div class="rd-progress"><span>Payment</span></div>
+        <div class="rd-progress"><span class="rd-progress-label">Payment</span><ol class="rd-steps" aria-label="Checkout progress"><li class="rd-step done"><i>1</i>Items</li><li class="rd-step done"><i>2</i>Bags</li><li class="rd-step done"><i>3</i>Account</li><li class="rd-step current" aria-current="step"><i>4</i>Payment</li><li class="rd-step todo"><i>5</i>Collect</li></ol></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
-          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()">Help</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
+          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Help</button>
         </div>
       </header>
       <main class="rd-body rd-payment-layout">
@@ -3319,10 +3320,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <div class="rd-shell">
       <header class="rd-header">
         <div class="rd-logo">BERSHKA</div>
-        <div class="rd-progress"><span>Payment complete</span></div>
+        <div class="rd-progress"><span class="rd-progress-label">Payment complete</span><ol class="rd-steps" aria-label="Checkout progress"><li class="rd-step done"><i>1</i>Items</li><li class="rd-step done"><i>2</i>Bags</li><li class="rd-step done"><i>3</i>Account</li><li class="rd-step done"><i>4</i>Payment</li><li class="rd-step current" aria-current="step"><i>5</i>Collect</li></ol></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
-          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()">Help</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
+          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Help</button>
         </div>
       </header>
       <main class="rd-body rd-release-layout">
@@ -3344,8 +3345,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div class="rd-logo">BERSHKA</div>
         <div class="rd-progress" aria-hidden="true"></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
-          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()">Help</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
+          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Help</button>
         </div>
       </header>
       <main class="rd-success-body">
@@ -3368,14 +3369,19 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div class="rd-logo">BERSHKA</div>
         <div class="rd-progress"><span>Tax free</span></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
-          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()">Help</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
+          <button class="rd-header-button" type="button" onclick="requestRedesignStaffAssist()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Help</button>
         </div>
       </header>
       <main class="rd-body rd-vat-layout">
         <section class="rd-vat-main">
           <h1 class="rd-display large">Tax-free<br>documents.</h1>
           <p class="rd-copy">A colleague needs to verify your travel documents.</p>
+          <ol class="rd-vat-steps">
+            <li><i>1</i><span><b>Request a colleague</b>They come to this checkout.</span></li>
+            <li><i>2</i><span><b>Show your passport</b>The colleague checks it here.</span></li>
+            <li><i>3</i><span><b>Continue checkout</b>Pick up where you left off.</span></li>
+          </ol>
         </section>
         <aside class="rd-vat-aside">
           <button class="rd-primary" type="button" onclick="requestRedesignStaffAssist('imp-vat-refund')">Request a colleague</button>
@@ -3392,7 +3398,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div class="rd-logo">BERSHKA</div>
         <div class="rd-progress"><span>Staff assistance</span></div>
         <div class="rd-header-actions">
-          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()">Language</button>
+          <button class="rd-header-button" type="button" onclick="openRedesignLanguage()"><svg class="rd-header-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Language</button>
           <button class="rd-header-button" type="button" onclick="closeRedesignStaffAssist()">Close</button>
         </div>
       </header>
@@ -3683,7 +3689,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     ],
     'imp-vat-refund': [
       { number:1, x:54, y:40, category:'flow', title:'A requested utility, not a detour', body:'Tax-free support is available from review and payment when a customer asks for it. It no longer interrupts every customer after payment and printing.' },
-      { number:2, x:91, y:59, placement:'above', category:'experience', title:'Explain the assistance step', body:'The screen says a colleague must verify travel documents, provides one request action, and keeps Back to checkout available. It explains the next step without claiming eligibility.' }
+      { number:2, x:91, y:72, placement:'above', category:'experience', title:'Explain the assistance step', body:'The screen says a colleague must verify travel documents, provides one request action, and keeps Back to checkout available. It explains the next step without claiming eligibility.' }
     ],
     'imp-vat-staff': [
       { number:1, x:53, y:62, placement:'above', category:'experience', title:'Acknowledge the request', body:'A colleague is on the way and the checkout number is visible. The customer-facing state explains the handoff instead of presenting an employee-access action.' },
@@ -4002,7 +4008,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       button.setAttribute('aria-pressed', String(selected));
     });
     document.querySelectorAll('.rd-header-actions .rd-header-button:first-child').forEach(button => {
-      button.textContent = language;
+      button.lastChild.nodeValue = language;
     });
     closeRedesignLanguage();
   }
