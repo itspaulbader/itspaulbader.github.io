@@ -67,65 +67,68 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
 .case--chapters .bf-map--bare { --background: transparent; }
 
 /* ── Scroll-driven kiosk story ────────────────────────────────
-   Desktop: the kiosk is pinned on the left; step cards scroll past on the right
-   and the one crossing the middle of the viewport drives the kiosk.
-   Phones: the kiosk is pinned to the top and the cards scroll underneath. */
+   The section is tall; inside it the kiosk and an accordion of every step stay pinned.
+   Scrolling advances the accordion and fills the active step's line. */
 .kiosk-story {
-  --story-top: 96px;
-  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); column-gap: clamp(28px, 4vw, 64px);
+  --story-top: 88px;
+  position: relative; height: calc(100vh + var(--story-steps) * 55vh);
   width: min(1320px, calc(100% - 2 * var(--gutter))); margin-inline: auto;
 }
-.kiosk-story__stage {
-  position: sticky; top: var(--story-top); align-self: start;
-  height: calc(100vh - var(--story-top) - 24px); min-height: 460px; max-height: 860px;
-  display: grid; grid-template-rows: auto auto; align-content: center; gap: 20px;
+.kiosk-story__pin {
+  position: sticky; top: var(--story-top);
+  height: calc(100vh - var(--story-top) - 16px); max-height: 900px;
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); column-gap: clamp(28px, 4vw, 64px); align-items: center;
 }
+.kiosk-story__stage { display: grid; gap: 20px; }
 .kiosk-story__switch { display: flex; justify-content: center; }
 .kiosk-story__screens { position: relative; display: grid; }
-.kiosk-story__screen { grid-area: 1 / 1; transition: opacity .35s ease, visibility 0s linear .35s; }
+.kiosk-story__screen { grid-area: 1 / 1; overflow: hidden; border-radius: 28px; transition: opacity .35s ease, visibility 0s linear .35s; }
 .kiosk-story__screen[data-active='false'] { opacity: 0; visibility: hidden; }
 .kiosk-story__screen[data-active='true'] { transition-delay: 0s; }
 .case--chapters .kiosk-story .bj-immersive-visual { width: 100%; max-width: none; margin: 0; padding: 0; background: transparent; }
 .kiosk-story .bk-sequence-screen, .kiosk-story .bk-screen { width: 100%; }
-.kiosk-story__screen { overflow: hidden; border-radius: 28px; }
 /* Zoom the whole counter as one piece so the monitor reads larger; the tray stays in frame. */
 .kiosk-story .bk-screen { transform: scale(1.15); transform-origin: 80% 22%; }
 
-/* Steps: each card owns most of a viewport of scroll; the list keeps the length of the longer side. */
-.kiosk-story__steps {
-  list-style: none; margin: 0; padding: 30vh 0 34vh;
-  min-height: calc(var(--story-steps) * 70vh + 64vh);
+/* Accordion: every step listed, the active one open with its line filling as you scroll. */
+.kiosk-story__steps { list-style: none; margin: 0; padding: 0; align-self: center; }
+.kiosk-story__step { position: relative; }
+.kiosk-story__trigger {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 22px 0 18px; border: 0; background: none; cursor: pointer;
+  color: var(--c-muted); text-align: left; font: inherit;
+  font-size: clamp(19px, 1.6vw, 23px); font-weight: var(--fw-title); letter-spacing: -0.02em; line-height: 1.2;
+  transition: color .25s ease;
 }
-.kiosk-story__step { min-height: 70vh; display: flex; align-items: center; }
-.kiosk-story__card {
-  display: grid; gap: 10px; width: 100%; padding: 28px 28px 30px; border-radius: 24px;
-  background: var(--c-surface); color: var(--c-ink);
-  opacity: .32; transform: scale(.97); transform-origin: left center;
-  transition: opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1);
-}
-.kiosk-story__step[data-active='true'] .kiosk-story__card { opacity: 1; transform: none; }
-.kiosk-story__meta { display: flex; gap: 10px; align-items: baseline; font-size: 13px; font-weight: var(--fw-strong); letter-spacing: .02em; color: var(--c-muted); }
-.kiosk-story__meta span { font-variant-numeric: tabular-nums; color: var(--c-ink); }
-.kiosk-story__icon { width: 30px; height: 30px; margin-top: 14px; color: #e5484d; }
-.kiosk-story__card[data-kind='solution'] .kiosk-story__icon { color: #1f9d55; }
-.kiosk-story__kind { margin-top: 4px; font-size: 12px; font-weight: var(--fw-strong); letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
-.kiosk-story__card h3 { font-size: clamp(24px, 2.1vw, 30px); font-weight: var(--fw-title); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
-.kiosk-story__card > p:last-child { font-size: 17px; line-height: 1.5; color: var(--c-muted); text-wrap: pretty; }
+.kiosk-story__trigger:hover, .kiosk-story__step[data-active='true'] .kiosk-story__trigger { color: var(--c-ink); }
+.kiosk-story__trigger:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 4px; border-radius: 6px; }
+.kiosk-story__icon { flex: none; width: 22px; height: 22px; }
+.kiosk-story__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.7,.2,1); }
+.kiosk-story__panel > div { overflow: hidden; }
+.kiosk-story__step[data-active='true'] .kiosk-story__panel { grid-template-rows: 1fr; }
+.kiosk-story__meta { display: flex; align-items: center; gap: 10px; padding-left: 36px; font-size: 13px; font-weight: var(--fw-strong); color: var(--c-muted); }
+.kiosk-story__meta span { padding: 3px 8px; border-radius: 999px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #c2362f; background: rgb(229 72 77 / .1); }
+.kiosk-story__meta span[data-kind='solution'] { color: #17804a; background: rgb(31 157 85 / .12); }
+.kiosk-story__copy { padding: 10px 0 22px 36px; font-size: 17px; line-height: 1.5; color: var(--c-muted); text-wrap: pretty; }
+.kiosk-story__line { display: block; height: 1px; background: var(--c-line); }
+.kiosk-story__line i { display: block; height: 2px; margin-top: -0.5px; width: 0; background: var(--c-ink); }
+.kiosk-story__step[data-done='true'] .kiosk-story__line i { width: 100%; opacity: .25; }
+.kiosk-story__step[data-active='true'] .kiosk-story__line i { width: calc(var(--step-fill, 0) * 100%); }
 
 @media (max-width: 900px) {
-  .kiosk-story { --story-top: 64px; grid-template-columns: minmax(0, 1fr); width: 100%; }
-  .kiosk-story__stage {
-    z-index: 2; height: auto; min-height: 0; max-height: none; gap: 10px;
-    padding: 10px var(--gutter) 14px; background: var(--c-bg);
-    box-shadow: 0 14px 18px -18px rgb(0 0 0 / .35);
+  .kiosk-story { --story-top: 60px; width: 100%; height: calc(100vh + var(--story-steps) * 50vh); }
+  .kiosk-story__pin {
+    height: calc(100svh - var(--story-top)); max-height: none;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; row-gap: 10px;
+    padding: 4px var(--gutter) 12px;
   }
+  .kiosk-story__stage { gap: 10px; }
   .kiosk-story__screen { border-radius: 18px; }
-  .kiosk-story__steps { padding: 6vh var(--gutter) 30vh; min-height: calc(var(--story-steps) * 58vh + 36vh); }
-  .kiosk-story__step { min-height: 58vh; }
-  .kiosk-story__card { padding: 22px 22px 24px; transform: none; }
-  .kiosk-story__card h3 { font-size: 22px; }
-  .kiosk-story__card > p:last-child { font-size: 16px; }
+  .kiosk-story__steps { align-self: start; }
+  .kiosk-story__trigger { padding: 14px 0 12px; gap: 12px; font-size: 18px; }
+  .kiosk-story__icon { width: 20px; height: 20px; }
+  .kiosk-story__meta { padding-left: 32px; }
+  .kiosk-story__copy { padding: 6px 0 14px 32px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kiosk-story__card, .kiosk-story__screen { transition: none; }
+  .kiosk-story__panel, .kiosk-story__screen, .kiosk-story__trigger { transition: none; }
 }

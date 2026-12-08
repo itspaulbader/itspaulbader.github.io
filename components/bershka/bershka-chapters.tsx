@@ -106,51 +106,84 @@ const stories: Record<keyof typeof chapters, Record<View, StoryStep[]>> = {
 };
 
 /**
- * Scroll-driven comparison: the kiosk stays pinned while step cards scroll past it.
- * The card in the middle of the viewport decides which screen the kiosk shows.
+ * Scroll-driven comparison. The kiosk and an accordion of every step are pinned together;
+ * scrolling through the section advances the accordion, fills the active step's line,
+ * and holds the kiosk on that step's screen. Clicking a step scrolls to it.
  */
 export function KioskStory({ chapter }: { chapter: keyof typeof chapters }) {
   const [view, setView] = useStableSwitch('before');
   const [active, setActive] = useState(0);
-  const list = useRef<HTMLOListElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const steps = stories[chapter][view];
   const longest = Math.max(stories[chapter].before.length, stories[chapter].after.length);
   const current = Math.min(active, steps.length - 1);
 
+  // Scroll position → which step, and how far through it (drives the progress line without re-rendering).
+  const measure = () => {
+    const el = root.current;
+    const pin = el?.querySelector<HTMLElement>('.kiosk-story__pin');
+    if (!el || !pin) return null;
+    const rect = el.getBoundingClientRect();
+    const travel = Math.max(1, rect.height - pin.offsetHeight);
+    return { rect, travel, progress: Math.min(1, Math.max(0, -rect.top / travel)) };
+  };
   useEffect(() => {
-    const cards = [...(list.current?.querySelectorAll<HTMLElement>('[data-step]') ?? [])];
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.step));
-    }, { rootMargin: window.matchMedia('(max-width: 900px)').matches ? '-68% 0px -32% 0px' : '-50% 0px -50% 0px' });
-    cards.forEach(card => observer.observe(card));
-    return () => observer.disconnect();
-  }, [view]);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const m = measure();
+      if (!m) return;
+      const position = Math.min(steps.length - 0.0001, m.progress * steps.length);
+      const index = Math.floor(position);
+      setActive(index);
+      root.current?.style.setProperty('--step-fill', String(position - index));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+  }, [steps.length]);
+  const jumpTo = (index: number) => {
+    const m = measure();
+    if (!m) return;
+    const top = window.scrollY + m.rect.top + ((index + 0.15) / steps.length) * m.travel;
+    window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
 
-  return <div className="kiosk-story" data-view={view} style={{ '--story-steps': longest } as CSSProperties}>
-    <div className="kiosk-story__stage">
-      <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={chapters[chapter].toggleLabel}/></div>
-      <div className="kiosk-story__screens">
-        {(['before', 'after'] as const).map(side => (
-          <div key={side} className="kiosk-story__screen bj-immersive-visual bj-material" data-active={side === view} inert={side !== view}>
-            <BershkaScreen station frame={{ ...chapters[chapter][side].frame, annotations: false }} controls={false}
-              showSequence={false} showVersionLabel={false} step={side === view ? current : 0}/>
-          </div>
-        ))}
+  return <div ref={root} className="kiosk-story" data-view={view} style={{ '--story-steps': longest } as CSSProperties}>
+    <div className="kiosk-story__pin">
+      <div className="kiosk-story__stage">
+        <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={chapters[chapter].toggleLabel}/></div>
+        <div className="kiosk-story__screens">
+          {(['before', 'after'] as const).map(side => (
+            <div key={side} className="kiosk-story__screen bj-immersive-visual bj-material" data-active={side === view} inert={side !== view}>
+              <BershkaScreen station frame={{ ...chapters[chapter][side].frame, annotations: false }} controls={false}
+                showSequence={false} showVersionLabel={false} step={side === view ? current : 0}/>
+            </div>
+          ))}
+        </div>
       </div>
+      <ol className="kiosk-story__steps" aria-label={view === 'before' ? 'Original checkout, step by step' : 'Redesigned checkout, step by step'}>
+        {steps.map((step, index) => {
+          const Icon = step.icon;
+          const open = index === current;
+          const id = `${chapter}-${view}-step-${index}`;
+          return <li key={`${view}-${step.label}`} className="kiosk-story__step" data-active={open} data-done={index < current}>
+            <button type="button" className="kiosk-story__trigger" aria-expanded={open} aria-controls={id} onClick={() => jumpTo(index)}>
+              <Icon className="kiosk-story__icon" aria-hidden="true" strokeWidth={1.7}/>
+              <span>{step.title}</span>
+            </button>
+            <div id={id} className="kiosk-story__panel" aria-hidden={!open}>
+              <div>
+                <p className="kiosk-story__meta"><span data-kind={view === 'before' ? 'issue' : 'solution'}>{view === 'before' ? 'Issue' : 'Solution'}</span>{step.label}</p>
+                <p className="kiosk-story__copy">{step.copy}</p>
+              </div>
+            </div>
+            <span className="kiosk-story__line" aria-hidden="true"><i/></span>
+          </li>;
+        })}
+      </ol>
     </div>
-    <ol ref={list} className="kiosk-story__steps" aria-label={view === 'before' ? 'Original checkout, step by step' : 'Redesigned checkout, step by step'}>
-      {steps.map((step, index) => {
-        const Icon = step.icon;
-        return <li key={`${view}-${step.label}`} data-step={index} className="kiosk-story__step" data-active={index === current}>
-          <article className="kiosk-story__card" data-kind={view === 'before' ? 'issue' : 'solution'}>
-            <p className="kiosk-story__meta"><span>{String(index + 1).padStart(2, '0')}</span>{step.label}</p>
-            <Icon className="kiosk-story__icon" aria-hidden="true" strokeWidth={1.7}/>
-            <span className="kiosk-story__kind">{view === 'before' ? 'Issue' : 'Solution'}</span>
-            <h3>{step.title}</h3>
-            <p>{step.copy}</p>
-          </article>
-        </li>;
-      })}
-    </ol>
   </div>;
 }
