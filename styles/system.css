@@ -484,33 +484,55 @@ html[data-theme='night'] .cta-band__panel .accordion-body { color: var(--c-muted
 @media (max-width: 760px) { .chapter__tiles { grid-template-columns: minmax(0, 1fr); } }
 
 /* ───────────────────────── Feature grid ─────────────────────────
-   White cards, centred titles, imagery that bleeds off the edge, big gradient stats. */
-.feature-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; list-style: none; }
-.feature-card { position: relative; overflow: hidden; grid-column: span 2; display: grid; min-height: clamp(360px, 33vw, 480px); border-radius: 28px; background: var(--c-surface); }
-.feature-card--stat { grid-column: span 3; min-height: clamp(300px, 26vw, 400px); place-items: center; text-align: center; }
-.feature-card h3 {
-  position: relative; z-index: 1; align-self: start; padding: clamp(28px, 3vw, 44px) 28px 0; text-align: center; text-wrap: balance;
-  font-size: clamp(22px, 2vw, 28px); font-weight: var(--fw-title); line-height: 1.2; letter-spacing: -0.025em; color: var(--c-ink);
-}
-.feature-card__media { position: absolute; left: 14%; top: 42%; width: 130%; }
-.feature-card__media img {
-  display: block; width: 100%; height: auto; border-radius: 18px;
-  object-fit: cover; object-position: var(--feature-focus, 0% 0%);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 24px 48px -20px rgb(0 0 0 / 0.25);
-}
-.feature-card--stat p { display: grid; gap: 6px; padding: 32px; }
-.feature-card__before, .feature-card__after { font-size: clamp(22px, 2vw, 28px); font-weight: var(--fw-title); letter-spacing: -0.025em; color: var(--c-ink); }
-.feature-card--stat strong {
-  font-size: clamp(64px, 7.4vw, 112px); font-weight: var(--fw-strong); line-height: 1; letter-spacing: -0.05em; padding-block: 4px;
-  background: linear-gradient(100deg, #b7794a 0%, #8b5a3c 45%, #3b2c24 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-html[data-theme='night'] .feature-card--stat strong { background-image: linear-gradient(100deg, #e7b98f 0%, #c78f63 50%, #f0e2d4 100%); }
-@media (max-width: 900px) {
-  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature-card, .feature-card--stat { grid-column: span 1; }
-}
+   White cards that make one point each: a small visual, a title and a line of text, or one big figure. */
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; }
+.feature-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-height: clamp(380px, 30vw, 440px); padding: clamp(28px, 2.6vw, 40px); border-radius: 28px; background: var(--c-surface); text-align: center; }
+.feature-card__visual { display: grid; place-items: center; padding-bottom: 28px; }
+.feature-card h3 { font-size: clamp(22px, 1.9vw, 26px); font-weight: var(--fw-title); line-height: 1.2; letter-spacing: -0.025em; color: var(--c-ink); text-wrap: balance; }
+.feature-card--visual > p { padding-top: 8px; font-size: 17px; line-height: 1.45; color: var(--c-muted); text-wrap: pretty; }
+.feature-card--stat { min-height: clamp(280px, 24vw, 340px); place-items: center; }
+.feature-card--stat p { grid-row: 1 / -1; }
+.feature-card--stat p { display: grid; gap: 8px; }
+.feature-card__before, .feature-card__after { font-size: clamp(19px, 1.6vw, 22px); font-weight: var(--fw-title); letter-spacing: -0.02em; color: var(--c-muted); }
+.feature-card--stat strong { font-size: clamp(52px, 5vw, 76px); font-weight: var(--fw-strong); line-height: 1; letter-spacing: -0.05em; color: var(--c-ink); white-space: nowrap; }
+@media (max-width: 900px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .feature-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .feature-card { min-height: 340px; }
-  .feature-card--stat { min-height: 260px; }
+  .feature-card { min-height: 0; }
+  .feature-card__visual { min-height: 180px; }
+  .feature-card--stat { min-height: 220px; }
 }
+
+/* Bershka summary: fragments of the redesigned kiosk. Monochrome, like the kiosk itself. */
+.cv-panel, .cv-chip, .cv-button, .cv-toggle, .cv-icon, .cv-tray__basket { background: var(--c-bg); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 14px 30px -18px rgb(0 0 0 / .3); }
+.cv-panel { display: grid; gap: 10px; width: min(100%, 270px); padding: 14px; border-radius: 18px; text-align: left; }
+.cv-panel--row { grid-template-columns: 1fr auto; align-items: center; padding: 16px 16px 16px 18px; }
+.cv-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--c-surface); }
+.cv-row__text { display: grid; flex: 1; line-height: 1.25; }
+.cv-row__text b, .cv-row > b { font-size: 15px; font-weight: var(--fw-strong); color: var(--c-ink); }
+.cv-row__text small { font-size: 13px; color: var(--c-muted); }
+.cv-swatch { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #1d1d1f; color: #fff; }
+.cv-swatch svg { width: 20px; height: 20px; }
+.cv-status { display: flex; align-items: center; gap: 8px; padding: 2px 4px; font-size: 13px; font-weight: var(--fw-strong); color: var(--c-ink); }
+.cv-status i { width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 4px rgb(31 157 85 / .15); }
+.cv-stepper { display: flex; align-items: center; gap: 6px; }
+.cv-stepper span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--c-line); color: var(--c-muted); }
+.cv-stepper span.is-on { border-color: #1d1d1f; background: #1d1d1f; color: #fff; }
+.cv-stepper svg { width: 16px; height: 16px; }
+.cv-stepper b { min-width: 22px; text-align: center; font-size: 18px; font-weight: var(--fw-strong); color: var(--c-ink); }
+.cv-check { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1f9d55; color: #fff; }
+.cv-check svg { width: 15px; height: 15px; stroke-width: 3; }
+.cv-stack { display: grid; justify-items: center; gap: 16px; }
+.cv-icon { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 22px; color: var(--c-ink); }
+.cv-icon svg { width: 34px; height: 34px; stroke-width: 1.6; }
+.cv-button, .cv-chip { padding: 11px 20px; border-radius: 999px; font-size: 15px; font-weight: var(--fw-strong); color: var(--c-ink); white-space: nowrap; }
+.cv-toggle { display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 20px; border-radius: 999px; font-size: 15px; font-weight: var(--fw-strong); color: var(--c-ink); }
+.cv-toggle i { position: relative; width: 46px; height: 28px; border-radius: 999px; background: #1f9d55; }
+.cv-toggle i::after { content: ''; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
+.cv-tray { display: grid; justify-items: center; gap: 12px; }
+.cv-tray__arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #1d1d1f; color: #fff; }
+.cv-tray__arrow svg { width: 20px; height: 20px; }
+.cv-tray__basket { width: 180px; height: 40px; border-radius: 10px 10px 18px 18px; background: linear-gradient(#3a3a3c, #1d1d1f); box-shadow: inset 0 6px 10px rgb(0 0 0 / .45), 0 14px 30px -14px rgb(0 0 0 / .4); }
+.cv-tray .cv-chip { margin-top: 6px; }
+html[data-theme='night'] .cv-tray__basket { background: linear-gradient(#6e6e73, #48484a); }
+html[data-theme='night'] .cv-swatch, html[data-theme='night'] .cv-tray__arrow, html[data-theme='night'] .cv-stepper span.is-on { background: #f5f5f7; border-color: #f5f5f7; color: #1d1d1f; }

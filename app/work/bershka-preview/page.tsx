@@ -8,6 +8,7 @@ import { ResearchNote } from '@/components/bershka/bershka-journey';
 import { BershkaChapters, KioskCompare, AccountCompare } from '@/components/bershka/bershka-chapters';
 import { BershkaIssueRail } from '@/components/bershka/bershka-issue-rail';
 import { FeatureGrid, type Feature } from '@/components/site/feature-grid';
+import { TrayVisual, ReviewVisual, BagVisual, TaxFreeVisual, AlarmVisual, ReceiptVisual } from '@/components/bershka/bershka-change-visuals';
 
 // Preview of the chapter-based layout. Not linked anywhere and kept out of search until it replaces /work/bershka.
 export const metadata = {
@@ -16,16 +17,18 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const screen = (file: string) => `/images/bershka-summary/${file}.webp`;
+// Every figure is taken from the flow map: 11 critical findings in the original,
+// and the account choice moving from the 2nd main stage to the 4th.
 const changes: Feature[] = [
-  { kind: 'image', title: 'Start at the tray.', image: screen('tray'), alt: 'Redesigned start screen: Place all items in the tray', width: 1600, height: 938 },
-  { kind: 'image', title: 'Review items first.', image: screen('review'), alt: 'Redesigned review screen listing the detected items before any account choice', width: 1600, height: 938 },
-  { kind: 'image', title: 'Add a bag in place.', image: screen('bag'), alt: 'Redesigned bag screen with a quantity control on each bag', width: 1600, height: 938 },
-  { kind: 'image', title: 'Tax-free help on demand.', image: screen('tax-free'), alt: 'Redesigned tax-free screen offering to request a colleague', width: 1600, height: 938, focus: '0% 30%' },
-  { kind: 'image', title: 'Take your items.', image: screen('collect'), alt: 'Redesigned final screen: Take your items, all alarms removed', width: 1600, height: 938 },
-  { kind: 'image', title: 'Get a paper receipt.', image: screen('receipt'), alt: 'Redesigned thank-you screen confirming the receipt was printed', width: 1600, height: 938 },
-  { kind: 'stat', before: 'Built on', value: '3 months', after: 'working on the shop floor' },
-  { kind: 'stat', before: 'From', value: '17 → 8', after: 'checkout states' },
+  { kind: 'visual', title: 'Start at the tray.', text: 'One clear first step replaces the red standby screen.', visual: <TrayVisual/> },
+  { kind: 'visual', title: 'Review items first.', text: 'See what was scanned before any account choice.', visual: <ReviewVisual/> },
+  { kind: 'visual', title: 'Add a bag in place.', text: 'A stepper on each bag, with no detour through a photo.', visual: <BagVisual/> },
+  { kind: 'stat', before: 'Built on', value: '3 months', after: 'on the shop floor' },
+  { kind: 'stat', before: 'Found', value: '11', after: 'critical issues in the original' },
+  { kind: 'stat', before: 'Account choice moves from step', value: '2 → 4', after: 'after items and bags' },
+  { kind: 'visual', title: 'Tax-free help on demand.', text: 'Ask from review or payment, not after you’ve paid.', visual: <TaxFreeVisual/> },
+  { kind: 'visual', title: 'Take your items.', text: 'Alarm removal, item by item, before you leave.', visual: <AlarmVisual/> },
+  { kind: 'visual', title: 'Get a paper receipt.', text: 'No account needed to take a receipt home.', visual: <ReceiptVisual/> },
 ];
 
 const PROTOTYPE = '/prototypes/bershka/index.html?annotations=1&interactive=1&screen=start&view=after';

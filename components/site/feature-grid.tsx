@@ -1,20 +1,21 @@
-import { MediaImage } from '@/components/media-image';
+import type { ReactNode } from 'react';
 
 export type Feature =
-  | { kind: 'image'; title: string; image: string; alt: string; width: number; height: number; focus?: string }
+  | { kind: 'visual'; title: string; text: string; visual: ReactNode }
   | { kind: 'stat'; before?: string; value: string; after: string };
 
 /**
- * Product-page feature grid: white cards with a centred title and an image that bleeds off
- * the card's edge, plus wide stat cards with one large gradient figure.
- * Image cards take a third of a row, stat cards half a row.
+ * Product-page feature grid: white cards that each make one point with a small visual
+ * (an icon or a fragment of the interface), plus stat cards with one large figure.
+ * Every card takes a third of a row on desktop.
  */
 export function FeatureGrid({ items, label }: { items: Feature[]; label: string }) {
   return <ul className="feature-grid" aria-label={label}>
-    {items.map(item => item.kind === 'image'
-      ? <li key={item.title} className="feature-card feature-card--image" style={item.focus ? { '--feature-focus': item.focus } as React.CSSProperties : undefined}>
+    {items.map(item => item.kind === 'visual'
+      ? <li key={item.title} className="feature-card feature-card--visual">
+          <div className="feature-card__visual" aria-hidden="true">{item.visual}</div>
           <h3>{item.title}</h3>
-          <div className="feature-card__media"><MediaImage src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy"/></div>
+          <p>{item.text}</p>
         </li>
       : <li key={item.value} className="feature-card feature-card--stat">
           <p>
