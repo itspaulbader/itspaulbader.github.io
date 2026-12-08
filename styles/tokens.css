@@ -20,7 +20,9 @@
   --c-accent-ink: #ffffff;
   --c-critical: #e5484d;
   --c-warning: #f5a524;
-  --c-positive: #2f9e66;
+  --c-positive: #0071e3;     /* the one accent: ready, done, the redesign (Apple blue) */
+  --c-positive-ink: #0066cc;  /* accent as text on light surfaces */
+  --c-positive-soft: rgb(0 113 227 / 0.1);
   --c-focus: #62646a;
   --c-overlay: rgb(18 18 18 / 0.62);
 
@@ -96,6 +98,9 @@ html[data-theme='night'] {
   --c-line-strong: #48484a;
   --c-accent: #f5f5f7;
   --c-accent-ink: #000000;
+  --c-positive: #2997ff;
+  --c-positive-ink: #2997ff;
+  --c-positive-soft: rgb(41 151 255 / 0.18);
   --c-focus: #b7b8c0;
   --shadow-sm: 0 1px 4px rgb(0 0 0 / 0.3);
   --shadow-md: 0 8px 28px rgb(0 0 0 / 0.35);
