@@ -39,3 +39,29 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
 /* Research drawer heading on the shared scale. */
 .case-detail-sheet .case-sheet-heading h2, .case-detail-sheet [data-slot='drawer-title'] { font-size: var(--fs-h3-lg); font-weight: var(--fw-display); letter-spacing: var(--ls-h2); line-height: 1.08; }
 .case-detail-sheet .bj-route-sheet-grid h3 { font-size: var(--fs-h4); font-weight: var(--fw-strong); letter-spacing: var(--ls-h4); }
+
+/* ───────── Chapter layout (preview) ─────────
+   The kiosk visuals keep their legacy internals; this only places them in chapters. */
+.case--chapters .bj-journey .bj-issues,
+.case--chapters .bs-summary { padding: 0; margin: 0; background: transparent; }
+.case--chapters .bf-map--bare { padding: 0; background: transparent; }
+
+/* One kiosk at a time, with the switch above it, at every width. */
+.case--chapters .bj-journey .kiosk-compare { padding: 0; background: transparent; display: grid; justify-items: center; width: min(900px, var(--container)); margin-inline: auto; }
+.case--chapters .kiosk-compare__switch { display: flex; justify-content: center; margin-bottom: var(--space-6); }
+.case--chapters .kiosk-compare .bj-finish-comparison { grid-template-columns: minmax(0, 1fr); width: 100%; gap: 0; }
+.case--chapters .kiosk-compare .bj-finish-comparison[data-mobile-view='before'] > [data-view='after'],
+.case--chapters .kiosk-compare .bj-finish-comparison[data-mobile-view='after'] > [data-view='before'] { display: none; }
+.case--chapters .kiosk-compare .bj-comparison-desktop-heading { display: block; min-height: 0; text-align: center; }
+.case--chapters .kiosk-compare .bj-comparison-desktop-heading > :first-child:not(h3) { display: none; }
+.case--chapters .kiosk-compare .bj-comparison-desktop-heading h3 { margin: 0; font-size: var(--fs-h3); }
+.case--chapters .kiosk-compare .bk-step-player { min-height: 78px; }
+.case--chapters .kiosk-compare .bj-notices { width: 100%; min-height: 0; }
+.case--chapters .kiosk-compare__caption { max-width: 52ch; min-height: 3.1em; margin-bottom: var(--space-6); text-align: center; font-size: 17px; line-height: 1.55; color: var(--c-muted); }
+.case--chapters .kiosk-compare--account .bj-account-device { width: min(850px, 100%); }
+
+/* Summary tiles sit on the band as white cards. */
+.case--chapters #checkout-recap .tiles article { background: var(--c-surface); }
+/* Legacy rules paint these with !important via --background; let the chapter colour show through. */
+.case--chapters .bj-journey .bj-static-issues,
+.case--chapters .bf-map--bare { --background: transparent; }

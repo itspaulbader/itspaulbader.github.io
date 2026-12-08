@@ -89,17 +89,19 @@ function MobileRoute({ type }: { type: 'before' | 'after' }) {
   </div>;
 }
 
-export function BershkaFlowMap({ readMore }: { readMore?: ReactNode }) {
+export function BershkaFlowMap({ readMore, bare = false }: { readMore?: ReactNode; bare?: boolean }) {
+  const figure = <figure className="bf-comparison">
+      <figcaption className="sr-only">The original purchase route and the redesigned route</figcaption>
+      <div className="bf-variant bf-before"><div className="bf-label-group"><BershkaVersionLabel view="before"/><p className="bf-route-summary">Account choices before review. Tax free help after payment.</p><div className="bf-legend" aria-label="Selected findings: critical, medium, and unmarked route steps"><span><i className="bf-legend-critical"/>Critical</span><span><i className="bf-legend-warning"/>Medium</span><span className="bf-legend-unmarked"><i className="bf-legend-neutral"/>Route step</span></div></div><div className="bf-route-art"><OriginalDiagram/><MobileRoute type="before"/></div></div>
+      <div className="bf-variant bf-after"><div className="bf-label-group"><BershkaVersionLabel view="after"/><p className="bf-route-summary">Item review first. Optional help before payment.</p></div><div className="bf-route-art"><RedesignDiagram/><MobileRoute type="after"/></div></div>
+    </figure>;
+  if (bare) return <div className="bf-map bf-map--bare">{figure}</div>;
   return <section className="section bf-map" id="research" tabIndex={-1} aria-labelledby="bf-title">
     <div className="container">
     <SectionHead id="bf-title" title={<>Comparing the<br/>checkout flows.</>}
       lede="I reconstructed the checkout from reference photos and mapped it against what I saw while working on the shop floor."
       aside={readMore}/>
-    <figure className="bf-comparison">
-      <figcaption className="sr-only">The original purchase route and the redesigned route</figcaption>
-      <div className="bf-variant bf-before"><div className="bf-label-group"><BershkaVersionLabel view="before"/><p className="bf-route-summary">Account choices before review. Tax free help after payment.</p><div className="bf-legend" aria-label="Selected findings: critical, medium, and unmarked route steps"><span><i className="bf-legend-critical"/>Critical</span><span><i className="bf-legend-warning"/>Medium</span><span className="bf-legend-unmarked"><i className="bf-legend-neutral"/>Route step</span></div></div><div className="bf-route-art"><OriginalDiagram/><MobileRoute type="before"/></div></div>
-      <div className="bf-variant bf-after"><div className="bf-label-group"><BershkaVersionLabel view="after"/><p className="bf-route-summary">Item review first. Optional help before payment.</p></div><div className="bf-route-art"><RedesignDiagram/><MobileRoute type="after"/></div></div>
-    </figure>
+    {figure}
     </div>
   </section>;
 }

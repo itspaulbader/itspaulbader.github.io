@@ -22,20 +22,22 @@ const changes = [
   ) },
 ];
 
-export function BershkaSummary() {
-  return (
-    <section className="section section--band bs-summary" id="checkout-recap" tabIndex={-1} aria-labelledby="bershka-summary-title">
-      <div className="container">
-        <SectionHead id="bershka-summary-title" title="What changed in the checkout."
-          lede="Six changes, from the first moment at the tray to leaving with the clothes."/>
-        <div className="tiles">
+export function BershkaSummary({ bare = false }: { bare?: boolean } = {}) {
+  const tiles = <div className="tiles">
           {changes.map(({ title, visual }) => (
             <article key={title}>
               {visual}
               <h3>{title}</h3>
             </article>
           ))}
-        </div>
+        </div>;
+  if (bare) return <div className="bs-summary" id="checkout-recap">{tiles}</div>;
+  return (
+    <section className="section section--band bs-summary" id="checkout-recap" tabIndex={-1} aria-labelledby="bershka-summary-title">
+      <div className="container">
+        <SectionHead id="bershka-summary-title" title="What changed in the checkout."
+          lede="Six changes, from the first moment at the tray to leaving with the clothes."/>
+        {tiles}
       </div>
     </section>
   );

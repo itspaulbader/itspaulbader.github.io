@@ -21,7 +21,7 @@ type Chapter = {
   after: ChapterSide;
 };
 
-const chapters: Record<'begin' | 'finish', Chapter> = {
+export const chapters: Record<'begin' | 'finish', Chapter> = {
   begin: {
     heading: 'Account choices interrupted the purchase.',
     lede: 'The original asked shoppers to sign in, join or continue as a guest before they could see what had been scanned. The redesign shows the clothes first.',
@@ -50,7 +50,7 @@ const chapters: Record<'begin' | 'finish', Chapter> = {
   },
 };
 
-function ComparisonSide({chapter, view}: {chapter: keyof typeof chapters; view: View}) {
+export function ComparisonSide({chapter, view}: {chapter: keyof typeof chapters; view: View}) {
   const {title, frame} = chapters[chapter][view];
   const [progress, setProgress] = useState({step: 0, branch: 0});
   const track = useCallback((step: number, branch: number) => setProgress({step, branch}), []);
@@ -83,7 +83,7 @@ function CheckoutComparison({chapter}: {chapter: keyof typeof chapters}) {
   </section>;
 }
 
-function ResearchNote() {
+export function ResearchNote() {
   return <Drawer direction="bottom" shouldScaleBackground={false}><DrawerTrigger asChild><button type="button" className="btn btn--secondary btn--sm">How I reconstructed it</button></DrawerTrigger><DrawerContent className="case-detail-sheet bj-route-sheet" overlayClassName="case-detail-backdrop"><div className="case-sheet-toolbar"><DrawerHandle className="case-sheet-handle" preventCycle aria-label="Drag down to close"/></div><div className="case-sheet-scroll"><div className="case-sheet-inner"><DrawerHeader className="case-sheet-heading"><DrawerTitle>How I reconstructed and reviewed the checkout.</DrawerTitle><DrawerDescription>Three months on the shop floor, followed by an independent redesign, not a commissioned UX project.</DrawerDescription></DrawerHeader><div className="bj-route-sheet-grid">
     <section><h3>What I worked from</h3><p>Everyday customer interactions while working in store, plus reference photos used to reconstruct the original screens. These were informal observations, not a structured usability study.</p><p>I mapped the main route and its branches to see where customers had to decide, repeat a step or wait for help.</p></section>
     <section><h3>How I interpreted it</h3><p>The pattern suggested avoidable mental effort during the purchase and weak feedback at the finish. My hypothesis is that repeated confusion also made important instructions easier to dismiss.</p><p>The concept addresses those patterns. Whether it reduces hesitation or missed steps still needs testing with shoppers and working hardware.</p></section>

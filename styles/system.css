@@ -455,3 +455,30 @@ html[data-theme='night'] .cta-band__panel .accordion-body { color: var(--c-muted
 .reflection__questions li { list-style: none; padding: 20px 22px; border-radius: var(--r-md); background: var(--c-surface); font-size: 16px; line-height: 1.5; }
 .section--band .reflection__questions li { background: var(--c-surface); }
 @media (max-width: 860px) { .reflection { grid-template-columns: minmax(0, 1fr); } }
+
+/* ───────────────────────── Chapters ─────────────────────────
+   Product-page rhythm: eyebrow, one large headline, a short intro whose first
+   phrase is in ink, then one main visual. Light and band alternate; the last is dark. */
+.chapter { padding-block: var(--section); background: var(--c-bg); color: var(--c-ink); }
+.chapter--band { background: var(--c-band); }
+.chapter--dark { --c-ink: #f5f5f7; --c-muted: #a1a1a6; background: #000; color: var(--c-ink); }
+.chapter__head { margin-bottom: clamp(40px, 5vw, 72px); }
+.chapter__eyebrow { font-size: clamp(17px, 1.5vw, 21px); font-weight: var(--fw-strong); line-height: 1.2; letter-spacing: -0.01em; color: var(--c-muted); }
+.chapter__title {
+  max-width: 14ch; margin-top: var(--space-3);
+  font-size: clamp(40px, 5.6vw, 80px); font-weight: var(--fw-display); line-height: 1.04; letter-spacing: var(--ls-display);
+  text-wrap: balance;
+}
+.chapter__intro { display: grid; justify-items: start; gap: var(--space-6); max-width: 46ch; margin-top: var(--space-6); }
+.chapter__intro p { font-size: clamp(18px, 1.55vw, 21px); font-weight: var(--fw-title); line-height: 1.45; letter-spacing: -0.015em; color: var(--c-muted); }
+.chapter__intro strong { font-weight: inherit; color: var(--c-ink); }
+.chapter__panel { padding: clamp(16px, 3vw, 40px); border-radius: var(--r-lg); background: var(--c-surface); }
+.chapter__step { margin-top: clamp(80px, 10vw, 140px); }
+.chapter__step-head { margin-bottom: clamp(28px, 3vw, 40px); }
+.chapter__step-head h3 { max-width: 20ch; font-size: var(--fs-h3-lg); font-weight: var(--fw-title); line-height: 1.1; letter-spacing: var(--ls-h3); text-wrap: balance; }
+.chapter__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.chapter__tile { display: grid; align-content: start; gap: var(--space-4); padding: clamp(28px, 3.5vw, 44px); border-radius: var(--r-lg); background: var(--c-surface); }
+.chapter--dark .chapter__tile { background: #1d1d1f; }
+.chapter__tile h3 { font-size: var(--fs-h3); font-weight: var(--fw-title); line-height: 1.2; letter-spacing: var(--ls-h3); }
+.chapter__tile p { font-size: 16px; line-height: 1.6; color: var(--c-muted); }
+@media (max-width: 760px) { .chapter__tiles { grid-template-columns: minmax(0, 1fr); } }
