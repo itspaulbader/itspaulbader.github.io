@@ -12,6 +12,14 @@ export const metadata = {
   description: 'Experience, education and contact details for Paul Bader, product and brand designer in Copenhagen.',
 };
 
+// Off-the-clock shelf. Covers are small identifying images only; sources are in public/images/shelf/.
+const shelf = [
+  { kind: 'Watching', title: 'American Horror Story: 13', by: 'FX', cover: '/images/shelf/ahs-13.webp', width: 480, height: 600 },
+  { kind: 'Watching', title: 'The Gilded Age', by: 'HBO', cover: '/images/shelf/gilded-age.webp', width: 480, height: 711 },
+  { kind: 'Reading', title: 'A Clash of Kings', by: 'George R. R. Martin', cover: '/images/shelf/clash-of-kings.webp', width: 299, height: 450 },
+  { kind: 'Listening', title: 'Detour', by: 'Album', cover: '/images/shelf/detour.webp', width: 600, height: 600 },
+];
+
 const educationLogos: Record<string, string> = {
   'University College of Northern Denmark': '/images/education/ucn.svg',
   'Business Academy Aarhus': '/images/education/baaa.ico',
@@ -104,6 +112,19 @@ export default function About() {
             <h2 className="h2">Languages.</h2>
             <ul className="tag-list">{cv.languages.map(language => <li className="tag" key={language}>{language}</li>)}</ul>
           </div>
+        </div>
+      </Section>
+
+      <Section id="shelf" band labelledBy="shelf-title">
+        <div className="container">
+          <SectionHead id="shelf-title" title="Off the clock." lede="What I’m watching, reading and listening to right now."/>
+          <ul className="shelf" aria-label="Currently on my shelf">
+            {shelf.map(item => <li className={`shelf__item shelf__item--${item.width === item.height ? 'square' : 'tall'}`} key={item.title}>
+              <span className="shelf__stand"><MediaImage className="shelf__cover" src={item.cover} alt="" width={item.width} height={item.height} loading="lazy"/></span>
+              <p className="eyebrow">{item.kind}</p>
+              <p className="shelf__title">{item.title}<small>{item.by}</small></p>
+            </li>)}
+          </ul>
         </div>
       </Section>
     </main>
