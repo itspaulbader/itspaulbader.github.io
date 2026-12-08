@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Check, CircleHelp, ListOrdered, PackageCheck, Printer, ReceiptText, ScanLine, ShoppingBag, Tags, Timer, UserRoundX, type LucideIcon } from 'lucide-react';
+import { Check, CircleHelp, ListOrdered, PackageCheck, Printer, ReceiptText, ScanLine, ShoppingBag, Megaphone, Tags, Timer, UserRound, UserRoundX, type LucideIcon } from 'lucide-react';
 import { BeforeAfterToggle } from '@/components/before-after-toggle';
-import { BershkaScreen, bershkaFrames as frames } from './bershka-excerpts';
+import { BershkaScreen, bershkaFrames as frames, type KioskFrame } from './bershka-excerpts';
 import { ComparisonSide, chapters } from './bershka-journey';
 
 type View = 'before' | 'after';
@@ -44,7 +44,7 @@ export function KioskCompare({ chapter }: { chapter: keyof typeof chapters }) {
   const [view, setView] = useStableSwitch('before');
   return <div className="kiosk-compare">
     <div className="kiosk-compare__switch">
-      <BeforeAfterToggle value={view} onChange={setView} label={chapters[chapter].toggleLabel}/>
+      <BeforeAfterToggle value={view} onChange={setView} label={storyFrames[chapter].label}/>
     </div>
     <div className="bj-finish-comparison" data-mobile-view={view}>
       <ComparisonSide chapter={chapter} view="before"/>
@@ -80,18 +80,25 @@ export function AccountCompare() {
 type StoryStep = { label: string; title: string; copy: string; icon: LucideIcon; screen?: number; tag?: string };
 // Before lists the original's screens in order. After answers each issue in the same row, so both sides
 // have the same count; the redesign has fewer screens, so some answers hold the same kiosk screen.
-const stories: Record<keyof typeof chapters, Record<View, StoryStep[]>> = {
+type StoryKey = keyof typeof chapters | 'account';
+/** Which kiosk demo each story plays, per side. */
+const storyFrames: Record<StoryKey, { label: string } & Record<View, KioskFrame>> = {
+  begin: { label: chapters.begin.toggleLabel, before: chapters.begin.before.frame, after: chapters.begin.after.frame },
+  finish: { label: chapters.finish.toggleLabel, before: chapters.finish.before.frame, after: chapters.finish.after.frame },
+  account: { label: 'Compare account and receipt choices', before: frames.originalAccount, after: frames.account },
+};
+const stories: Record<StoryKey, Record<View, StoryStep[]>> = {
   begin: {
     before: [
       { label: 'Standby', icon: CircleHelp, title: 'Unclear starting action', copy: 'A red standby screen with no clear way to begin. Shoppers weren’t sure what to do first.' },
       { label: 'Account choice', icon: ListOrdered, title: 'Account before purchase', copy: 'Placing an item opens a membership decision before shoppers have seen what was scanned.' },
-      { label: 'Receipt details', icon: UserRoundX, title: 'Guest still asks for details', copy: 'Even the no-account route asks for a phone number or email before continuing.' },
+      { label: 'Receipt details', icon: UserRoundX, title: 'Receipt before the items', copy: 'Shoppers pick how to get a receipt before they have seen what they are buying.' },
       { label: 'Review items', icon: ShoppingBag, title: 'Items come last', copy: 'Only after all of that do shoppers see the clothes they are paying for.' },
     ],
     after: [
       { label: 'Place items', icon: ScanLine, screen: 0, title: 'Clear first action', copy: 'The screen tells shoppers to place their clothes in the tray, with the tray shown on screen.' },
       { label: 'Account choice', icon: ListOrdered, screen: 1, tag: 'Moved later', title: 'Account choice comes later', copy: 'Signing in, joining or continuing as a guest happens after items and bags, with the purchase still in view.' },
-      { label: 'Receipt details', icon: ReceiptText, screen: 1, title: 'Guest means guest', copy: 'Continuing as a guest offers a paper receipt, with no phone number or email needed.' },
+      { label: 'Receipt details', icon: ReceiptText, screen: 1, tag: 'Moved later', title: 'Receipt choice comes later', copy: 'Receipt options come with the account choice, once the items and bags are settled.' },
       { label: 'Review items', icon: PackageCheck, screen: 1, title: 'Items come first', copy: 'Every detected item and the total appear straight away, before any account choice.' },
     ],
   },
@@ -109,6 +116,20 @@ const stories: Record<keyof typeof chapters, Record<View, StoryStep[]>> = {
       { label: 'Thank you', icon: Check, screen: 0, title: 'Clear to collect', copy: 'Each item turns ready, then the screen says “Take your items”, so shoppers know when to leave.' },
     ],
   },
+  account: {
+    before: [
+      { label: 'Account choice', icon: ListOrdered, screen: 0, title: 'Equal visual weight', copy: 'Identify, create an account and continue without one look equally demanding, despite asking very different things.' },
+      { label: 'Account choice', icon: Megaphone, screen: 0, title: 'Repeated promotion', copy: 'A MMBRS banner repeats benefits already shown in the create-account option.' },
+      { label: 'No account', icon: UserRoundX, screen: 1, title: '“No account” still asks who you are', copy: 'Choosing to continue without an account immediately asks for a phone number or email.' },
+      { label: 'No account', icon: Printer, screen: 1, title: 'Print is buried', copy: 'The printed receipt, the one option that needs no personal data, looks like footer text beside Continue.' },
+    ],
+    after: [
+      { label: 'Account choice', icon: ListOrdered, screen: 0, title: 'Different choices look different', copy: 'Member, join and guest each get their own label and look, with the purchase still shown above them.' },
+      { label: 'Account choice', icon: Megaphone, screen: 0, title: 'One offer, in its place', copy: 'The welcome offer sits inside the join option instead of a second banner.' },
+      { label: 'Guest', icon: UserRound, screen: 1, title: 'Guest is named plainly', copy: '“Continue as guest” says outright that no account is created.' },
+      { label: 'Guest', icon: Printer, screen: 1, title: 'Print is a real option', copy: 'Print sits beside phone and email as an equal choice, and needs no phone number or email.' },
+    ],
+  },
 };
 
 /**
@@ -116,7 +137,7 @@ const stories: Record<keyof typeof chapters, Record<View, StoryStep[]>> = {
  * scrolling through the section advances the accordion, fills the active step's line,
  * and holds the kiosk on that step's screen. Clicking a step scrolls to it.
  */
-export function KioskStory({ chapter }: { chapter: keyof typeof chapters }) {
+export function KioskStory({ chapter }: { chapter: StoryKey }) {
   const [view, setView] = useStableSwitch('before');
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -160,11 +181,11 @@ export function KioskStory({ chapter }: { chapter: keyof typeof chapters }) {
   return <div ref={root} className="kiosk-story" data-view={view} style={{ '--story-steps': longest } as CSSProperties}>
     <div className="kiosk-story__pin">
       <div className="kiosk-story__stage">
-        <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={chapters[chapter].toggleLabel}/></div>
+        <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={storyFrames[chapter].label}/></div>
         <div className="kiosk-story__screens">
           {(['before', 'after'] as const).map(side => (
             <div key={side} className="kiosk-story__screen bj-immersive-visual bj-material" data-active={side === view} inert={side !== view}>
-              <BershkaScreen station frame={{ ...chapters[chapter][side].frame, annotations: false }} controls={false}
+              <BershkaScreen station frame={{ ...storyFrames[chapter][side], annotations: false }} controls={false}
                 showSequence={false} showVersionLabel={false} step={side === view ? (steps[current].screen ?? current) : 0}/>
             </div>
           ))}
@@ -175,7 +196,7 @@ export function KioskStory({ chapter }: { chapter: keyof typeof chapters }) {
           const Icon = step.icon;
           const open = index === current;
           const id = `${chapter}-${view}-step-${index}`;
-          return <li key={`${view}-${step.label}`} className="kiosk-story__step" data-active={open} data-done={index < current}>
+          return <li key={`${view}-${index}`} className="kiosk-story__step" data-active={open} data-done={index < current}>
             <button type="button" className="kiosk-story__trigger" aria-expanded={open} aria-controls={id} onClick={() => jumpTo(index)}>
               <Icon className="kiosk-story__icon" aria-hidden="true" strokeWidth={1.7}/>
               <span>{step.title}</span>

@@ -2,10 +2,10 @@ import { ArrowRight } from 'lucide-react';
 import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
 import { Highlights } from '@/components/site/highlights';
-import { Chapter, ChapterStep } from '@/components/site/chapter';
+import { Chapter } from '@/components/site/chapter';
 import { BershkaFlowMap } from '@/components/bershka/bershka-flow-map';
 import { ResearchNote } from '@/components/bershka/bershka-journey';
-import { BershkaChapters, KioskStory, AccountCompare } from '@/components/bershka/bershka-chapters';
+import { BershkaChapters, KioskStory } from '@/components/bershka/bershka-chapters';
 import { BershkaIssueRail } from '@/components/bershka/bershka-issue-rail';
 import { FeatureGrid, type Feature } from '@/components/site/feature-grid';
 import { TrayVisual, ReviewVisual, BagVisual, TaxFreeVisual, AlarmVisual, ReceiptVisual } from '@/components/bershka/bershka-change-visuals';
@@ -55,24 +55,27 @@ export default function BershkaPreview() {
         title="Account choices interrupted the purchase."
         intro={<><strong>The original asked shoppers to sign in, join or continue as a guest before they could see what had been scanned.</strong> The redesign shows the clothes first.</>}>
         <KioskStory chapter="begin"/>
-        <ChapterStep id="journey-choose" title="Account and receipt choices, together.">
-          <AccountCompare/>
-        </ChapterStep>
       </Chapter>
 
-      <Chapter id="design-details" tone="band" eyebrow="Along the way"
+      <Chapter id="account-choices" tone="band" eyebrow="Account and receipt"
+        title="Account and receipt choices, together."
+        intro={<><strong>Once the clothes are reviewed,</strong> shoppers choose how to check out and how to get their receipt, without being asked for details they don’t need.</>}>
+        <KioskStory chapter="account"/>
+      </Chapter>
+
+      <Chapter id="design-details" eyebrow="Along the way"
         title="More interactions that added friction."
         intro={<><strong>Four smaller moments,</strong> each played back in the original and then the redesign.</>}>
         <BershkaIssueRail bare/>
       </Chapter>
 
-      <Chapter id="journey-finish" eyebrow="After payment"
+      <Chapter id="journey-finish" tone="band" eyebrow="After payment"
         title="Guide shoppers beyond payment."
         intro={<><strong>Paying wasn’t the end.</strong> Receipts printed, a VAT question arrived late and security tags were still being removed. The redesign explains each remaining step.</>}>
         <KioskStory chapter="finish"/>
       </Chapter>
 
-      <Chapter id="changes" tone="band" eyebrow="In summary"
+      <Chapter id="changes" eyebrow="In summary"
         title="What changed in the checkout."
         intro={<><strong>Six changes,</strong> from the first moment at the tray to leaving with the clothes.</>}>
         <div className="container"><FeatureGrid items={changes} label="What changed in the checkout"/></div>
