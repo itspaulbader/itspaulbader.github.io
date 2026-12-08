@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    REDESIGN POLISH — one system across every redesigned screen.
    Loaded last; touches only .rd-* (the original replica is untouched).
-   - One palette: black, white, neutral greys; green only for "ready".
+   - One palette: black, white, neutral greys; blue only for "ready".
    - One type scale: display 48 · title 22 · body 15 · label 12.
    - One layout: task on the left, a grey rail of 360px on the right,
      actions anchored to the bottom of the rail.
@@ -10,8 +10,8 @@
 :root body .rd-shell, :root body .rd-language-overlay {
   --rd-rail: 360px;
   --rd-pad: 40px;
-  --rd-ok: oklch(52.7% 0.154 150.069);
-  --rd-ok-soft: oklch(96.2% 0.044 156.743);
+  --rd-ok: #0071e3;
+  --rd-ok-soft: #e8f2fd;
   --pink: var(--rd-neutral-950);
 }
 
