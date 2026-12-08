@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useRef, useState, type ReactNode } from 'react';
 import { BadgeCheck, Check, Globe, Headset, Printer, UserRound, type LucideIcon } from 'lucide-react';
 
 /* ───────────── Who uses the kiosk ─────────────
@@ -12,39 +14,65 @@ function Qr() {
   </svg>;
 }
 
-const shoppers: { icon: LucideIcon; name: string; tone: string; who: string; need: string; broke: string; visual: ReactNode }[] = [
-  { icon: BadgeCheck, name: 'Members', tone: 'sky', who: 'Regulars with the MMBRS app.',
+const shoppers: { icon: LucideIcon; name: string; who: string; need: string; broke: string; fix: string; visual: ReactNode }[] = [
+  { icon: BadgeCheck, name: 'Members', who: 'Regulars with the MMBRS app.',
     need: 'Identify in one scan and keep the receipt in the app.',
     broke: 'They had to find their QR code before they could see what had been scanned.',
+    fix: 'Clothes come first. Members identify afterwards, by QR or phone.',
     visual: <div className="sh-phone"><span className="sh-phone__label">MMBRS</span><Qr/><span className="sh-phone__hint">Scan at the kiosk</span></div> },
-  { icon: UserRound, name: 'Guests', tone: 'mint', who: 'Shoppers who just want to pay and leave.',
+  { icon: UserRound, name: 'Guests', who: 'Shoppers who just want to pay and leave.',
     need: 'A receipt without signing up for anything.',
     broke: 'Choosing “no account” still asked for a phone number or email.',
+    fix: 'Phone, email and print are equal choices. Print needs no details.',
     visual: <div className="sh-choices"><span>Phone</span><span>Email</span><span className="is-on"><Printer size={15} strokeWidth={1.8}/>Print</span></div> },
-  { icon: Globe, name: 'Visitors', tone: 'peach', who: 'Tourists, often in another language.',
+  { icon: Globe, name: 'Visitors', who: 'Tourists, often in another language.',
     need: 'Their language, and tax-free help before they pay.',
     broke: 'The tax-free question only came after payment.',
+    fix: 'Language is always in the header, and tax-free help is offered before paying.',
     visual: <div className="sh-langs"><span>Dansk</span><span className="is-on">English</span><span>Español</span><span>Deutsch</span><span className="sh-langs__tax">Tax-free help</span></div> },
-  { icon: Headset, name: 'Store staff', tone: 'lilac', who: 'Colleagues on the floor, me included.',
+  { icon: Headset, name: 'Store staff', who: 'Colleagues on the floor, me included.',
     need: 'Shoppers who can finish alone, and clear calls when they can’t.',
     broke: 'Tags, tax-free and errors ended in a wait with no status.',
-    visual: <div className="sh-call"><span className="sh-call__icon"><Headset size={18} strokeWidth={1.8}/></span><span><b>Colleague on the way</b><small>About 1 minute</small></span></div> },
+    fix: 'A request confirms that staff were notified, with the checkout number.',
+    visual: <div className="sh-call"><span className="sh-call__icon"><Headset size={18} strokeWidth={1.8}/></span><span><b>A colleague is on the way</b><small>Checkout 04 · Staff notified</small></span></div> },
 ];
 
+/** One panel at a time, picked with a segmented control. */
 export function ShopperTypes() {
-  return <ul className="shoppers" role="list">
-    {shoppers.map(({ icon: Icon, name, tone, who, need, broke, visual }) => <li key={name} className={`shopper shopper--${tone}`}>
-      <div className="shopper__visual" aria-hidden="true">{visual}</div>
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const pick = (index: number, focus = false) => {
+    const next = (index + shoppers.length) % shoppers.length;
+    setActive(next);
+    if (focus) tabs.current[next]?.focus();
+  };
+  const current = shoppers[active];
+  return <div className="shoppers">
+    <div className="shoppers__tabs" role="tablist" aria-label="Shopper groups">
+      {shoppers.map(({ icon: Icon, name }, index) => <button key={name} type="button" role="tab"
+        ref={el => { tabs.current[index] = el; }}
+        id={`shopper-tab-${index}`} aria-controls="shopper-panel" aria-selected={index === active} tabIndex={index === active ? 0 : -1}
+        onClick={() => pick(index)}
+        onKeyDown={e => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); pick(index + 1, true); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); pick(index - 1, true); }
+        }}>
+        <Icon size={17} strokeWidth={1.9} aria-hidden="true"/>{name}
+      </button>)}
+    </div>
+    <div className="shopper" id="shopper-panel" role="tabpanel" aria-labelledby={`shopper-tab-${active}`} key={active}>
+      <div className="shopper__visual" aria-hidden="true">{current.visual}</div>
       <div className="shopper__body">
-        <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
-        <h4>{who}</h4>
+        <p className="shopper__tag">{current.name}</p>
+        <h4>{current.who}</h4>
         <dl>
-          <div><dt>Needs</dt><dd>{need}</dd></div>
-          <div><dt>Where it broke</dt><dd>{broke}</dd></div>
+          <div><dt>Needs</dt><dd>{current.need}</dd></div>
+          <div data-kind="issue"><dt>Where it broke</dt><dd>{current.broke}</dd></div>
+          <div data-kind="solution"><dt>In the redesign</dt><dd>{current.fix}</dd></div>
         </dl>
       </div>
-    </li>)}
-  </ul>;
+    </div>
+  </div>;
 }
 
 /* ───────────── Heuristic review ─────────────
