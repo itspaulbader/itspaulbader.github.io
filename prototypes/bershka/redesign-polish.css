@@ -1,0 +1,188 @@
+/* ═══════════════════════════════════════════════════════════
+   REDESIGN POLISH — one system across every redesigned screen.
+   Loaded last; touches only .rd-* (the original replica is untouched).
+   - One palette: black, white, neutral greys; green only for "ready".
+   - One type scale: display 48 · title 22 · body 15 · label 12.
+   - One layout: task on the left, a grey rail of 360px on the right,
+     actions anchored to the bottom of the rail.
+   - Touch targets: primary 60px, secondary 52px, nothing under 48px.
+   ═══════════════════════════════════════════════════════════ */
+:root body .rd-shell, :root body .rd-language-overlay {
+  --rd-rail: 360px;
+  --rd-pad: 40px;
+  --rd-ok: oklch(52.7% 0.154 150.069);
+  --rd-ok-soft: oklch(96.2% 0.044 156.743);
+  --pink: var(--rd-neutral-950);
+}
+
+/* ── Header: logo · progress · utilities ───────────────────── */
+:root body .rd-header { height: 72px; flex-basis: 72px; padding: 0 24px 0 32px; border-bottom: 1px solid var(--rd-neutral-200); }
+:root body .rd-progress { gap: 0; color: var(--rd-neutral-500); font-size: 12px; font-weight: 650; letter-spacing: .1em; }
+:root body .rd-progress:has(.rd-steps) .rd-progress-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root body .rd-steps { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+:root body .rd-step { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--rd-neutral-400); }
+:root body .rd-step + .rd-step::before { content: ''; width: 18px; height: 1px; margin-right: 0; background: var(--rd-neutral-300); }
+:root body .rd-step i { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--rd-neutral-300); border-radius: 50%; font-style: normal; font-size: 10px; letter-spacing: 0; }
+:root body .rd-step.done { color: var(--rd-neutral-700); }
+:root body .rd-step.done i { border-color: var(--rd-neutral-950); background: var(--rd-neutral-950); color: transparent; position: relative; }
+:root body .rd-step.done i::after { content: ''; position: absolute; width: 8px; height: 4px; border: solid #fff; border-width: 0 0 1.6px 1.6px; transform: translate(0, -1px) rotate(-45deg); }
+:root body .rd-step.done + .rd-step::before { background: var(--rd-neutral-950); }
+:root body .rd-step.current { color: var(--rd-neutral-950); }
+:root body .rd-step.current i { border-color: var(--rd-neutral-950); background: var(--rd-neutral-950); color: #fff; }
+:root body .rd-header-actions { gap: 8px; }
+:root body .rd-header-button, :root body .rd-header-button + .rd-header-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 48px; min-height: 48px; min-width: 0; padding: 0 16px;
+  border: 1px solid var(--rd-neutral-200); background: #fff; color: var(--rd-neutral-950);
+  font-size: 12px; font-weight: 650; letter-spacing: .06em;
+}
+:root body .rd-header-button:active { background: var(--rd-neutral-100); color: var(--rd-neutral-950); }
+:root body .rd-header-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; flex: none; }
+
+/* ── Type ───────────────────────────────────────────────────── */
+:root body .rd-display { font-size: 48px; letter-spacing: -.05em; line-height: 1; }
+:root body .rd-display.large { font-size: 56px; }
+:root body .rd-copy { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--rd-neutral-600); }
+:root body .rd-kicker { margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+
+/* ── Buttons: primary, secondary, and the old text links become real buttons ── */
+:root body .rd-primary, :root body .rd-secondary {
+  min-height: 60px; padding: 0 28px;
+  font-size: 13px; font-weight: 750; letter-spacing: .08em;
+}
+:root body .rd-secondary { min-height: 60px; border-color: var(--rd-neutral-300); }
+:root body .rd-primary:disabled { background: var(--rd-neutral-200); border-color: var(--rd-neutral-200); color: var(--rd-neutral-500); }
+:root body .rd-text-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 20px;
+  border: 1px solid var(--rd-neutral-300); background: #fff; color: var(--rd-neutral-950);
+  font-size: 12px; font-weight: 700; letter-spacing: .08em;
+}
+:root body .rd-text-action:active { background: var(--rd-neutral-100); color: var(--rd-neutral-950); }
+/* Back routes carry an arrow so they read as navigation, not content. */
+:root body .rd-detail-back::before, :root body .rd-bag-actions > .rd-text-action::before,
+:root body .rd-entry-actions > .rd-text-action::before, :root body .rd-payment-links .rd-text-action:first-child::before,
+:root body .rd-vat-aside .rd-text-action::before { content: '\2190'; font-size: 16px; letter-spacing: 0; }
+
+/* ── The rail: one width, grey, actions at the bottom ───────── */
+:root body .rd-review-layout, :root body .rd-payment-layout, :root body .rd-vat-layout { grid-template-columns: minmax(0, 1fr) var(--rd-rail); }
+:root body .rd-cart, :root body .rd-payment-summary, :root body .rd-vat-aside { background: var(--rd-neutral-50); border-left: 1px solid var(--rd-neutral-200); }
+:root body .rd-review-stage, :root body .rd-payment-main, :root body .rd-vat-main { padding: 36px var(--rd-pad); }
+
+/* Items */
+:root body .rd-review-stage .rd-display { font-size: 48px; }
+:root body .rd-review-count { margin-top: 16px; padding-top: 16px; font-size: 13px; font-weight: 650; letter-spacing: .02em; text-transform: none; }
+:root body .rd-review-count::before { width: 8px; height: 8px; background: var(--rd-ok); box-shadow: 0 0 0 4px var(--rd-ok-soft); }
+:root body .rd-cart-head { padding: 22px 24px 16px; }
+:root body .rd-cart-title { font-size: 15px; font-weight: 800; }
+:root body .rd-cart-count { font-size: 12px; letter-spacing: .04em; }
+:root body .rd-cart-item { min-height: 72px; padding: 10px 16px 10px 20px; gap: 12px; grid-template-columns: 52px minmax(0,1fr) auto 44px; }
+:root body .rd-item-swatch, :root body .rd-item-swatch .rd-product-photo { width: 52px; height: 52px; background: #fff; }
+:root body .rd-item-name { font-size: 13px; }
+:root body .rd-item-meta { font-size: 12px; }
+:root body .rd-item-price { font-size: 13px; }
+:root body .rd-remove { width: 44px; height: 44px; }
+:root body .rd-cart-foot { display: grid; gap: 10px; padding: 20px 24px 24px; }
+:root body .rd-cart-total { margin: 0 0 6px; }
+:root body .rd-cart-total span:first-child { font-size: 12px; }
+:root body .rd-cart-total strong { font-size: 28px; }
+:root body .rd-cart-utility { width: 100%; margin: 0; min-height: 52px; }
+
+/* Bags */
+:root body .rd-bag-layout { padding: 30px var(--rd-pad) 24px; }
+:root body .rd-bag-head .rd-display { font-size: 44px; }
+:root body .rd-bag-head .rd-copy { max-width: 280px; font-size: 14px; }
+:root body .rd-bag-grid { gap: 16px; margin-top: 22px; }
+:root body .rd-bag-option { height: 290px; min-height: 290px; border-radius: 0; border: 1px solid var(--rd-neutral-200); background: #fff; }
+:root body .rd-bag-option.recommended, :root body .rd-bag-option.recommended:active { background: #fff; border: 2px solid var(--rd-neutral-950); box-shadow: none; }
+:root body .rd-bag-option.selected { border-color: var(--rd-neutral-950); }
+:root body .rd-bag-recommendation { top: 0 !important; left: 0 !important; padding: 7px 10px !important; background: var(--rd-neutral-950) !important; color: #fff !important; font-size: 10px !important; font-weight: 700; letter-spacing: .1em; }
+:root body .rd-bag-recommendation::before { display: none; }
+:root body .rd-bag-illustration { height: 120px; margin: 8px 0 14px; }
+:root body .rd-bag-option strong { font-size: 15px; }
+:root body .rd-bag-option > span:not(.rd-bag-recommendation) { font-size: 13px; }
+:root body .rd-bag-stepper { grid-template-columns: 52px 56px 52px; margin-top: 16px; border-color: var(--rd-neutral-300); }
+:root body .rd-bag-stepper button { width: 52px; height: 52px; font-size: 20px; }
+:root body .rd-bag-stepper output { font-size: 16px; font-weight: 700; }
+:root body .rd-bag-actions { margin-top: 18px; }
+:root body .rd-bag-action-group { display: flex; gap: 10px; }
+:root body .rd-bag-action-group .rd-primary, :root body .rd-bag-action-group .rd-secondary { min-width: 180px; }
+
+/* Account */
+:root body .rd-account-context { font-size: 13px; font-weight: 600; color: var(--rd-neutral-600); }
+:root body .rd-account-choice { min-height: 290px; padding: 26px 24px; }
+:root body .rd-choice-eyebrow { font-size: 11px; font-weight: 650; }
+:root body .rd-choice-title { font-size: 26px; }
+:root body .rd-choice-copy { font-size: 14px; }
+:root body .rd-choice-badge { padding: 7px 10px; background: var(--rd-neutral-950); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+:root body .rd-account-choice::after { content: '\2192'; right: 20px; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; font-size: 18px; opacity: .9; }
+:root body .rd-account-choice.join::after, :root body .rd-account-choice.guest::after { border-color: var(--rd-neutral-300); }
+:root body .rd-account-choice.join .rd-choice-badge { margin-right: 56px; }
+:root body .rd-detail-title, :root body .rd-entry-title { font-size: 24px; }
+:root body .rd-detail-copy, :root body .rd-entry-copy { font-size: 14px; }
+:root body .rd-entry-label { font-size: 12px; }
+:root body .rd-field-error { font-size: 12px; }
+:root body .rd-numeric-keyboard { width: 360px; }
+:root body .rd-numeric-keyboard button { height: 52px; font-size: 18px; }
+:root body .rd-kiosk-keyboard button { min-height: 48px; }
+:root body .rd-keyboard-row.utility button, :root body .rd-numeric-keyboard button[aria-label] { font-size: 12px; }
+:root body .rd-method-tabs { border-color: var(--rd-neutral-300); }
+:root body .rd-method-tab { min-height: 52px; padding: 0 22px; font-size: 12px; font-weight: 700; }
+:root body .rd-qr-method p { font-size: 14px; }
+
+/* Payment */
+:root body .rd-payment-main .rd-display { font-size: 48px; }
+:root body .rd-payment-main .rd-copy { font-size: 15px; }
+:root body .rd-terminal-status { font-size: 12px; font-weight: 700; }
+:root body .rd-payment-main.waiting .rd-display, :root body .rd-payment-main.waiting .rd-terminal-mark { opacity: .35; }
+:root body .rd-payment-main.ready .rd-terminal-status::before { background: var(--rd-ok); box-shadow: 0 0 0 4px var(--rd-ok-soft); }
+:root body .rd-payment-summary { justify-content: flex-end; padding: 28px 24px 24px; }
+:root body .rd-pay-item-count { font-size: 13px; }
+:root body .rd-summary-total > span { font-size: 12px; }
+:root body .rd-summary-total strong { font-size: 40px; }
+:root body .rd-pay-receipt { font-size: 14px; padding: 18px 0 22px; }
+:root body .rd-payment-links { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 0; }
+:root body .rd-payment-links .rd-text-action { width: 100%; font-size: 12px; }
+
+/* Tax free */
+:root body .rd-vat-main { justify-content: center; }
+:root body .rd-vat-main .rd-display.large { font-size: 52px; }
+:root body .rd-vat-steps { display: grid; gap: 0; max-width: 460px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rd-neutral-200); }
+:root body .rd-vat-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--rd-neutral-200); }
+:root body .rd-vat-steps i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--rd-neutral-950); color: #fff; font-style: normal; font-size: 13px; font-weight: 700; }
+:root body .rd-vat-steps span { display: grid; gap: 3px; font-size: 14px; line-height: 1.4; color: var(--rd-neutral-600); }
+:root body .rd-vat-steps b { font-size: 15px; font-weight: 750; color: var(--rd-neutral-950); }
+:root body .rd-vat-aside { justify-content: flex-end; gap: 10px; padding: 28px 24px 24px; }
+:root body .rd-vat-aside .rd-text-action { align-self: stretch; }
+:root body .rd-vat-note { order: -1; margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--rd-neutral-600); }
+
+/* Collect */
+:root body .rd-release-copy { padding: 36px var(--rd-pad); }
+:root body .rd-release-copy .rd-display { font-size: 44px; }
+:root body .rd-release-status { font-size: 13px; font-weight: 650; }
+:root body .rd-release-meter { height: 4px; }
+:root body .rd-release-meter::-webkit-progress-value { background: var(--rd-ok); }
+:root body .rd-release-meter::-moz-progress-bar { background: var(--rd-ok); }
+:root body .rd-release-copy .rd-primary { min-width: 200px; }
+:root body .rd-release-items { padding: 28px var(--rd-pad); gap: 14px; }
+:root body .rd-release-items:has(> .rd-release-item:only-child) { grid-template-columns: minmax(0, 340px); justify-content: center; }
+:root body .rd-release-item { min-height: 120px; grid-template-columns: 72px minmax(0,1fr); gap: 16px; padding: 14px; border: 1px solid var(--rd-neutral-200); }
+:root body .rd-release-swatch { height: 88px; }
+:root body .rd-release-item.ready { border-color: var(--rd-neutral-950); }
+:root body .rd-release-name { font-size: 13px; font-weight: 700; }
+:root body .rd-release-state { font-size: 12px; }
+:root body .rd-release-item.ready .rd-release-state { color: var(--rd-ok); font-weight: 650; }
+
+/* Thank you, staff, language */
+:root body .rd-success-meta { font-size: 15px; }
+:root body .rd-success-countdown { font-size: 12px; }
+:root body .rd-assist-status { font-size: 12px; }
+:root body .rd-assist-dot { background: var(--rd-ok); box-shadow: 0 0 0 5px rgb(255 255 255 / .08); }
+:root body .rd-language-option { min-height: 96px; font-size: 18px; }
+:root body .rd-language-head .rd-header-button { height: 48px; }
+
+/* Start: the member pitch reads at standing distance too. */
+:root body .rd-member-name { font-size: 14px; letter-spacing: .02em; }
+:root body .rd-member-label { font-size: 15px; line-height: 1.4; color: var(--rd-neutral-300); }
+:root body .rd-member-value.word { font-size: 13px; letter-spacing: .08em; }
+:root body .rd-progress > span:only-child { font-size: 12px; }
