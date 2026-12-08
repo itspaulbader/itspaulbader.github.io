@@ -93,16 +93,16 @@ export default function BershkaPreview() {
         <KioskStory chapter="finish"/>
       </Chapter>
 
-      <Chapter id="changes" eyebrow="In summary"
-        title="What changed in the checkout."
-        intro={<><strong>Six changes,</strong> from the first moment at the tray to leaving with the clothes.</>}>
-        <div className="container"><FeatureGrid items={changes} label="What changed in the checkout"/></div>
-      </Chapter>
-
-      <Chapter id="kiosk-system" tone="band" eyebrow="Kiosk system"
+      <Chapter id="kiosk-system" eyebrow="Kiosk system"
         title="One system across every screen."
         intro={<><strong>Black, white and grey, with green only for “ready”.</strong> One type scale, one layout and touch targets that never drop below 48 pixels.</>}>
         <div className="container"><KioskSystem/></div>
+      </Chapter>
+
+      <Chapter id="changes" tone="band" eyebrow="In summary"
+        title="What changed in the checkout."
+        intro={<><strong>Six changes,</strong> from the first moment at the tray to leaving with the clothes.</>}>
+        <div className="container"><FeatureGrid items={changes} label="What changed in the checkout"/></div>
       </Chapter>
 
       <Chapter id="outcome" tone="dark" eyebrow="What’s next"
