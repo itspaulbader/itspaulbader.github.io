@@ -140,7 +140,9 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
 .shoppers__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 36px); }
 .shoppers__row + .shoppers__row .shoppers__col { padding-block: 22px; border-top: 1px solid var(--c-line-strong); }
 .shoppers__row--head .shoppers__col { padding-bottom: 28px; }
-.shopper__visual { display: grid; place-items: center; height: 190px; margin-bottom: 24px; padding: 16px; border-radius: 24px; background: var(--c-surface); }
+.shopper__visual { margin-bottom: 24px; padding: 7px; border-radius: 22px; background: #111; box-shadow: 0 24px 48px -28px rgb(0 0 0 / .45); }
+.shopper__visual img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 15px; object-fit: cover; }
+html[data-theme='night'] .shopper__visual { background: #3a3b40; }
 .shopper__tag { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--c-muted); }
 .shoppers h4 { margin-top: 8px; font-size: clamp(20px, 1.7vw, 24px); font-weight: var(--fw-title); line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
 .shoppers__label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--c-muted); }
@@ -154,27 +156,6 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
   .shoppers__row { grid-template-columns: repeat(4, min(280px, 74vw)); width: max-content; }
   .shoppers__row--head .shoppers__col { scroll-snap-align: start; }
 }
-
-/* Fragments: kiosk-white objects floating on the tint. */
-.sh-phone, .sh-choices, .sh-langs, .sh-call { color: #111; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-.sh-phone { display: grid; justify-items: center; gap: 8px; width: 118px; padding: 14px 12px 12px; border-radius: 22px; background: #fff; box-shadow: 0 18px 40px -18px rgb(0 0 0 / .28); }
-.sh-phone__label { font-size: 10px; font-weight: 800; letter-spacing: .14em; }
-.sh-qr { width: 84px; height: 84px; fill: #111; shape-rendering: crispEdges; }
-.sh-phone__hint { font-size: 10px; color: #666; }
-.sh-choices { display: grid; grid-template-columns: repeat(3, auto); gap: 6px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px -18px rgb(0 0 0 / .28); }
-.sh-choices span { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid #e3e3e3; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.sh-choices .is-on { border-color: #111; background: #111; color: #fff; }
-.sh-langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 230px; }
-.sh-langs span { padding: 9px 13px; border-radius: 99px; background: #fff; border: 1px solid #e3e3e6; font-size: 13px; font-weight: 600; }
-.sh-langs .is-on { background: #111; color: #fff; }
-.sh-langs .sh-langs__tax { background: #fff; color: #111; border-color: #111; box-shadow: 0 10px 24px -12px rgb(0 0 0 / .25); }
-.sh-call { display: flex; align-items: center; gap: 12px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #fff; box-shadow: 0 18px 40px -18px rgb(0 0 0 / .28); }
-.sh-call__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #f1f1f3; color: #111; }
-.sh-call b { display: block; font-size: 14px; font-weight: 700; }
-.sh-call small { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; color: #666; }
-.sh-call small::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c-positive); }
-
-
 
 /* ───────────── Heuristic review: a black panel ───────────── */
 .heur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(32px, 5vw, 88px);

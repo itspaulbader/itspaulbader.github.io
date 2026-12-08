@@ -1,38 +1,30 @@
 import type { ReactNode } from 'react';
-import { BadgeCheck, Check, Globe, Headset, Printer, UserRound, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, Check, Globe, Headset, UserRound, type LucideIcon } from 'lucide-react';
 
 /* ───────────── Who uses the kiosk ─────────────
    Shopper groups as seen on the shop floor. Each card leads with a fragment of the kiosk
    that matters most to that group, on its own colour. No stock portraits. */
-function Qr() {
-  // A fixed, decorative QR-like pattern.
-  const cells = '1111111001011111111100000101101000001101110100110101110110111010011010111011011101011101011101100000100100100000111111101010101111111000000001100000000110101110110101101000101001101001001110110101011010001000000001011001010011111110010100101110100000101101001000101011101001011110110111010110100011010101110101001010101001000001011001100110011111110101010101001';
-  return <svg className="sh-qr" viewBox="0 0 21 21" aria-hidden="true">
-    {[...cells].slice(0, 441).map((c, i) => c === '1' && <rect key={i} x={i % 21} y={Math.floor(i / 21)} width="1" height="1"/>)}
-  </svg>;
-}
-
 const shoppers: { icon: LucideIcon; name: string; who: string; need: string; broke: string; fix: string; visual: ReactNode }[] = [
   { icon: BadgeCheck, name: 'Members', who: 'Regulars with the MMBRS app.',
     need: 'Identify in one scan and keep the receipt in the app.',
     broke: 'They had to find their QR code before they could see what had been scanned.',
     fix: 'Clothes come first. Members identify afterwards, by QR or phone.',
-    visual: <div className="sh-phone"><span className="sh-phone__label">MMBRS</span><Qr/><span className="sh-phone__hint">Scan at the kiosk</span></div> },
+    visual: <img src="/images/bershka-shoppers/member.webp" alt="The redesigned kiosk asking members to scan their MMBRS QR code" width={800} height={600} loading="lazy"/> },
   { icon: UserRound, name: 'Guests', who: 'Shoppers who just want to pay and leave.',
     need: 'A receipt without signing up for anything.',
     broke: 'Choosing “no account” still asked for a phone number or email.',
     fix: 'Phone, email and print are equal choices. Print needs no details.',
-    visual: <div className="sh-choices"><span>Phone</span><span>Email</span><span className="is-on"><Printer size={15} strokeWidth={1.8}/>Print</span></div> },
+    visual: <img src="/images/bershka-shoppers/guest.webp" alt="The redesigned receipt choice with Email and Print shown as equal options" width={800} height={600} loading="lazy"/> },
   { icon: Globe, name: 'Visitors', who: 'Tourists, often in another language.',
     need: 'Their language, and tax-free help before they pay.',
     broke: 'The tax-free question only came after payment.',
     fix: 'Language is always in the header, and tax-free help is offered before paying.',
-    visual: <div className="sh-langs"><span>Dansk</span><span className="is-on">English</span><span>Español</span><span>Deutsch</span><span className="sh-langs__tax">Tax-free help</span></div> },
+    visual: <img src="/images/bershka-shoppers/taxfree.webp" alt="The redesigned tax-free screen listing three steps before payment" width={800} height={600} loading="lazy"/> },
   { icon: Headset, name: 'Store staff', who: 'Colleagues on the floor, me included.',
     need: 'Shoppers who can finish alone, and clear calls when they can’t.',
     broke: 'Tags, tax-free and errors ended in a wait with no status.',
     fix: 'A request confirms that staff were notified, with the checkout number.',
-    visual: <div className="sh-call"><span className="sh-call__icon"><Headset size={18} strokeWidth={1.8}/></span><span><b>Colleague on the way</b><small>Staff notified</small></span></div> },
+    visual: <img src="/images/bershka-shoppers/staff.webp" alt="The redesigned staff screen saying a colleague is on the way, checkout 04" width={800} height={600} loading="lazy"/> },
 ];
 
 /** Apple “compare models” style: four columns, the same rows for each group. */
@@ -45,7 +37,7 @@ export function ShopperTypes() {
   return <div className="shoppers" role="table" aria-label="Shopper groups compared">
     <div className="shoppers__row shoppers__row--head" role="row">
       {shoppers.map(({ icon: Icon, name, who, visual }) => <div key={name} className="shoppers__col" role="columnheader">
-        <div className="shopper__visual" aria-hidden="true">{visual}</div>
+        <div className="shopper__visual">{visual}</div>
         <p className="shopper__tag"><Icon size={16} strokeWidth={1.9} aria-hidden="true"/>{name}</p>
         <h4>{who}</h4>
       </div>)}
