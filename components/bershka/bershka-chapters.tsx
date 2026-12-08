@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Check, CircleHelp, ListOrdered, PackageCheck, Printer, ReceiptText, ScanLine, ShoppingBag, Megaphone, Tags, Timer, UserRound, UserRoundX, type LucideIcon } from 'lucide-react';
+import { Check, CircleHelp, Plus, ListOrdered, PackageCheck, Printer, ReceiptText, ScanLine, ShoppingBag, Megaphone, Tags, Timer, UserRound, UserRoundX, type LucideIcon } from 'lucide-react';
 import { BeforeAfterToggle } from '@/components/before-after-toggle';
 import { BershkaScreen, bershkaFrames as frames, type KioskFrame } from './bershka-excerpts';
 import { ComparisonSide, chapters } from './bershka-journey';
@@ -198,6 +198,7 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
           const id = `${chapter}-${view}-step-${index}`;
           return <li key={`${view}-${index}`} className="kiosk-story__step" data-active={open} data-done={index < current}>
             <button type="button" className="kiosk-story__trigger" aria-expanded={open} aria-controls={id} onClick={() => jumpTo(index)}>
+              <span className="kiosk-story__plus" aria-hidden="true"><Plus strokeWidth={2.6}/></span>
               <Icon className="kiosk-story__icon" aria-hidden="true" strokeWidth={1.7}/>
               <span>{step.title}</span>
             </button>

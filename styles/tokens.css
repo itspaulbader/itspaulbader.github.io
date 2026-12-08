@@ -7,16 +7,16 @@
   color-scheme: light;
 
   /* Colour */
-  --c-bg: #f8f8f9;
-  --c-band: #efeff1;          /* alternating section background */
+  --c-bg: #fbfbfd;
+  --c-band: #f5f5f7;          /* alternating section background */
   --c-surface: #ffffff;       /* cards and panels on --c-bg */
-  --c-surface-2: #ededf0;     /* inset controls, chips, placeholders */
-  --c-ink: #252629;
-  --c-ink-2: #3d3f44;
-  --c-muted: #696a70;
-  --c-line: #e1e2e5;
-  --c-line-strong: #cfd0d4;
-  --c-accent: #252629;        /* primary buttons */
+  --c-surface-2: #e8e8ed;     /* inset controls, chips, placeholders */
+  --c-ink: #1d1d1f;
+  --c-ink-2: #424245;
+  --c-muted: #6e6e73;
+  --c-line: #d2d2d7;
+  --c-line-strong: #b0b0b5;
+  --c-accent: #1d1d1f;        /* primary buttons */
   --c-accent-ink: #ffffff;
   --c-critical: #e5484d;
   --c-warning: #f5a524;
@@ -37,16 +37,21 @@
   --fs-small: 14px;
   --fs-label: 13px;
 
-  --fw-display: 450;
-  --fw-title: 500;
-  --fw-strong: 550;
+  --fw-body: 400;
+  --fw-display: 600;
+  --fw-title: 600;
+  --fw-strong: 600;
 
-  --ls-display: -0.06em;
-  --ls-h2: -0.05em;
-  --ls-h3: -0.04em;
-  --ls-h4: -0.02em;
+  --ls-display: -0.03em;
+  --ls-h2: -0.025em;
+  --ls-h3: -0.02em;
+  --ls-h4: -0.012em;
 
-  --lh-tight: 1.04;
+  /* Gradient text for one headline per page and its key numbers. Large text only (3:1 on --c-bg). */
+  --grad-headline: linear-gradient(90deg, #1f8a5a 0%, #1a7fa8 50%, #5b4fd0 100%);
+  --grad-critical: linear-gradient(90deg, #d93a3f 0%, #e5622d 100%);
+
+  --lh-tight: 1.05;
   --lh-title: 1.1;
   --lh-body: 1.6;
 
@@ -83,17 +88,19 @@
 
 html[data-theme='night'] {
   color-scheme: dark;
-  --c-bg: #151619;
-  --c-band: #1c1d21;
-  --c-surface: #232428;
-  --c-surface-2: #2b2d32;
-  --c-ink: #f0f0f2;
-  --c-ink-2: #d6d7db;
-  --c-muted: #b4b5bb;
-  --c-line: #34363c;
-  --c-line-strong: #45474e;
-  --c-accent: #f0f0f2;
-  --c-accent-ink: #151619;
+  --c-bg: #000000;
+  --c-band: #161617;
+  --c-surface: #1d1d1f;
+  --c-surface-2: #2c2c2e;
+  --c-ink: #f5f5f7;
+  --c-ink-2: #d2d2d7;
+  --c-muted: #a1a1a6;
+  --c-line: #333336;
+  --c-line-strong: #48484a;
+  --c-accent: #f5f5f7;
+  --c-accent-ink: #000000;
+  --grad-headline: linear-gradient(90deg, #4fd18b 0%, #4cb8e8 50%, #9a8cff 100%);
+  --grad-critical: linear-gradient(90deg, #ff6b6f 0%, #ff9152 100%);
   --c-focus: #b7b8c0;
   --shadow-sm: 0 1px 4px rgb(0 0 0 / 0.3);
   --shadow-md: 0 8px 28px rgb(0 0 0 / 0.35);

@@ -12,11 +12,13 @@ type CaseHeroProps = {
   tone: 'light' | 'dark';
   /** Max width of the title, in ch. */
   titleWidth?: number;
+  /** Set the title in the page's gradient, as a product page does with its one hero headline. */
+  gradient?: boolean;
   style?: CSSProperties;
 };
 
 /** Full-height cover that eases into an inset card as you scroll. Shared by every case study. */
-export function CaseHero({ company, logo, title, deck, image, tone, titleWidth = 11, style }: CaseHeroProps) {
+export function CaseHero({ company, logo, title, deck, image, tone, titleWidth = 11, gradient = false, style }: CaseHeroProps) {
   const stage = useRef<HTMLElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -50,7 +52,7 @@ export function CaseHero({ company, logo, title, deck, image, tone, titleWidth =
       </picture>
       <div className="case-hero__copy">
         <p className="case-hero__company"><MediaImage src={logo} alt="" width={34} height={34}/>{company}</p>
-        <h1 id="case-title">{title}</h1>
+        <h1 id="case-title">{gradient ? <span className="text-gradient">{title}</span> : title}</h1>
         <p className="case-hero__deck">{deck}</p>
       </div>
     </div>
