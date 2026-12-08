@@ -33,10 +33,6 @@
   font-size: var(--fs-display); font-weight: var(--fw-display);
   line-height: 1; letter-spacing: var(--ls-display); text-wrap: balance;
 }
-/* Gradient headline or number, as on a product page. One per page for headlines. */
-.text-gradient { background: var(--grad-headline); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.text-gradient--critical { background-image: var(--grad-critical); }
-@media (forced-colors: active) { .text-gradient { background: none; color: CanvasText; } }
 .h2, .section-head h2 {
   font-size: var(--fs-h2); font-weight: var(--fw-display);
   line-height: var(--lh-tight); letter-spacing: var(--ls-h2); text-wrap: balance;

@@ -47,9 +47,6 @@
   --ls-h3: -0.02em;
   --ls-h4: -0.012em;
 
-  /* Gradient text for one headline per page and its key numbers. Large text only (3:1 on --c-bg). */
-  --grad-headline: linear-gradient(90deg, #1f8a5a 0%, #1a7fa8 50%, #5b4fd0 100%);
-  --grad-critical: linear-gradient(90deg, #d93a3f 0%, #e5622d 100%);
 
   --lh-tight: 1.05;
   --lh-title: 1.1;
@@ -99,8 +96,6 @@ html[data-theme='night'] {
   --c-line-strong: #48484a;
   --c-accent: #f5f5f7;
   --c-accent-ink: #000000;
-  --grad-headline: linear-gradient(90deg, #4fd18b 0%, #4cb8e8 50%, #9a8cff 100%);
-  --grad-critical: linear-gradient(90deg, #ff6b6f 0%, #ff9152 100%);
   --c-focus: #b7b8c0;
   --shadow-sm: 0 1px 4px rgb(0 0 0 / 0.3);
   --shadow-md: 0 8px 28px rgb(0 0 0 / 0.35);

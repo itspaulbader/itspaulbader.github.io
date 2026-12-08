@@ -176,7 +176,7 @@ html[data-theme='night'] .shopper__visual { background: #3a3b40; }
 .heur__stats { display: grid; align-content: start; gap: 44px; }
 .heur__stats dt { font-size: 15px; color: var(--c-muted); }
 .heur__stats dd { margin-top: 4px; font-variant-numeric: tabular-nums; font-size: clamp(64px, 7vw, 112px); font-weight: var(--fw-strong); line-height: 1; letter-spacing: var(--ls-display); }
-.heur__critical dd:not(.text-gradient) { color: var(--c-critical); }
+.heur__critical dd { color: var(--c-critical); }
 .heur__chart-title { margin-bottom: 22px; font-size: 15px; color: var(--c-muted); }
 .heur__bars { display: grid; gap: 16px; list-style: none; }
 .heur__bars li { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 1.3fr) 2ch; grid-template-areas: 'name bar count' 'name example example'; column-gap: 18px; align-items: center; }

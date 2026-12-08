@@ -70,9 +70,9 @@ const max = Math.max(...heuristics.map(h => h.count));
 export function HeuristicReview() {
   return <div className="heur" data-reveal>
     <dl className="heur__stats">
-      <div><dt>Screens reviewed</dt><dd className="text-gradient" data-count="16">16</dd></div>
-      <div><dt>Issues found</dt><dd className="text-gradient" data-count="48">48</dd></div>
-      <div className="heur__critical"><dt>Rated critical</dt><dd className="text-gradient text-gradient--critical" data-count="27">27</dd></div>
+      <div><dt>Screens reviewed</dt><dd data-count="16">16</dd></div>
+      <div><dt>Issues found</dt><dd data-count="48">48</dd></div>
+      <div className="heur__critical"><dt>Rated critical</dt><dd data-count="27">27</dd></div>
     </dl>
     <div className="heur__chart">
       <p className="heur__chart-title">Issues per heuristic</p>

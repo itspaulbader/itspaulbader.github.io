@@ -32,7 +32,7 @@ const PROTOTYPE = '/prototypes/bershka/index.html?annotations=1&interactive=1&sc
 
 export default function BershkaPreview() {
   return <CaseLayout id="bershka" className="editorial-case ec-bershka case--chapters">
-    <CaseHero tone="light" gradient company="Bershka" logo="/images/bershka-icon.jpg" titleWidth={10}
+    <CaseHero tone="light" company="Bershka" logo="/images/bershka-icon.jpg" titleWidth={10}
       title="Rethinking self‑checkout at Bershka."
       deck="An independent redesign of item review, account choices and the steps after payment."
       image={{ src: '/images/bershka-checkout-cover.webp', mobile: '/images/bershka-checkout-cover-mobile.webp', width: 1672, height: 941,
