@@ -91,12 +91,11 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
 /* Zoom the whole counter as one piece so the monitor reads larger; the tray stays in frame. */
 .kiosk-story .bk-screen { transform: scale(1.15); transform-origin: 80% 22%; }
 
-/* Closer-look pills: every step is a pill with a ⊕; the active one opens into a card,
-   its line filling as you scroll. Pills sit on the chapter's opposite grey. */
-.kiosk-story { --pill-bg: var(--c-surface-2); }
-.chapter--band .kiosk-story { --pill-bg: var(--c-surface); }
+/* Closer-look pills: every step is a white pill with a ⊕; the active one opens into a card,
+   its line filling as you scroll. A hairline and soft shadow lift them off either background. */
+.kiosk-story { --pill-bg: var(--c-surface); }
 .kiosk-story__steps { display: grid; justify-items: start; gap: 12px; list-style: none; margin: 0; padding: 0; align-self: center; }
-.kiosk-story__step { position: relative; max-width: 100%; border-radius: 28px; background: var(--pill-bg); transition: border-radius .3s ease; }
+.kiosk-story__step { position: relative; max-width: 100%; border-radius: 28px; background: var(--pill-bg); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--c-line); transition: border-radius .3s ease; }
 .kiosk-story__step[data-active='true'] { justify-self: stretch; border-radius: 24px; }
 .kiosk-story__trigger {
   display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 24px 14px 14px; border: 0; border-radius: inherit; background: none; cursor: pointer;
