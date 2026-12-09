@@ -4,7 +4,7 @@ import { CaseHero } from '@/components/site/case-hero';
 import { Highlights } from '@/components/site/highlights';
 import { Chapter, ChapterStep } from '@/components/site/chapter';
 import { CardCarousel, CaseTimeline, FigureCards, IconCards, Persona, PhotoChips, Questions } from '@/components/site/product-sections';
-import { GuideShowcase, HelpFragment, PaperAndPhone, ProgressFragment, SheetToPhoneBanner, SkipFragment } from '@/components/grundfos/grundfos-chapters';
+import { DesignSystem, GuideShowcase, HelpFragment, PaperAndPhone, ProgressFragment, SheetToPhoneBanner, SkipFragment } from '@/components/grundfos/grundfos-chapters';
 
 // The Grundfos case study, built from the same pieces as Bershka (components/site/product-sections.tsx):
 // case structure, chapters with icon and figure cards that open details, a picker panel, a device showcase,
@@ -24,8 +24,8 @@ const apps = [
 ];
 
 function AppLogo({ logo }: { logo: string }) {
-  if (logo === 'attendify') return <span aria-hidden="true" className="app-logo app-logo--sprite"/>;
-  return <img aria-hidden="true" alt="" className="app-logo" src={`/images/grundfos/benchmark-logos/${logo === 'cvent' ? 'cvent.ico' : 'eventmobi.svg'}`} width={32} height={32}/>;
+  const file = { attendify: 'attendify-icon.webp', cvent: 'cvent.ico', eventmobi: 'eventmobi.svg' }[logo];
+  return <img aria-hidden="true" alt="" className="app-logo" src={`/images/grundfos/benchmark-logos/${file}`} width={32} height={32}/>;
 }
 
 const summary = [
@@ -75,7 +75,7 @@ export default function GrundfosCase() {
     <Chapter id="problem" tone="band" eyebrow="The problem."
       title="The printed programme couldn’t keep up."
       intro={<><strong>The summit brought together Information Solutions (IS),</strong> with its many departments and teams, and colleagues from eight countries: Denmark, Germany, Russia, the United Arab Emirates, China, South Korea, the Philippines and the US. It ran on a printed booklet: familiar and easy to carry, but fixed the moment it went to print.</>}>
-      <div className="container"><div className="chapter__panel"><PaperAndPhone/></div></div>
+      <div className="container"><PaperAndPhone/></div>
 
       <ChapterStep id="survey" title="What 125 past participants asked for."
         intro={<p className="chapter__step-intro">A survey to people who had attended earlier summits, then interviews. Three features stood out.</p>}>
@@ -172,6 +172,12 @@ export default function GrundfosCase() {
       title="What the guide does."
       intro={<><strong>Five things the printed programme couldn’t do,</strong> from signing in to finding the right room.</>}>
       <CardCarousel items={summary} label="What the guide does"/>
+    </Chapter>
+
+    <Chapter id="system" tone="band" eyebrow="Design system."
+      title="Small enough to live in Power Apps."
+      intro={<><strong>A few colours, one typeface and a handful of components,</strong> reused on every screen, so the guide stayed consistent as the programme changed.</>}>
+      <div className="container"><DesignSystem/></div>
     </Chapter>
 
     <Chapter id="outcome" tone="dark" photo="/images/grundfos/conference-stage.avif" eyebrow="The outcome."
