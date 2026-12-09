@@ -238,3 +238,57 @@ export function ProductCards({ items }: { items: { title: string; text: string; 
     <p>{item.text}</p>
   </li>)}</ul>;
 }
+
+/* ───────────── Case structure (Tessera: "Case structure") ─────────────
+   The project's phases in a row, each with what it produced. The last phase is marked as the outcome. */
+export function CaseTimeline({ items, label }: { items: { phase: string; title: string; text: string; time?: string }[]; label: string }) {
+  return <ol className="ts-timeline" aria-label={label} style={{ '--steps': items.length } as CSSProperties}>
+    {items.map((item, i) => <li key={item.phase}>
+      <p className="ts-timeline__top"><span>{String(i + 1).padStart(2, '0')}</span>{item.time && <em>{item.time}</em>}</p>
+      <h4>{item.phase}</h4>
+      <p className="ts-timeline__title">{item.title}</p>
+      <p className="ts-timeline__text">{item.text}</p>
+    </li>)}
+  </ol>;
+}
+
+/* ───────────── Photo with chips (Tessera: interface chips floating over photography) ───────────── */
+export function PhotoChips({ photo, chips }: { photo: ReactNode; chips: { title: string; text?: string; icon?: ReactNode; x: string; y: string }[] }) {
+  return <figure className="ts-photo">
+    {photo}
+    {chips.map(chip => <figcaption key={chip.title} className="ts-chip" style={{ left: chip.x, top: chip.y }}>
+      {chip.icon && <span className="ts-chip__icon" aria-hidden="true">{chip.icon}</span>}
+      <span><b>{chip.title}</b>{chip.text && <small>{chip.text}</small>}</span>
+    </figcaption>)}
+  </figure>;
+}
+
+/* ───────────── Picker panel (Apple: "Worth the upgrade?", as on the Bershka account chapter) ─────────────
+   A large white panel with a dropdown; two cards below follow the choice. */
+export type PickerOption = { value: string; label: string; lede: string; points: { title: string; text: string }[]; media: ReactNode };
+export function PickerPanel({ title, pickerLabel, options }: { title: ReactNode; pickerLabel: string; options: PickerOption[] }) {
+  const [value, setValue] = useState(options[0].value);
+  const option = options.find(o => o.value === value) ?? options[0];
+  const id = useId();
+  return <div className="alt-upgrade">
+    <div className="alt-upgrade__head">
+      <h3>{title}</h3>
+      <div className="alt-upgrade__picker">
+        <label htmlFor={id}>{pickerLabel}</label>
+        <span className="alt-select alt-select--light">
+          <select id={id} value={value} onChange={event => setValue(event.target.value)}>
+            {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+          <ChevronDown aria-hidden="true" strokeWidth={2}/>
+        </span>
+      </div>
+    </div>
+    <p className="alt-upgrade__lede">{option.lede}</p>
+    <ul className="alt-upgrade__grid" aria-live="polite">
+      <li className="alt-upgrade__card">
+        <ul className="alt-upgrade__points">{option.points.map(p => <li key={p.title}><p className="alt-kind" data-kind="fix">{p.title}</p><h4>{p.text}</h4></li>)}</ul>
+      </li>
+      <li className="alt-upgrade__card alt-upgrade__card--media" key={option.value}>{option.media}</li>
+    </ul>
+  </div>;
+}

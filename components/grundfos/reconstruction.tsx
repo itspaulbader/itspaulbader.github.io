@@ -15,7 +15,7 @@ export function GrundfosReconstruction() {
     setState({ view: parseStartView(params.get('view') ?? undefined), embed: params.get('embed') === '1' });
   }, []);
   if (!state) return <main className="gf-preview" aria-busy="true"/>;
-  if (state.embed) return <main className="summit-embedded"><GrundfosPrototype initialView={state.view}/></main>;
+  if (state.embed) return <main className="summit-embedded" data-bg={new URLSearchParams(window.location.search).get('bg') ?? 'band'}><GrundfosPrototype initialView={state.view}/></main>;
   return <main className="gf-preview">
     <header className="gf-review">
       <a className="text-link" href="/work/grundfos"><ArrowLeft aria-hidden="true" size={16}/>Back to the case study</a>

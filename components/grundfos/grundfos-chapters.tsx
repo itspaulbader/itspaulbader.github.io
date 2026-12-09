@@ -4,7 +4,7 @@
    from components/site/product-sections.tsx. Styles: styles/grundfos.css. */
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BellRing, ChevronRight, CircleHelp, FileSpreadsheet, Plus, X } from 'lucide-react';
+import { ArrowRight, BellRing, CalendarDays, ChevronRight, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
 import { SplitBanner } from '@/components/site/product-sections';
 
 function useInView<T extends HTMLElement>() {
@@ -89,35 +89,41 @@ export function HelpFragment() {
     <span className="gx-frag__tip">Shown on your profile, so colleagues can find you.</span><span className="gx-frag__input">IT Operations</span></div>;
 }
 
-/* ───────────── The guide (Apple iPhone 17: "Design." viewer) ─────────────
-   Pill buttons down the left; the selected one opens to a sentence and the phone jumps there. */
+/* ───────────── Problem panel: the printed page beside the phone ───────────── */
+export function PaperAndPhone() {
+  return <div className="gx-duo">
+    <figure><div className="gx-duo__stage"><PaperPage/></div><figcaption><b>On paper.</b> A moved session stayed in its old room.</figcaption></figure>
+    <figure><div className="gx-duo__stage"><LivePhone/></div><figcaption><b>In the guide.</b> The change reaches every phone.</figcaption></figure>
+  </div>;
+}
+
+/* ───────────── The guide, in the same showcase as the Bershka kiosk ─────────────
+   The live reconstruction in the middle, a dark tab bar below and one sentence under it. */
 const tour = [
-  { view: 'today', label: 'Today', copy: 'Opens on the day’s agenda. Select a session for its time, speaker and venue map.' },
-  { view: 'week', label: 'Week', copy: 'Grouped by day and location; inside each day, morning, afternoon and evening.' },
-  { view: 'people', label: 'Colleagues', copy: 'A searchable directory that pairs names with faces, role and introduction.' },
-  { view: 'event', label: 'Session', copy: 'Agenda, room and the building’s address on a map.' },
-  { view: 'login', label: 'Sign in', copy: 'With the company Microsoft 365 account.' },
+  { view: 'today', label: 'Today', icon: Home, copy: 'Opens on the day’s agenda. Select a session for its time, speaker and venue map.' },
+  { view: 'week', label: 'Week', icon: CalendarDays, copy: 'Grouped by day and location; inside each day, morning, afternoon and evening.' },
+  { view: 'people', label: 'Colleagues', icon: UsersRound, copy: 'A searchable directory that pairs names with faces, role and introduction.' },
+  { view: 'event', label: 'Session', icon: MapPin, copy: 'Agenda, room and the building’s address on a map.' },
+  { view: 'login', label: 'Sign in', icon: LogIn, copy: 'With the company Microsoft 365 account.' },
 ] as const;
-export function GuideViewer() {
+export function GuideShowcase() {
   const [index, setIndex] = useState(0);
   const [load, setLoad] = useState(false);
   const [ref, inView] = useInView<HTMLDivElement>();
   useEffect(() => { if (inView) setLoad(true); }, [inView]);
   const item = tour[index];
-  return <div ref={ref} className="gx-viewer">
-    <ul className="gx-viewer__pills" aria-label="Parts of the guide">
-      {tour.map((t, i) => <li key={t.view}>
-        <button type="button" aria-expanded={i === index} onClick={() => setIndex(i)}>
-          <span className="gx-viewer__icon" aria-hidden="true">{i === index ? <X/> : <Plus/>}</span>
-          <span className="gx-viewer__text"><b>{t.label}</b>{i === index && <span>{t.copy}</span>}</span>
-        </button>
-      </li>)}
-    </ul>
-    <div className="gx-viewer__stage">
-      <div className="gx-viewer__frame">
-        {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
-      </div>
-      <a className="gx-viewer__open" href={`/work/grundfos/prototype/?view=${item.view}`}>Open full screen<ChevronRight aria-hidden="true"/></a>
+  return <div ref={ref} className="kiosk-showcase container gx-showcase">
+    <div className="gx-showcase__frame">
+      {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=light&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
+    </div>
+    <div className="kiosk-showcase__tabs" role="tablist" aria-label="Parts of the guide">
+      {tour.map((t, i) => { const Icon = t.icon; return <button key={t.view} type="button" role="tab" className="kiosk-showcase__tab" aria-selected={i === index} onClick={() => setIndex(i)}>
+        <Icon aria-hidden="true" strokeWidth={1.7}/><span>{t.label}</span>
+      </button>; })}
+    </div>
+    <div className="kiosk-showcase__caption" aria-live="polite">
+      <p className="kiosk-story__meta"><span data-kind="solution">Live</span>{item.label}</p>
+      <p>{item.copy} <a className="gx-showcase__open" href={`/work/grundfos/prototype/?view=${item.view}`}>Open full screen<ChevronRight aria-hidden="true"/></a></p>
     </div>
   </div>;
 }
