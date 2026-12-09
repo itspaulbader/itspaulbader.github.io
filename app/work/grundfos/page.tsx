@@ -1,13 +1,13 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CalendarClock, ShieldCheck, Gauge } from 'lucide-react';
 import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
 import { Highlights } from '@/components/site/highlights';
-import { Chapter, ChapterStep } from '@/components/site/chapter';
-import { CardCarousel, Questions } from '@/components/site/product-sections';
-import { AppPicker, BrochureBento, GuideTour, PaperVersusLive, RegistrationFixes, SheetToPhone, SurveyRings } from '@/components/grundfos/grundfos-chapters';
+import { Chapter } from '@/components/site/chapter';
+import { CardCarousel, IconCards, MediaRows, ModelCompare, ProductCards, Questions, StatBlocks, Triptych } from '@/components/site/product-sections';
+import { GuideViewer, HelpFragment, PaperPage, ProgressFragment, SheetToPhoneBanner, SkipFragment } from '@/components/grundfos/grundfos-chapters';
 
-// The Grundfos case study. Hero, facts, highlights, a summary carousel and a closing chapter over a photo
-// are shared with every case; the chapters in between have visuals made for this case.
+// The Grundfos case study. Each chapter uses one section layout of Apple's iPhone 17 page
+// (components/site/product-sections.tsx), filled with visuals drawn for this case.
 export const metadata = {
   title: 'Grundfos — From print to PowerApp · Paul Bader',
   description: 'How participant research shaped the mobile guide I designed and built for the Grundfos Leaders Summit.',
@@ -24,7 +24,7 @@ const apps = [
   { name: 'Attendify', logo: 'attendify', focus: 'Engagement', features: 'Attendee feed, profiles, messaging and engagement insights.', takeaway: 'Make it easier for participants to find and connect with each other.' },
   { name: 'EventMobi', logo: 'eventmobi', focus: 'Customisation', features: 'Live updates, polls, Q&A, gamification and meeting scheduling.', takeaway: 'Keep participants informed as the event changes.' },
   { name: 'Cvent', logo: 'cvent', focus: 'Event management', features: 'Registration, personalised schedules, speaker profiles and maps.', takeaway: 'Connect the agenda with the people and places behind it.' },
-].map(app => ({ ...app, logo: <AppLogo logo={app.logo}/>, screens: `${source}${app.logo}.webp` }));
+];
 
 const summary = [
   { title: 'Sign in with a work account.', text: 'The company Microsoft account, from an email invitation or a QR code.', visual: <img className="alt-carousel__photo" src="/images/grundfos/editorial/login.webp" alt="" loading="lazy"/> },
@@ -58,64 +58,84 @@ export default function GrundfosCase() {
       { title: 'From paper to pocket.', image: '/images/grundfos/highlights/guide-4.webp', alt: 'The printed programme beside the mobile guide', copyWidth: '40%' },
     ]}/>
 
-    <Chapter id="problem" tone="band" eyebrow="The problem."
-      title="The printed programme couldn’t keep up."
-      intro={<><strong>The summit ran on a printed booklet.</strong> It was familiar and easy to carry, but it was fixed the moment it went to print, and finding a colleague meant scanning printed profiles page by page.</>}>
-      <div className="container"><PaperVersusLive/></div>
-
-      <ChapterStep id="needs" title="What 125 attendees asked for."
-        intro={<p className="chapter__step-intro">A survey across 8 departments, then interviews. People missed last-minute changes, struggled to put names to faces, and visitors from abroad needed help finding the right building.</p>}>
-        <div className="container">
-          <SurveyRings note="Share of participants who wanted each feature in a mobile guide." items={[
-            { value: 90, label: 'Schedule updates', detail: 'Know when a session moves.' },
-            { value: 75, label: 'Participant profiles', detail: 'Put names to faces.' },
-            { value: 65, label: 'Interactive maps', detail: 'Find the right building.' },
-          ]}/>
-          <blockquote className="gx-quote">“Knowing more about other attendees helps break the ice and makes networking easier.”<cite>Leaders Summit participant interview</cite></blockquote>
-        </div>
-      </ChapterStep>
+    {/* iPhone 17 "Cameras.": media rows, alternating sides. */}
+    <Chapter id="problem" eyebrow="The problem."
+      title="Paper couldn’t keep up."
+      intro={<><strong>The summit ran on a printed booklet.</strong> Familiar and easy to carry, but fixed the moment it went to print.</>}>
+      <div className="container"><MediaRows items={[
+        { eyebrow: 'Schedule', title: 'Sessions moved. Paper didn’t.', media: <PaperPage/>,
+          text: <><b>When a session moved,</b> every printed copy still showed the original time or room.</> },
+        { eyebrow: 'People', title: 'A name, but no face.', media: <img src="/images/grundfos/editorial/profile.webp" alt="A colleague profile with portrait, role and introduction" loading="lazy"/>,
+          text: <><b>Even with a name,</b> attendees had to scan printed profiles page by page to put a face to it.</> },
+        { eyebrow: 'Places', title: 'The right room, in the right building.', media: <img src="/images/grundfos/editorial/event.webp" alt="Session details with the venue map" loading="lazy"/>,
+          text: <><b>Visitors from abroad</b> needed help finding the right building on site.</> },
+      ]}/></div>
     </Chapter>
 
+    {/* iPhone 17 "A19 chip.": big stat blocks. */}
+    <Chapter id="research" tone="band" eyebrow="Research."
+      title="125 attendees. One clear ask."
+      intro={<><strong>A survey across 8 departments, then interviews.</strong> “Knowing more about other attendees helps break the ice and makes networking easier.”</>}>
+      <div className="container"><StatBlocks note="Share of 125 surveyed participants who wanted each feature in a mobile guide." items={[
+        { label: 'Schedule updates', value: '90%', caption: 'wanted to know when a session moves.' },
+        { label: 'Participant profiles', value: '75%', caption: 'wanted to put names to faces.' },
+        { label: 'Interactive maps', value: '65%', caption: 'wanted help finding the building.' },
+      ]}/></div>
+    </Chapter>
+
+    {/* iPhone 17 "All in the family.": a triptych and one paragraph. */}
     <Chapter id="brochure" eyebrow="A deliberate trade-off."
-      title="Paper stayed. A code made it current."
-      intro={<><strong>The survey supported a mobile app,</strong> but also raised questions about privacy and how easily people could switch formats mid-summit. So the brochure stayed, with a QR code that opens the current programme.</>}>
-      <div className="container"><BrochureBento
-        brochure={<img src="/images/grundfos/sample-summit-programme.webp" alt="The blue summit booklet beside its two-page timetable" loading="lazy" width={1448} height={1086}/>}
-        poster={<img src={source + 'qr.webp'} alt="A participant scanning the QR code on a Leaders Summit poster" loading="lazy" width={1800} height={1012}/>}/></div>
+      title="Paper stayed. A code kept it current.">
+      <div className="container"><Triptych
+        images={[
+          <img key="b" src="/images/grundfos/sample-summit-programme.webp" alt="The blue summit booklet beside its two-page timetable" loading="lazy"/>,
+          <img key="q" src={source + 'qr.webp'} alt="A participant scanning the QR code on a Leaders Summit poster" loading="lazy"/>,
+          <img key="p" src="/images/grundfos/editorial/login.webp" alt="The guide’s sign-in screen" loading="lazy"/>,
+        ]}
+        text={<><b>The survey supported a mobile app,</b> but also raised questions about privacy and switching formats mid-summit. So the brochure stayed, and one QR code on it, on posters and beside conference rooms opened the current programme.</>}/></div>
     </Chapter>
 
+    {/* iPhone 17 "Worth the upgrade?": pick one, the tiles follow. */}
     <Chapter id="benchmark" tone="band" eyebrow="Benchmark."
-      title="Three event apps, three lessons."
-      intro={<><strong>I compared how event apps handled</strong> programme changes, networking and wayfinding. Pick one to see its screens.</>}>
-      <div className="container"><AppPicker apps={apps}/></div>
+      title="What other event apps did well."
+      intro={<><strong>I compared three event apps</strong> on programme changes, networking and wayfinding.</>}>
+      <div className="container"><ModelCompare prompt="Select an app to see what it taught us:" options={apps.map(app => ({
+        name: app.name, mark: <AppLogo logo={app.logo}/>,
+        tiles: [{ value: app.focus, label: 'Focus' }, { value: app.features, label: 'What it does well' }, { value: app.takeaway, label: 'Takeaway for Grundfos' }],
+        media: <img src={`${source}${app.logo}.webp`} alt={`${app.name} screens from the benchmark`} loading="lazy" width={1162} height={878}/>,
+      }))}/></div>
     </Chapter>
 
+    {/* iPhone 17 "Upgrade to iPhone." split banner, then "Our values lead the way." cards. */}
     <Chapter id="platform" eyebrow="Platform."
-      title="Edit in Excel. Live on every phone."
+      title="Built inside Microsoft 365."
       intro={<><strong>Power Apps worked with the accounts employees already used,</strong> and Excel gave the communications team a familiar way to edit event details.</>}>
       <div className="container">
-        <SheetToPhone/>
-        <ul className="gx-tradeoffs" aria-label="Trade-offs of Power Apps">
-          <li><b>Less styling control.</b>Power Apps limits how far the interface can be customised.</li>
-          <li><b>Limited offline access.</b>Power Apps works best with a connection.</li>
-          <li><b>Slower with larger datasets.</b>I kept navigation shallow, with the schedule and directory as their own entry points.</li>
-        </ul>
+        <SheetToPhoneBanner/>
+        <div style={{ marginTop: 20 }}><IconCards columns={3} label="What Power Apps meant" items={[
+          { icon: <Gauge/>, name: 'Slower with larger datasets', lede: 'So navigation stayed shallow, with the schedule and directory as their own entry points.' },
+          { icon: <ShieldCheck/>, name: 'Accounts people already had', lede: 'Sign-in with the company Microsoft account, no new password.' },
+          { icon: <CalendarClock/>, name: 'Less control over styling', lede: 'And limited offline access, in exchange for a tool the team could run.' },
+        ]}/></div>
       </div>
     </Chapter>
 
+    {/* iPhone 17 "Accessories.": three product cards. */}
     <Chapter id="testing" tone="band" eyebrow="Testing."
       title="19 people. 5 tasks. 3 fixes."
-      intro={<><strong>I tested the routes</strong> from sign-in to the agenda, session details and colleague profiles before adding the summit identity. Registration needed clearer feedback, and people asked how long it would take.</>}>
-      <div className="container">
-        <RegistrationFixes/>
-        <p className="gx-reg__caption">The changes proposed after testing, drawn on one registration step.</p>
-      </div>
+      intro={<><strong>I tested the routes</strong> from sign-in to the agenda, session details and colleague profiles. Registration needed clearer feedback, and people asked how long it would take. These changes were proposed.</>}>
+      <div className="container"><ProductCards items={[
+        { title: 'Show progress.', text: 'People asked how long registration would take.', visual: <ProgressFragment/> },
+        { title: 'Skip what’s optional.', text: 'Only what is needed stands between people and the programme.', visual: <SkipFragment/> },
+        { title: 'Help where it’s needed.', text: 'Guidance right where questions came up in testing.', visual: <HelpFragment/> },
+      ]}/></div>
     </Chapter>
 
+    {/* iPhone 17 "Design.": pills beside the product. */}
     <Chapter id="guide" eyebrow="The guide."
-      title="Try the summit guide."
-      intro={<><strong>A working reconstruction of the original app.</strong> Jump to a part, then tap around.</>}>
-      <div className="container"><GuideTour/></div>
+      title="Take it for a spin."
+      intro={<><strong>A working reconstruction of the original app.</strong> Pick a part, then tap around the phone.</>}>
+      <div className="container"><GuideViewer/></div>
     </Chapter>
 
     <Chapter id="changes" tone="band" eyebrow="In summary."

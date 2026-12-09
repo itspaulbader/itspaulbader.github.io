@@ -17,6 +17,6 @@
 .gf-preview>.gf-demo{margin:0;flex-shrink:0}.gf-week button{aspect-ratio:345.535/103.288;position:relative}.gf-week img{position:absolute;top:0;left:0}.gf-week button:nth-child(n+2) img{transform:translateY(-7.634%)}.gf-week button:last-child img{transform:translateY(-8.772%)}
 @media(max-width:760px){.gf-preview>.gf-demo{margin-inline:auto}}
 /* Embedded in the case study: the phone alone, on a transparent page, scaled to the frame. */
-html:has(.summit-embedded),html:has(.summit-embedded) body{background:var(--c-bg)!important;min-height:0}
+html:has(.summit-embedded),html:has(.summit-embedded) body{background:var(--c-band)!important;min-height:0}
 .summit-embedded{padding:14px;display:flex;justify-content:center;overflow:hidden;height:100svh}
 .summit-embedded .gf-phone{width:calc(100vw - 28px);height:auto;aspect-ratio:391/847;max-height:calc(100svh - 28px);margin:0}
