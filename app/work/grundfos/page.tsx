@@ -5,7 +5,7 @@ import { Highlights } from '@/components/site/highlights';
 import { Chapter, ChapterStep } from '@/components/site/chapter';
 import { CardCarousel, CaseTimeline, FigureCards, IconCards, Persona, PhotoChips, Questions } from '@/components/site/product-sections';
 import { FaceVisual, ProgrammeVisual, QrVisual, SessionVisual, SignInVisual } from '@/components/grundfos/grundfos-summary-visuals';
-import { DesignSystem, GuideShowcase, HelpFragment, PaperAndPhone, ProgressFragment, SheetToPhoneBanner, SkipFragment } from '@/components/grundfos/grundfos-chapters';
+import { TestingFixes, DesignSystem, GuideShowcase, HelpFragment, PaperAndPhone, ProgressFragment, SheetToPhoneBanner, SkipFragment } from '@/components/grundfos/grundfos-chapters';
 
 // The Grundfos case study, built from the same pieces as Bershka (components/site/product-sections.tsx):
 // case structure, chapters with icon and figure cards that open details, a picker panel, a device showcase,
@@ -145,22 +145,11 @@ export default function GrundfosCase() {
       </div>
     </Chapter>
 
-    <Chapter id="testing" eyebrow="Testing."
+    <Chapter id="testing" tone="dark" eyebrow="Testing."
       title="19 colleagues. 5 tasks. 3 fixes."
       intro={<><strong>I tested with a smaller, local group of colleagues,</strong> on the routes from sign-in to the agenda, session details and colleague profiles. Registration needed clearer feedback, and people asked how long it would take.</>}>
-      <div className="container"><FigureCards
-        items={[
-          { figure: 'Fix 1', title: 'Show progress.', label: 'Registration', detail: { eyebrow: 'Proposed after testing', parts: [
-            { title: 'What testing showed.', body: 'People asked how long registration would take.' },
-            { title: 'The change.', body: <div className="gx-dialog-visual"><ProgressFragment/></div> } ] } },
-          { figure: 'Fix 2', title: 'Skip what’s optional.', label: 'Registration', detail: { eyebrow: 'Proposed after testing', parts: [
-            { title: 'What testing showed.', body: 'Optional steps stood between people and the programme.' },
-            { title: 'The change.', body: <div className="gx-dialog-visual"><SkipFragment/></div> } ] } },
-          { figure: 'Fix 3', title: 'Help where it’s needed.', label: 'Registration', detail: { eyebrow: 'Proposed after testing', parts: [
-            { title: 'What testing showed.', body: 'Questions came up at the same points in registration.' },
-            { title: 'The change.', body: <div className="gx-dialog-visual"><HelpFragment/></div> } ] } },
-        ]}
-        footnote="Proposed changes, shown on illustrative registration screens."/></div>
+      <div className="container"><TestingFixes/>
+        <p className="gx-fixes__note">Proposed changes, shown on illustrative registration screens.</p></div>
     </Chapter>
 
     <Chapter id="guide" tone="band" eyebrow="The guide."

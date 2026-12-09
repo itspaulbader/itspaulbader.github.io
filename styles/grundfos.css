@@ -255,3 +255,18 @@
 .gfv-person { align-items: flex-start; }
 .gfv-person img { flex: none; width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
 .gfv-person small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 12px; line-height: 1.35; }
+
+/* Testing: a dark chapter with the three fixes laid out side by side */
+.gx-fixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; counter-reset: none; }
+.gx-fix { display: flex; flex-direction: column; }
+.gx-fix__stage { display: grid; place-items: center; aspect-ratio: 4 / 3.4; margin-bottom: 26px; border-radius: var(--r-lg); background: #1d1d1f; }
+.gx-fix__stage .gx-frag { box-shadow: 0 30px 60px -24px rgb(0 0 0 / .8); }
+.gx-fix__n { font-size: 14px; font-weight: var(--fw-strong); color: #2997ff; }
+.gx-fix h3 { margin-top: 6px; font-size: clamp(22px, 2vw, 28px); font-weight: var(--fw-title); letter-spacing: var(--ls-h4); color: #f5f5f7; }
+.gx-fix__saw { margin-top: 10px; max-width: 32ch; font-size: 16px; line-height: 1.45; color: #a1a1a6; }
+.gx-fix__saw span { display: block; margin-bottom: 2px; font-size: 12px; font-weight: var(--fw-strong); text-transform: uppercase; letter-spacing: .06em; color: #6e6e73; }
+.gx-fixes__note { margin-top: 32px; font-size: 13px; color: #6e6e73; }
+@media (max-width: 834px) {
+  .gx-fixes { grid-template-columns: 1fr; gap: 44px; }
+  .gx-fix__stage { aspect-ratio: 4 / 3; }
+}
