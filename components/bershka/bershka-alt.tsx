@@ -42,7 +42,7 @@ export function AltShopperCards() {
   const current = open === null ? null : shoppers[open];
   const CurrentIcon = current?.icon;
   return <>
-    <ul className="alt-icards" aria-label="Shopper groups">
+    <ul className="alt-icards" aria-label="Kiosk user groups">
       {shoppers.map(({ icon: Icon, name, who }, i) => <li key={name} className="alt-icard">
         <Icon className="alt-icard__icon" aria-hidden="true" strokeWidth={1.6}/>
         <h4><b>{name}.</b> {who}</h4>
