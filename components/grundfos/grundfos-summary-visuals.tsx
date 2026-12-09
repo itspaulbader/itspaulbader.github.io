@@ -24,10 +24,16 @@ export function SessionVisual() {
   </div>;
 }
 
+const faces = [
+  { id: 'david', name: 'David Lee', text: 'I specialize in designing cloud solutions that scale with business growth.' },
+  { id: 'rachel', name: 'Rachel Adams', text: 'With over 15 years in data privacy, I’m committed to helping organizations…' },
+];
+
 export function FaceVisual() {
   return <div className="cv-panel">
-    {[['SJ', 'Sarah Johnson', 'Speaker'], ['DL', 'David Lee', 'Speaker']].map(([i, n, r]) => <div className="cv-row" key={n}>
-      <span className="gfv-avatar">{i}</span><span className="cv-row__text"><b>{n}</b><small>{r}</small></span>
+    {faces.map(f => <div className="cv-row gfv-person" key={f.id}>
+      <img src={`/images/grundfos/${f.id}.png`} alt="" width={52} height={52} loading="lazy"/>
+      <span className="cv-row__text"><b>{f.name}</b><small>{f.text}</small></span>
     </div>)}
   </div>;
 }
