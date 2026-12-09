@@ -28,15 +28,16 @@ export default function Home() {
       </Section>
 
       <Section className="home-about" labelledBy="home-about-title">
-        <div className="container home-about__inner">
-          <div className="home-about__identity">
-            <MediaImage src="/images/paul-avatar.jpg" alt="" width={76} height={76} loading="lazy"/>
-            <span>Paul Bader<small>Product & brand designer, Copenhagen</small></span>
-          </div>
-          <div className="home-about__copy">
-            <h2 id="home-about-title" className="h2">A little more about me.</h2>
-            <p className="lede">The roles behind these projects, how I work, and where to find me.</p>
-            <a className="text-link" href="/about">Go to About <ArrowRight aria-hidden="true"/></a>
+        <div className="container home-about__grid">
+          <figure className="home-about__photo">
+            <MediaImage src="/images/paul-portrait.webp" alt="Paul smiling beside the Bershka self-checkout" width={1100} height={1537} loading="lazy"/>
+            <figcaption className="ts-chip"><span><b>Paul Bader</b><small>Product &amp; brand designer</small></span></figcaption>
+          </figure>
+          <div className="home-about__card">
+            <span className="work-cover-company"><MediaImage src="/images/paul-avatar.jpg" alt="" width={28} height={28}/>About</span>
+            <h2 id="home-about-title">A little more about me.</h2>
+            <p>The roles behind these projects, how I work, and where to find me.</p>
+            <a className="btn btn--primary home-about__link" href="/about">Go to About<ArrowRight aria-hidden="true"/></a>
           </div>
         </div>
       </Section>

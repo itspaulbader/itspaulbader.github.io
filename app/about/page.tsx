@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { SiteNav } from '@/components/site/nav';
 import { SiteFooter } from '@/components/site/footer';
-import { Section, SectionHead } from '@/components/site/section';
+import { Chapter } from '@/components/site/chapter';
 import { CopyEmail } from '@/components/site/copy-email';
 import { MediaImage } from '@/components/media-image';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -50,32 +50,31 @@ export default function About() {
     <main id="main">
       <section className="about-hero" aria-labelledby="about-title">
         <div className="container about-hero__inner">
-          <div>
-            <h1 id="about-title" className="h-display">About.</h1>
-            <p className="lede about-hero__summary">{cv.summary}</p>
+          <div className="about-hero__copy">
+            <p className="chapter__eyebrow">About.</p>
+            <h1 id="about-title" className="about-hero__title">Hi, I’m Paul.</h1>
+            <p className="about-hero__summary">{cv.summary}</p>
             <div className="about-hero__actions">
               <a className="btn btn--primary" href="/downloads/paul-bader-cv.pdf" download>Download CV<Download aria-hidden="true"/></a>
               <a className="btn btn--secondary" href={cv.linkedin} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight aria-hidden="true"/></a>
             </div>
-          </div>
-          <aside className="contact-card" aria-label="Contact">
-            <div className="contact-card__identity">
-              <MediaImage src="/images/paul-avatar.jpg" alt="" width={72} height={72}/>
-              <p>{cv.name}<small>{cv.title}</small></p>
-            </div>
-            <dl className="contact-card__facts">
+            <dl className="about-hero__facts">
               <div><dt>Based in</dt><dd>{cv.location}</dd></div>
-              <div><dt>Email</dt><dd><a href={`mailto:${cv.email}`}>{cv.email}</a></dd></div>
+              <div><dt>Email</dt><dd><a href={`mailto:${cv.email}`}>{cv.email}</a><CopyEmail email={cv.email}/></dd></div>
             </dl>
-            <CopyEmail email={cv.email}/>
-          </aside>
+          </div>
+          <figure className="about-portrait">
+            <MediaImage src="/images/paul-portrait.webp" alt="Paul smiling beside the Bershka self-checkout" width={1100} height={1537}/>
+            <figcaption className="ts-chip"><span><b>{cv.name}</b><small>{cv.title}</small></span></figcaption>
+          </figure>
         </div>
       </section>
 
-      <Section id="experience" labelledBy="experience-title">
+      <Chapter id="experience" tone="band" eyebrow="Experience."
+        title="From in-house to start-ups."
+        intro={<><strong>Product, UX and brand design</strong> across SaaS, start-ups and in-house communications.</>}>
         <div className="container">
-          <SectionHead id="experience-title" title="Experience." lede="Product, UX and brand design across SaaS, start-ups and in-house communications."/>
-          <Accordion type="single" collapsible defaultValue={cv.experience[0].id} className="timeline">
+          <Accordion type="single" collapsible defaultValue={cv.experience[0].id} className="timeline about-panel">
             {cv.experience.map(job => <AccordionItem key={job.id} value={job.id} className="accordion-item timeline__item">
               <AccordionTrigger className="accordion-trigger timeline__trigger">
                 <Logo src={job.logo || undefined} name={job.company}/>
@@ -90,44 +89,49 @@ export default function About() {
             </AccordionItem>)}
           </Accordion>
         </div>
-      </Section>
+      </Chapter>
 
-      <Section id="education" band labelledBy="education-title">
+      <Chapter id="education" eyebrow="Education."
+        title="Where I learned the craft."
+        intro={<><strong>Two degrees and a few courses</strong> in interaction design, research and communication.</>}>
         <div className="container">
-          <SectionHead id="education-title" title="Education and learning."/>
-          <div className="cards">
-            {cv.education.map(item => <article className="card edu-card" key={item.title}>
+          <div className="about-edu">
+            {cv.education.map(item => <article className="about-tile" key={item.title}>
               <Logo src={educationLogos[item.school]} name={item.school}/>
-              <p className="eyebrow">{item.dates}</p>
+              <p className="about-tile__kicker">{item.dates}</p>
               <h3>{item.title}</h3>
               <p>{item.school}. {item.focus}</p>
             </article>)}
           </div>
-          <ul className="cert-list" aria-label="Certifications">
+          <ul className="cert-list about-panel" aria-label="Certifications">
             {cv.certifications.map(item => <li key={item.title}>
               <Logo src={educationLogos[item.provider]} name={item.provider}/>
               <span><strong>{item.title}</strong>{item.provider}</span>
             </li>)}
           </ul>
         </div>
-      </Section>
+      </Chapter>
 
-      <Section id="skills" labelledBy="skills-title">
+      <Chapter id="skills" tone="band" eyebrow="Toolkit."
+        title="What I work with."
+        intro={<><strong>The tools and methods I reach for,</strong> and the languages I work in.</>}>
         <div className="container about-skills">
-          <div>
-            <h2 id="skills-title" className="h2">Tools and methods.</h2>
+          <section className="about-tile" aria-labelledby="tools-title">
+            <h3 id="tools-title">Tools and methods</h3>
             <ul className="tag-list">{cv.skills.map(skill => <li className="tag" key={skill}>{skill}</li>)}</ul>
-          </div>
-          <div>
-            <h2 className="h2">Languages.</h2>
-            <ul className="tag-list">{cv.languages.map(language => <li className="tag" key={language}>{language}</li>)}</ul>
-          </div>
+          </section>
+          <section className="about-tile" aria-labelledby="languages-title">
+            <h3 id="languages-title">Languages</h3>
+            <ul className="about-langs">{cv.languages.map(language => { const [name, level] = language.split(' · '); return <li key={language}><b>{name}</b><span>{level}</span></li>; })}</ul>
+          </section>
         </div>
-      </Section>
+      </Chapter>
 
-      <Section id="visual-work" band labelledBy="visual-work-title">
+      <Chapter id="visual-work" eyebrow="Brand and visual work."
+        title="Outside the case studies."
+        intro={<><strong>Identities, packaging, launch campaigns and app UI,</strong> with the full shots on Dribbble.</>}
+        action={<a className="btn btn--secondary" href={dribbble} target="_blank" rel="noreferrer">More on Dribbble<ArrowUpRight aria-hidden="true"/></a>}>
         <div className="container">
-          <SectionHead id="visual-work-title" title="Brand and visual work." lede="Identities, packaging, launch campaigns and app UI, outside the case studies."/>
           <ul className="shots" aria-label="Selected shots on Dribbble">
             {shots.map(shot => <li key={shot.title}>
               <a className="shot" href={`https://dribbble.com${shot.href}`} target="_blank" rel="noreferrer">
@@ -137,13 +141,13 @@ export default function About() {
               </a>
             </li>)}
           </ul>
-          <a className="btn btn--secondary shots__more" href={dribbble} target="_blank" rel="noreferrer">More on Dribbble<ArrowUpRight aria-hidden="true"/></a>
         </div>
-      </Section>
+      </Chapter>
 
-      <Section id="shelf" labelledBy="shelf-title">
+      <Chapter id="shelf" tone="band" eyebrow="Off the clock."
+        title="Watching, reading, listening."
+        intro={<><strong>What’s on right now,</strong> away from the screen designs.</>}>
         <div className="container">
-          <SectionHead id="shelf-title" title="Off the clock." lede="What I’m watching, reading and listening to right now."/>
           <ul className="shelf" aria-label="Currently on my shelf">
             {shelf.map(item => <li className={`shelf__item shelf__item--${item.width === item.height ? 'square' : 'tall'}`} key={item.title}>
               <span className="shelf__stand"><MediaImage className="shelf__cover" src={item.cover} alt="" width={item.width} height={item.height} loading="lazy"/></span>
@@ -152,7 +156,7 @@ export default function About() {
             </li>)}
           </ul>
         </div>
-      </Section>
+      </Chapter>
     </main>
     <SiteFooter/>
   </>;
