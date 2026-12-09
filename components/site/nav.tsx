@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { ThemeToggle } from './theme';
 
 export type Page = 'home' | 'work' | 'about';
@@ -38,7 +39,7 @@ export function SiteNav({ page, action }: { page?: Page; action?: { label: strin
       </div>
       <div className="site-nav-end">
         <ThemeToggle/>
-        {action && <a className="site-nav-action" href={action.href} target="_blank" rel="noreferrer">{action.label}</a>}
+        {action && <a className="site-nav-action" href={action.href} target="_blank" rel="noreferrer">{action.label}<ArrowUpRight aria-hidden/></a>}
       </div>
     </nav>
   </header>;

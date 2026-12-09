@@ -14,7 +14,6 @@ import { type Feature } from '@/components/site/feature-grid';
 import { TrayVisual, ReviewVisual, BagVisual, TaxFreeVisual, AlarmVisual, ReceiptVisual } from '@/components/bershka/bershka-change-visuals';
 
 // The Bershka case study. Each chapter borrows one section layout from Apple's iPhone page.
-// The previous versions are at /work/bershka-old and /work/bershka-preview.
 export const metadata = {
   title: 'Bershka — Rethinking self-checkout · Paul Bader',
   description: 'An independent redesign of the Bershka self-checkout, from in-store observations and 17 reconstructed states to an eight-state proposal.',

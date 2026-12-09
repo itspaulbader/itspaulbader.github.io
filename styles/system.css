@@ -131,19 +131,21 @@
 .theme-toggle:hover { background: rgb(44 45 49 / 0.035); color: var(--c-ink); }
 .theme-toggle svg { width: 17px; height: 17px; stroke-width: 1.7; }
 .site-nav-end { display: flex; align-items: center; gap: 4px; flex: none; }
-.site-nav--action { width: min(420px, 100%); }
-.site-nav--action .site-nav-links { position: static; transform: none; }
-.site-nav-action { display: grid; place-items: center; min-height: 34px; padding-inline: 14px; border-radius: var(--r-pill); background: var(--c-positive); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
-.site-nav-action:hover { background: color-mix(in srgb, var(--c-positive) 88%, #000); }
+.site-nav--action { width: min(404px, 100%); gap: 4px; }
+.site-nav--action .site-nav-links { position: static; flex: 1; justify-content: center; transform: none; }
+.site-nav-action { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding-inline: 13px 11px; border-radius: var(--r-pill); background: #2c2d31; color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background 0.2s; }
+.site-nav-action svg { width: 13px; height: 13px; stroke-width: 2; opacity: 0.7; }
+.site-nav-action:hover { background: #000; }
 html[data-theme='night'] .site-nav { background: rgb(37 38 42 / 0.87); border-color: #414249; box-shadow: 0 5px 25px rgb(0 0 0 / 0.13); }
-html[data-theme='night'] .site-nav-brand { background: #e8e9ec; color: #26272b; }
+html[data-theme='night'] .site-nav-brand, html[data-theme='night'] .site-nav-action { background: #e8e9ec; color: #26272b; }
+html[data-theme='night'] .site-nav-action:hover { background: #fff; }
 html[data-theme='night'] .site-nav-links a:hover, html[data-theme='night'] .site-nav-links a[aria-current='page'], html[data-theme='night'] .theme-toggle:hover { background: rgb(255 255 255 / 0.07); }
 @media (max-width: 700px) {
   .site-nav-shell { padding-inline: 12px; }
   .site-nav { width: min(282px, 100%); height: 44px; }
   .site-nav--action { width: min(366px, 100%); }
-  .site-nav--action .site-nav-links a { padding-inline: 6px; }
-  .site-nav-action { padding-inline: 11px; font-size: 12px; }
+  .site-nav--action .site-nav-links a { padding-inline: 7px; }
+  .site-nav-action { height: 32px; padding-inline: 11px 9px; font-size: 12px; }
   .site-nav-links a { font-size: 12px; padding-inline: 8px; }
 }
 
