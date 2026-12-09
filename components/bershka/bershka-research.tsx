@@ -132,9 +132,9 @@ export function KioskSystem({ tiles = false }: { /** Only the three equal tiles:
         <li style={{ background: 'oklch(55.6% 0 0)' }}><span>Grey</span></li>
         <li style={{ background: 'oklch(92.2% 0 0)' }}><span>Line</span></li>
         <li style={{ background: '#fff' }}><span>White</span></li>
-        <li className="is-ok" style={{ background: 'var(--c-positive)' }}><span>Ready</span></li>
+        <li className="is-ok" style={{ background: 'var(--bk-blue)' }}><span>Ready</span></li>
       </ul>
-      <figcaption><b>One palette.</b> Black, white and grey carry the interface. Blue appears only when something is ready.</figcaption>
+      <figcaption><b>Bershka’s own palette.</b> Black, white and grey carry the interface. The MMBRS blue appears only when something is ready.</figcaption>
     </figure>
 
     <figure className="ks-tile ks-type" data-reveal style={{ '--d': 1 } as CSSProperties}>
@@ -154,7 +154,7 @@ export function KioskSystem({ tiles = false }: { /** Only the three equal tiles:
         <li><span className="ks-btn" style={{ height: 52 }}>← Back</span><small>52</small></li>
         <li><span className="ks-btn ks-btn--quiet" style={{ height: 48 }}>Help</span><small>48</small></li>
       </ul>
-      <figcaption><b>Big enough to hit.</b> Nothing under 48 px.</figcaption>
+      <figcaption><b>Square and big enough to hit.</b> Sharp corners, like bershka.com. Nothing under 48 px.</figcaption>
     </figure>
   </div>;
 }

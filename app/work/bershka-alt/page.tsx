@@ -99,7 +99,7 @@ export default function BershkaAlt() {
 
       <Chapter id="kiosk-system" eyebrow="Kiosk system."
         title="One system across every screen."
-        intro={<><strong>Black, white and grey, with blue only for “ready”.</strong> One type scale, one layout and touch targets that never drop below 48 pixels.</>}>
+        intro={<><strong>Bershka’s black and white, with its MMBRS blue only for “ready”.</strong> One type scale, one layout and touch targets that never drop below 48 pixels.</>}>
         <div className="container"><KioskSystem tiles/></div>
       </Chapter>
 
