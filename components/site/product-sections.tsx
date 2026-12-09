@@ -166,3 +166,75 @@ export function Questions({ items, title }: { items: { q: string; a?: ReactNode 
       : <p key={item.q} className="alt-faq__item alt-faq__item--plain">{item.q}</p>)}
   </div>;
 }
+
+/* ───────────── Media rows (Apple iPhone 17: "Cameras.") ─────────────
+   Large media beside a short head and copy, alternating sides down the page. */
+export function MediaRows({ items }: { items: { eyebrow?: string; title: string; text: ReactNode; media: ReactNode }[] }) {
+  return <div className="ap-rows">{items.map(item => <article key={item.title} className="ap-row">
+    <div className="ap-row__media">{item.media}</div>
+    <div className="ap-row__copy">
+      {item.eyebrow && <p className="ap-row__eyebrow">{item.eyebrow}</p>}
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+    </div>
+  </article>)}</div>;
+}
+
+/* ───────────── Stat blocks (Apple iPhone 17: "A19 chip. All-day battery life.") ─────────────
+   A small label, a very large number and a caption, in columns split by hairlines. */
+export function StatBlocks({ items, note }: { items: { label: string; value: string; caption: string }[]; note?: string }) {
+  return <div className="ap-stats">
+    <dl>{items.map(item => <div key={item.caption}>
+      <dt>{item.label}</dt>
+      <dd><strong>{item.value}</strong><span>{item.caption}</span></dd>
+    </div>)}</dl>
+    {note && <p className="ap-stats__note">{note}</p>}
+  </div>;
+}
+
+/* ───────────── Triptych (Apple iPhone 17: "All in the family.") ─────────────
+   Three images side by side, the middle one taller, then one centred paragraph. */
+export function Triptych({ images, text }: { images: [ReactNode, ReactNode, ReactNode]; text: ReactNode }) {
+  return <div className="ap-trip">
+    <div className="ap-trip__images">{images.map((image, i) => <div key={i} className="ap-trip__image">{image}</div>)}</div>
+    <p className="ap-trip__text">{text}</p>
+  </div>;
+}
+
+/* ───────────── Model compare (Apple iPhone 17: "Worth the upgrade? See for yourself.") ─────────────
+   A row of names to pick from; the tiles below change with the pick. */
+export type CompareOption = { name: string; mark?: ReactNode; tiles: { value: string; label: string }[]; media?: ReactNode };
+export function ModelCompare({ prompt, options }: { prompt: string; options: CompareOption[] }) {
+  const [index, setIndex] = useState(0);
+  const option = options[index];
+  return <div className="ap-compare">
+    <p className="ap-compare__prompt">{prompt}</p>
+    <div className="ap-compare__picker" role="tablist" aria-label={prompt}>
+      {options.map((o, i) => <button key={o.name} type="button" role="tab" aria-selected={i === index} onClick={() => setIndex(i)}>{o.mark}{o.name}</button>)}
+    </div>
+    <div className="ap-compare__panel" role="tabpanel" key={option.name}>
+      <ul className="ap-compare__tiles">{option.tiles.map(tile => <li key={tile.label}><strong>{tile.value}</strong><span>{tile.label}</span></li>)}</ul>
+      {option.media && <div className="ap-compare__media">{option.media}</div>}
+    </div>
+  </div>;
+}
+
+/* ───────────── Split banner (Apple iPhone 17: "Upgrade to iPhone.") ─────────────
+   One wide panel: a centred head, then two halves side by side with a hand-off between them. */
+export function SplitBanner({ eyebrow, title, left, right, bridge }: { eyebrow: string; title: string; left: ReactNode; right: ReactNode; bridge?: ReactNode }) {
+  return <div className="ap-split">
+    <p className="ap-split__eyebrow">{eyebrow}</p>
+    <h3>{title}</h3>
+    <div className="ap-split__halves"><div>{left}</div>{bridge && <div className="ap-split__bridge">{bridge}</div>}<div>{right}</div></div>
+  </div>;
+}
+
+/* ───────────── Product cards (Apple iPhone 17: "Accessories. Snap it on. Show it off.") ─────────────
+   Three cards: a visual on a soft panel, then a short headline and a line of copy. */
+export function ProductCards({ items }: { items: { title: string; text: string; visual: ReactNode }[] }) {
+  return <ul className="ap-products">{items.map(item => <li key={item.title}>
+    <div className="ap-products__visual" aria-hidden="true">{item.visual}</div>
+    <h4>{item.title}</h4>
+    <p>{item.text}</p>
+  </li>)}</ul>;
+}
