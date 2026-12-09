@@ -450,10 +450,6 @@ body:has(.site-nav-shell[data-hidden='false']) .alt-subnav { opacity: 0; transla
 .alt-plus:focus-visible { outline: 2px solid var(--c-positive); outline-offset: 3px; }
 .alt-kind { font-size: 12px; font-weight: var(--fw-strong); letter-spacing: .02em; color: #c2362f; }
 .alt-kind[data-kind='fix'] { color: var(--c-positive-ink); }
-.alt-select { position: relative; display: inline-flex; align-items: center; }
-.alt-select select { appearance: none; min-width: 220px; padding: 11px 44px 11px 18px; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface); color: var(--c-ink); font: inherit; font-size: 15px; cursor: pointer; }
-.alt-select select:focus-visible { outline: 2px solid var(--c-positive); outline-offset: 2px; }
-.alt-select svg { position: absolute; right: 16px; width: 16px; height: 16px; pointer-events: none; color: var(--c-muted); }
 
 /* Icon cards (Apple: environment and values). */
 .alt-icards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
@@ -465,28 +461,21 @@ body:has(.site-nav-shell[data-hidden='false']) .alt-subnav { opacity: 0; transla
 @media (max-width: 1068px) { .alt-icards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .alt-icards { grid-template-columns: 1fr; } .alt-icard { min-height: 0; } }
 
-/* Compare box (Apple: "Compare with"). */
-.alt-box { display: grid; gap: clamp(32px, 4vw, 48px); padding: clamp(28px, 4.5vw, 64px); border-radius: var(--r-lg); background: var(--c-surface); }
-.alt-box__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.alt-box__stats div { display: flex; flex-direction: column-reverse; gap: 6px; }
-.alt-box__stats dt { font-size: 15px; color: var(--c-muted); }
-.alt-box__stats dd { font-size: clamp(48px, 6vw, 80px); font-weight: var(--fw-display); line-height: 1; letter-spacing: var(--ls-display); color: var(--c-ink); }
-.alt-box__stats div:last-child dd { color: var(--c-critical, #c2362f); }
-.alt-box__filter { display: flex; align-items: center; gap: 14px; padding-top: clamp(24px, 3vw, 36px); border-top: 1px solid var(--c-line); }
-.alt-box__filter label { font-size: 17px; color: var(--c-muted); }
-.alt-box__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; }
-.alt-box__list li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: baseline; }
-.alt-box__list strong { font-size: 28px; font-weight: var(--fw-display); letter-spacing: var(--ls-h3); color: var(--c-ink); }
-.alt-box__list span { font-size: 15px; line-height: 1.45; color: var(--c-muted); }
-.alt-box__list b { font-weight: var(--fw-strong); color: var(--c-ink); }
-@media (max-width: 734px) {
-  .alt-box__stats { gap: 12px; }
-  .alt-box__stats dd { font-size: 40px; }
-  .alt-box__stats dt { font-size: 13px; }
-  .alt-box__list { grid-template-columns: 1fr; }
-  .alt-box__filter { flex-wrap: wrap; }
-  .alt-select, .alt-select select { width: 100%; min-width: 0; }
-}
+/* Top problems: three plain sentences in white cards. */
+.alt-top__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; }
+.alt-top__list li { display: grid; align-content: start; gap: 12px; padding: clamp(28px, 3vw, 40px); border-radius: var(--r-lg); background: var(--c-surface); }
+.alt-top__count { font-size: 14px; font-weight: var(--fw-strong); color: var(--c-muted); }
+.alt-top__list h4 { font-size: clamp(22px, 2.1vw, 28px); font-weight: var(--fw-title); line-height: 1.15; letter-spacing: var(--ls-h3); text-wrap: balance; }
+.alt-top__heuristic { font-size: 15px; color: var(--c-muted); }
+.alt-top__rest { margin-top: 24px; font-size: 15px; color: var(--c-muted); }
+@media (max-width: 734px) { .alt-top__list { grid-template-columns: 1fr; } }
+
+/* Shared pill dropdown. */
+.alt-select { position: relative; display: inline-flex; align-items: center; }
+.alt-select select { appearance: none; min-width: 220px; padding: 11px 44px 11px 18px; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface); color: var(--c-ink); font: inherit; font-size: 15px; cursor: pointer; }
+.alt-select select:focus-visible { outline: 2px solid var(--c-positive); outline-offset: 2px; }
+.alt-select svg { position: absolute; right: 16px; width: 16px; height: 16px; pointer-events: none; color: var(--c-muted); }
+@media (max-width: 734px) { .alt-select, .alt-select select { width: 100%; min-width: 0; } }
 
 /* Upgrade grid (Apple: "Worth the upgrade?"). */
 .alt-upgrade { padding: clamp(28px, 4.5vw, 64px); border-radius: var(--r-lg); background: var(--c-surface); }
@@ -497,11 +486,11 @@ body:has(.site-nav-shell[data-hidden='false']) .alt-subnav { opacity: 0; transla
 .alt-upgrade .alt-select select { background: var(--c-band); border-color: transparent; }
 .alt-upgrade__lede { margin: clamp(20px, 2.5vw, 32px) 0 clamp(24px, 3vw, 40px); font-size: 17px; color: var(--c-muted); }
 .alt-upgrade__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.alt-upgrade__card { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.4vw, 32px) 0; border-radius: 22px; background: var(--c-band); overflow: hidden; }
+.alt-upgrade__card { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: clamp(22px, 2.4vw, 32px); border-radius: 22px; background: var(--c-band); }
 .alt-upgrade__card h4 { margin-bottom: 4px; font-size: clamp(19px, 1.7vw, 22px); font-weight: var(--fw-title); line-height: 1.2; letter-spacing: var(--ls-h4); }
 .alt-upgrade__points { display: grid; align-content: start; gap: 18px; }
 .alt-upgrade__points p { font-size: 15px; line-height: 1.45; color: var(--c-muted); text-wrap: pretty; }
-.alt-upgrade__shot { margin-top: 18px; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 0 0 1px var(--c-line); }
+.alt-upgrade__shot { margin-top: 18px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--c-line), 0 8px 24px rgb(0 0 0 / .06); }
 .alt-upgrade__shot img { display: block; width: 100%; height: auto; }
 @media (max-width: 734px) { .alt-upgrade__grid { grid-template-columns: 1fr; } }
 

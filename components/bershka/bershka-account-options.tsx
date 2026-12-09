@@ -35,7 +35,7 @@ const images: Record<'original' | 'redesign', Record<Screen, { src: string; alt:
 export function Shot({ side, screen, className = '' }: { side: 'original' | 'redesign'; screen: Screen; className?: string }) {
   const image = images[side][screen];
   // eslint-disable-next-line @next/next/no-img-element -- static export, images are pre-sized webp captures.
-  return <img className={`ao-shot ${className}`} src={image.src} alt={image.alt} width={1360} height={844} loading="lazy"/>;
+  return <img className={`ao-shot ${className}`} src={image.src} alt={image.alt} width={1339} height={776} loading="lazy"/>;
 }
 
 /** 1 · Side by side: both screens at once, then each issue next to its fix. */

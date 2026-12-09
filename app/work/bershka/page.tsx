@@ -1,28 +1,54 @@
 import { ArrowRight } from 'lucide-react';
 import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
+import { KioskSystem } from '@/components/bershka/bershka-research';
+import { BershkaMotion } from '@/components/bershka/bershka-motion';
 import { Highlights } from '@/components/site/highlights';
-import { CtaBand } from '@/components/site/cta-band';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { ReceiptProblem } from '@/components/bershka/receipt-problem';
-import { BershkaJourney } from '@/components/bershka/bershka-journey';
-import { BershkaSummary } from '@/components/bershka/bershka-summary';
+import { Chapter, ChapterStep } from '@/components/site/chapter';
+import { BershkaFlowMap } from '@/components/bershka/bershka-flow-map';
+import { ResearchNote } from '@/components/bershka/bershka-journey';
+import { BershkaChapters, KioskShowcase, KioskStory } from '@/components/bershka/bershka-chapters';
+import { BershkaIssueRail } from '@/components/bershka/bershka-issue-rail';
+import { AltSubnav, AltShopperCards, AltHeuristicBox, AltAccountCompare, AltCardCarousel, AltQuestions } from '@/components/bershka/bershka-alt';
+import { type Feature } from '@/components/site/feature-grid';
+import { TrayVisual, ReviewVisual, BagVisual, TaxFreeVisual, AlarmVisual, ReceiptVisual } from '@/components/bershka/bershka-change-visuals';
 
+// The Bershka case study. Each chapter borrows one section layout from Apple's iPhone page.
+// The previous versions are at /work/bershka-old and /work/bershka-preview.
 export const metadata = {
   title: 'Bershka — Rethinking self-checkout · Paul Bader',
   description: 'An independent redesign of the Bershka self-checkout, from in-store observations and 17 reconstructed states to an eight-state proposal.',
   openGraph: { images: [{ url: '/images/bershka-checkout-cover.webp', width: 1672, height: 941 }] },
 };
 
+const changes: Feature[] = [
+  { kind: 'visual', title: 'Start at the tray.', text: 'One clear first step replaces the red standby screen.', visual: <TrayVisual/> },
+  { kind: 'visual', title: 'Review items first.', text: 'See what was scanned before any account choice.', visual: <ReviewVisual/> },
+  { kind: 'visual', title: 'Add a bag in place.', text: 'A stepper on each bag, with no detour through a photo.', visual: <BagVisual/> },
+  { kind: 'visual', title: 'Tax-free help on demand.', text: 'Ask from review or payment, not after you’ve paid.', visual: <TaxFreeVisual/> },
+  { kind: 'visual', title: 'Take your items.', text: 'Alarm removal, item by item, before you leave.', visual: <AlarmVisual/> },
+  { kind: 'visual', title: 'Get a paper receipt.', text: 'No account needed to take a receipt home.', visual: <ReceiptVisual/> },
+];
+
 const PROTOTYPE = '/prototypes/bershka/index.html?annotations=1&interactive=1&screen=start&view=after';
 
 export default function BershkaCase() {
-  return <CaseLayout id="bershka" className="editorial-case ec-bershka">
+  return <CaseLayout id="bershka" className="editorial-case ec-bershka case--chapters case--alt">
+    <AltSubnav title="Bershka self-checkout" href={PROTOTYPE} cta="Try the prototype"/>
     <CaseHero tone="light" company="Bershka" logo="/images/bershka-icon.jpg" titleWidth={10}
       title="Rethinking self‑checkout at Bershka."
       deck="An independent redesign of item review, account choices and the steps after payment."
       image={{ src: '/images/bershka-checkout-cover.webp', mobile: '/images/bershka-checkout-cover-mobile.webp', width: 1672, height: 941,
         alt: 'A shopper reaches across an oak counter to review items on the Bershka checkout screen.' }}/>
+
+    <div className="container">
+      <dl className="case-facts">
+        <div><dt>Role</dt><dd>Independent redesign: UX, UI and prototype</dd></div>
+        <div><dt>Context</dt><dd>3 months working in a Bershka store</dd></div>
+        <div><dt>Scope</dt><dd>Self-checkout kiosk, from tray to exit</dd></div>
+        <div><dt>Research</dt><dd>In-store observation, flow mapping, heuristic review</dd></div>
+      </dl>
+    </div>
 
     <Highlights items={[
       { title: 'Working in store showed me where shoppers needed help.', tone: 'dark', image: '/images/paul-bershka-checkout.jpeg', alt: 'Paul beside the Bershka self-checkout he worked with in store', focusMobile: '54% 40%' },
@@ -31,28 +57,70 @@ export default function BershkaCase() {
       { title: 'Getting a receipt shouldn’t mean creating an account.', image: '/images/highlights/bershka-receipts-v2.webp', alt: 'Overlapping printed Bershka receipts with a curling strip of thermal paper' },
     ]}/>
 
-    <ReceiptProblem title="Shoppers needed help with more than payment."
-      paragraphs={['During three months working at Bershka, I saw customers hesitate at account choices, backtrack through checkout and miss instructions after payment. I used those observations and reference photos to reconstruct the flow and explore a different sequence.']}/>
+    <BershkaChapters>
+      <Chapter id="research" tone="band" eyebrow="The problem."
+        title="Shoppers needed help with more than payment."
+        intro={<><strong>During three months working at Bershka,</strong> I saw customers hesitate at account choices, backtrack through checkout and miss instructions after payment. I reconstructed the checkout from reference photos, mapped it against what I saw on the shop floor and reviewed every screen against usability heuristics.</>}
+        action={<ResearchNote/>}>
+        <div className="container"><div className="chapter__panel"><BershkaFlowMap bare/></div></div>
+        <ChapterStep id="shoppers" title="One screen, four kinds of user."
+          intro={<p className="chapter__step-intro">A self-checkout serves everyone who walks in, and the staff who step in when it can’t. From the shop floor, four groups stood out, each with a different need.</p>}>
+          <div className="container"><AltShopperCards/></div>
+        </ChapterStep>
+        <ChapterStep id="heuristics" title="48 issues across 16 screens."
+          intro={<p className="chapter__step-intro">I reviewed every screen of the original against Nielsen’s ten usability heuristics. Half of the problems fell into three groups.</p>}>
+          <div className="container"><AltHeuristicBox/></div>
+        </ChapterStep>
+      </Chapter>
 
-    <BershkaJourney/>
-    <BershkaSummary/>
+      <Chapter id="journey-begin" eyebrow="Starting checkout."
+        title="Account choices interrupted the purchase."
+        intro={<><strong>The original asked shoppers to sign in, join or continue as a guest before they could see what had been scanned.</strong> The redesign shows the clothes first.</>}>
+        <KioskStory chapter="begin"/>
+      </Chapter>
 
-    <CtaBand id="outcome" title="Testing the redesign in store."
-      image={{ src: '/images/bershka-manchester.webp', alt: 'Interior of the Bershka Manchester store, with concrete ceilings, pale wood and clothing displays' }}
-      body="The prototype shows the proposed flow. Testing with shoppers and working hardware would establish whether it reduces confusion and requests for help."
-      action={<a className="btn btn--light" href={PROTOTYPE} target="_blank" rel="noreferrer">Explore the full prototype<ArrowRight aria-hidden="true"/></a>}
-      panel={<>
-        <h3>What I would test next.</h3>
-        <Accordion type="single" collapsible className="accordion">
-          <AccordionItem value="purchase" className="accordion-item">
-            <AccordionTrigger className="accordion-trigger">Can customers complete the purchase without help or unexpected detours?</AccordionTrigger>
-            <AccordionContent className="accordion-body">Compare both flows with first-time shoppers. Track hesitation, backtracking and requests for help; check whether guest and receipt choices are understood. The redesign is not yet validated.</AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="ready" className="accordion-item">
-            <AccordionTrigger className="accordion-trigger">Do they know when the clothes are ready to take?</AccordionTrigger>
-            <AccordionContent className="accordion-body">Use a working scanner and realistic tag delay. Compare when shoppers think they can leave with the actual ready state, and record premature exits.</AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </>}/>
+      <Chapter id="account-choices" tone="band" eyebrow="Account and receipt."
+        title="Choose only what you need."
+        intro={<><strong>Once the clothes are reviewed,</strong> shoppers choose how to check out and how to get their receipt, without being asked for details they don’t need.</>}>
+        <AltAccountCompare/>
+      </Chapter>
+
+      <Chapter id="design-details" eyebrow="Along the way."
+        title="More interactions that added friction."
+        intro={<><strong>Four smaller moments,</strong> each played back in the original and then the redesign.</>}>
+        <BershkaIssueRail bare/>
+      </Chapter>
+
+      <Chapter id="journey-finish" tone="band" center eyebrow="After payment."
+        title="Guide shoppers beyond payment."
+        intro={<><strong>Paying wasn’t the end.</strong> Receipts printed, a VAT question arrived late and security tags were still being removed. The redesign explains each remaining step.</>}>
+        <KioskShowcase chapter="finish"/>
+      </Chapter>
+
+      <Chapter id="kiosk-system" eyebrow="Kiosk system."
+        title="One system across every screen."
+        intro={<><strong>Bershka’s black and white, with its MMBRS blue only for “ready”.</strong> One type scale, one layout and touch targets that never drop below 48 pixels.</>}>
+        <div className="container"><KioskSystem tiles/></div>
+      </Chapter>
+
+      <Chapter id="changes" tone="band" eyebrow="In summary."
+        title="What changed in the checkout."
+        intro={<><strong>Six changes,</strong> from the first moment at the tray to leaving with the clothes.</>}>
+        <AltCardCarousel items={changes.flatMap(c => c.kind === 'visual' ? [c] : [])} label="What changed in the checkout"/>
+      </Chapter>
+
+      <Chapter id="outcome" eyebrow="What’s next."
+        title="Open questions."
+        intro={<><strong>The prototype shows the proposed flow.</strong> Testing with shoppers and working hardware would establish whether it reduces confusion and requests for help.</>}
+        action={<a className="btn btn--primary" href={PROTOTYPE} target="_blank" rel="noreferrer">Explore the full prototype<ArrowRight aria-hidden="true"/></a>}>
+        <div className="container"><AltQuestions items={[
+          { q: 'Can customers complete the purchase without help or unexpected detours?',
+            a: <p>Compare both flows with first-time shoppers. Track hesitation, backtracking and requests for help; check whether guest and receipt choices are understood. The redesign is not yet validated.</p> },
+          { q: 'Do they know when the clothes are ready to take?',
+            a: <p>Use a working scanner and realistic tag delay. Compare when shoppers think they can leave with the actual ready state, and record premature exits.</p> },
+        ]}/></div>
+      </Chapter>
+    </BershkaChapters>
+    <BershkaMotion/>
   </CaseLayout>;
 }
