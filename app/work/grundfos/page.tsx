@@ -1,15 +1,13 @@
-import { ArrowRight, CalendarClock, CircleHelp, Gauge, SkipForward, UsersRound } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
 import { Highlights } from '@/components/site/highlights';
 import { Chapter, ChapterStep } from '@/components/site/chapter';
-import { CardCarousel, CompareColumns, FigureCards, IconCards, Questions } from '@/components/site/product-sections';
-import { MediaImage } from '@/components/media-image';
-import { GrundfosJourney } from '@/components/grundfos/journey';
-import { ScreenExplorer } from '@/components/grundfos/screen-explorer';
+import { CardCarousel, Questions } from '@/components/site/product-sections';
+import { AppPicker, BrochureBento, GuideTour, PaperVersusLive, RegistrationFixes, SheetToPhone, SurveyRings } from '@/components/grundfos/grundfos-chapters';
 
-// The Grundfos case study, built from the same chapter recipe as Bershka:
-// hero, facts, highlights, chapters in alternating backgrounds, a summary carousel and a closing chapter over a photo.
+// The Grundfos case study. Hero, facts, highlights, a summary carousel and a closing chapter over a photo
+// are shared with every case; the chapters in between have visuals made for this case.
 export const metadata = {
   title: 'Grundfos — From print to PowerApp · Paul Bader',
   description: 'How participant research shaped the mobile guide I designed and built for the Grundfos Leaders Summit.',
@@ -18,16 +16,15 @@ export const metadata = {
 const source = '/images/grundfos/source/';
 const RECONSTRUCTION = '/work/grundfos/prototype?view=login';
 
-const apps = [
-  { name: 'Attendify', logo: 'attendify', focus: 'Engagement', features: 'Attendee feed, profiles, messaging and engagement insights.', takeaway: 'Make it easier for participants to find and connect with each other.' },
-  { name: 'EventMobi', logo: 'eventmobi', focus: 'Customisation', features: 'Live updates, polls, Q&A, gamification and meeting scheduling.', takeaway: 'Keep participants informed as the event changes.' },
-  { name: 'Cvent', logo: 'cvent', focus: 'Event management', features: 'Registration, personalised schedules, speaker profiles and maps.', takeaway: 'Connect the agenda with the people and places behind it.' },
-];
-
 function AppLogo({ logo }: { logo: string }) {
   if (logo === 'attendify') return <span aria-hidden="true" className="app-logo app-logo--sprite"/>;
   return <img aria-hidden="true" alt="" className="app-logo" src={`/images/grundfos/benchmark-logos/${logo === 'cvent' ? 'cvent.ico' : 'eventmobi.svg'}`} width={32} height={32}/>;
 }
+const apps = [
+  { name: 'Attendify', logo: 'attendify', focus: 'Engagement', features: 'Attendee feed, profiles, messaging and engagement insights.', takeaway: 'Make it easier for participants to find and connect with each other.' },
+  { name: 'EventMobi', logo: 'eventmobi', focus: 'Customisation', features: 'Live updates, polls, Q&A, gamification and meeting scheduling.', takeaway: 'Keep participants informed as the event changes.' },
+  { name: 'Cvent', logo: 'cvent', focus: 'Event management', features: 'Registration, personalised schedules, speaker profiles and maps.', takeaway: 'Connect the agenda with the people and places behind it.' },
+].map(app => ({ ...app, logo: <AppLogo logo={app.logo}/>, screens: `${source}${app.logo}.webp` }));
 
 const summary = [
   { title: 'Sign in with a work account.', text: 'The company Microsoft account, from an email invitation or a QR code.', visual: <img className="alt-carousel__photo" src="/images/grundfos/editorial/login.webp" alt="" loading="lazy"/> },
@@ -61,84 +58,64 @@ export default function GrundfosCase() {
       { title: 'From paper to pocket.', image: '/images/grundfos/highlights/guide-4.webp', alt: 'The printed programme beside the mobile guide', copyWidth: '40%' },
     ]}/>
 
-    <Chapter id="overview" tone="band" eyebrow="The problem."
+    <Chapter id="problem" tone="band" eyebrow="The problem."
       title="The printed programme couldn’t keep up."
-      intro={<><strong>The summit ran on a printed booklet.</strong> It was familiar and easy to carry, but it was fixed the moment it went to print.</>}>
-      <div className="container">
-        <MediaImage className="chapter__photo" src="/images/grundfos/sample-summit-programme.webp" width={1448} height={1086} loading="lazy"
-          alt="Blue summit booklet beside a two-page timetable with eight sessions per day"/>
-        <div style={{ marginTop: 20 }}>
-          <IconCards columns={2} label="Problems with the printed programme" items={[
-            { icon: <CalendarClock/>, name: 'Changes never reached the page', lede: 'When a session moved, every printed copy still showed the original time or room.' },
-            { icon: <UsersRound/>, name: 'Finding a colleague took a while', lede: 'Even with a name, attendees had to scan printed profiles page by page to put a face to it.' },
-          ]}/>
-        </div>
-      </div>
+      intro={<><strong>The summit ran on a printed booklet.</strong> It was familiar and easy to carry, but it was fixed the moment it went to print, and finding a colleague meant scanning printed profiles page by page.</>}>
+      <div className="container"><PaperVersusLive/></div>
 
-      <ChapterStep id="research" title="What attendees needed."
-        intro={<p className="chapter__step-intro">In interviews, attendees described missing last-minute changes and struggling to put names to faces. Visitors from abroad also needed help finding the right building.</p>}>
+      <ChapterStep id="needs" title="What 125 attendees asked for."
+        intro={<p className="chapter__step-intro">A survey across 8 departments, then interviews. People missed last-minute changes, struggled to put names to faces, and visitors from abroad needed help finding the right building.</p>}>
         <div className="container">
-          <FigureCards big items={[
-            { figure: '90%', title: 'Schedule updates.', label: 'Know when a session moves' },
-            { figure: '75%', title: 'Participant profiles.', label: 'Put names to faces' },
-            { figure: '65%', title: 'Interactive maps.', label: 'Find the right building' },
-          ]} footnote="Features participants wanted in a mobile guide. Survey of 125 participants across 8 departments."/>
-          <blockquote className="quote chapter__quote">
-            “Knowing more about other attendees helps break the ice and makes networking easier.”
-            <cite>Leaders Summit participant interview</cite>
-          </blockquote>
+          <SurveyRings note="Share of participants who wanted each feature in a mobile guide." items={[
+            { value: 90, label: 'Schedule updates', detail: 'Know when a session moves.' },
+            { value: 75, label: 'Participant profiles', detail: 'Put names to faces.' },
+            { value: 65, label: 'Interactive maps', detail: 'Find the right building.' },
+          ]}/>
+          <blockquote className="gx-quote">“Knowing more about other attendees helps break the ice and makes networking easier.”<cite>Leaders Summit participant interview</cite></blockquote>
         </div>
       </ChapterStep>
     </Chapter>
 
     <Chapter id="brochure" eyebrow="A deliberate trade-off."
-      title="Why the brochure stayed."
-      intro={<><strong>The survey supported a mobile app.</strong> It also raised questions about privacy and how easily people could switch to a new format during the summit. We kept the brochure and added a QR code, on posters and beside conference rooms too, so attendees could open the current programme wherever they needed it.</>}>
-      <div className="container">
-        <MediaImage className="chapter__photo" src={source + 'qr.webp'} width={1800} height={1012} loading="lazy" alt="A participant scanning the QR code on a Leaders Summit poster"/>
-      </div>
+      title="Paper stayed. A code made it current."
+      intro={<><strong>The survey supported a mobile app,</strong> but also raised questions about privacy and how easily people could switch formats mid-summit. So the brochure stayed, with a QR code that opens the current programme.</>}>
+      <div className="container"><BrochureBento
+        brochure={<img src="/images/grundfos/sample-summit-programme.webp" alt="The blue summit booklet beside its two-page timetable" loading="lazy" width={1448} height={1086}/>}
+        poster={<img src={source + 'qr.webp'} alt="A participant scanning the QR code on a Leaders Summit poster" loading="lazy" width={1800} height={1012}/>}/></div>
     </Chapter>
 
     <Chapter id="benchmark" tone="band" eyebrow="Benchmark."
-      title="What other event apps did well."
-      intro={<><strong>I compared three event apps</strong> to see how they handled programme changes, networking and wayfinding. These were the patterns most relevant to the summit.</>}>
+      title="Three event apps, three lessons."
+      intro={<><strong>I compared how event apps handled</strong> programme changes, networking and wayfinding. Pick one to see its screens.</>}>
+      <div className="container"><AppPicker apps={apps}/></div>
+    </Chapter>
+
+    <Chapter id="platform" eyebrow="Platform."
+      title="Edit in Excel. Live on every phone."
+      intro={<><strong>Power Apps worked with the accounts employees already used,</strong> and Excel gave the communications team a familiar way to edit event details.</>}>
       <div className="container">
-        <CompareColumns label="Event apps compared" items={apps.map(app => ({
-          mark: <AppLogo logo={app.logo}/>, name: app.name, tag: app.focus,
-          rows: [{ label: 'Notable features', text: app.features }, { label: 'Takeaway for Grundfos', text: app.takeaway }],
-          link: { href: `${source}${app.logo}.webp`, label: 'View screens' },
-        }))}/>
+        <SheetToPhone/>
+        <ul className="gx-tradeoffs" aria-label="Trade-offs of Power Apps">
+          <li><b>Less styling control.</b>Power Apps limits how far the interface can be customised.</li>
+          <li><b>Limited offline access.</b>Power Apps works best with a connection.</li>
+          <li><b>Slower with larger datasets.</b>I kept navigation shallow, with the schedule and directory as their own entry points.</li>
+        </ul>
       </div>
     </Chapter>
 
-    <Chapter id="design" eyebrow="Platform."
-      title="Building within Microsoft 365."
-      intro={<><strong>Power Apps worked with the accounts employees already used,</strong> and Excel gave the communications team a familiar way to edit event details. The trade-off was less control over styling, offline access and performance with larger datasets, so I kept navigation shallow and gave the schedule and directory their own entry points.</>}>
-      <div className="container"><GrundfosJourney/></div>
-    </Chapter>
-
     <Chapter id="testing" tone="band" eyebrow="Testing."
-      title="Wireframes and usability testing."
-      intro={<><strong>I mapped the routes</strong> from sign-in to the agenda, session details and colleague profiles, and tested their order and purpose with 19 participants and 5 tasks before adding the summit identity.</>}>
-      <div className="container"><div className="chapter__panel">
-        <MediaImage src={source + 'wireframes.webp'} width={1800} height={980} loading="lazy" alt="Original low-fidelity wireframes for the event guide"/>
-      </div></div>
-      <ChapterStep id="testing-changes" title="Three proposed changes."
-        intro={<p className="chapter__step-intro">Registration needed clearer feedback, and participants asked how long it would take.</p>}>
-        <div className="container">
-          <IconCards columns={3} label="Changes proposed after testing" items={[
-            { icon: <Gauge/>, name: 'Show progress', lede: 'So people know how far along registration they are.' },
-            { icon: <SkipForward/>, name: 'Make optional steps skippable', lede: 'Only what is needed stands between people and the programme.' },
-            { icon: <CircleHelp/>, name: 'Add guidance', lede: 'Help right where questions came up in testing.' },
-          ]}/>
-        </div>
-      </ChapterStep>
+      title="19 people. 5 tasks. 3 fixes."
+      intro={<><strong>I tested the routes</strong> from sign-in to the agenda, session details and colleague profiles before adding the summit identity. Registration needed clearer feedback, and people asked how long it would take.</>}>
+      <div className="container">
+        <RegistrationFixes/>
+        <p className="gx-reg__caption">The changes proposed after testing, drawn on one registration step.</p>
+      </div>
     </Chapter>
 
-    <Chapter id="design-details" eyebrow="The guide."
-      title="Inside the summit guide."
-      intro={<><strong>These are the original app mockups.</strong> Choose a view to see how attendees moved through the guide.</>}>
-      <div className="container"><ScreenExplorer/></div>
+    <Chapter id="guide" eyebrow="The guide."
+      title="Try the summit guide."
+      intro={<><strong>A working reconstruction of the original app.</strong> Jump to a part, then tap around.</>}>
+      <div className="container"><GuideTour/></div>
     </Chapter>
 
     <Chapter id="changes" tone="band" eyebrow="In summary."
