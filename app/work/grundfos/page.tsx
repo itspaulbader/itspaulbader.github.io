@@ -44,7 +44,7 @@ export default function GrundfosCase() {
         <div><dt>Role</dt><dd>Visual design, internal communications, event art direction</dd></div>
         <div><dt>Timeline</dt><dd>4 months</dd></div>
         <div><dt>Tools</dt><dd>Power Apps, Excel, Microsoft 365</dd></div>
-        <div><dt>Research</dt><dd>Survey of 125, interviews, usability test with 19</dd></div>
+        <div><dt>Research</dt><dd>Survey of 125 past participants, interviews, usability test with 19 colleagues</dd></div>
       </dl>
     </div>
 
@@ -59,9 +59,9 @@ export default function GrundfosCase() {
       title="Four months, five phases."
       intro={<><strong>From a survey to a guide in every pocket.</strong> Each phase handed the next something to build on.</>}>
       <div className="container"><CaseTimeline label="Project phases" items={[
-        { phase: 'Research', title: 'Survey and interviews.', text: '125 participants across 8 departments.' },
+        { phase: 'Research', title: 'Survey and interviews.', text: '125 past participants across 8 departments.' },
         { phase: 'Benchmark', title: 'Three event apps.', text: 'Programme changes, networking and wayfinding.' },
-        { phase: 'Wireframes', title: 'Routes, then tests.', text: '19 participants, 5 tasks.' },
+        { phase: 'Wireframes', title: 'Routes, then tests.', text: '19 local colleagues, 5 tasks.' },
         { phase: 'Build', title: 'Power Apps and Excel.', text: 'Inside the company’s Microsoft 365.' },
         { phase: 'Summit', title: 'Live on every phone.', text: 'With the printed brochure and one QR code.' },
       ]}/></div>
@@ -69,11 +69,11 @@ export default function GrundfosCase() {
 
     <Chapter id="problem" tone="band" eyebrow="The problem."
       title="The printed programme couldn’t keep up."
-      intro={<><strong>The summit ran on a printed booklet.</strong> Familiar and easy to carry, but fixed the moment it went to print.</>}>
+      intro={<><strong>The summit brought together Information Solutions (IS),</strong> with its many departments and teams, and colleagues from the Philippines, the US, China and Europe. It ran on a printed booklet: familiar and easy to carry, but fixed the moment it went to print.</>}>
       <div className="container"><div className="chapter__panel"><PaperAndPhone/></div></div>
 
-      <ChapterStep id="survey" title="What 125 attendees asked for."
-        intro={<p className="chapter__step-intro">A survey across 8 departments, then interviews. Three features stood out.</p>}>
+      <ChapterStep id="survey" title="What 125 past participants asked for."
+        intro={<p className="chapter__step-intro">A survey to people who had attended earlier summits, then interviews. Three features stood out.</p>}>
         <div className="container">
           <FigureCards big items={[
             { figure: '90%', title: 'Schedule updates.', label: 'Know when a session moves' },
@@ -101,7 +101,7 @@ export default function GrundfosCase() {
             'Little time between sessions to work out where to go.',
           ]}
           quote={{ text: 'Knowing more about other attendees helps break the ice and makes networking easier.', cite: 'Leaders Summit participant interview' }}
-          note="A composite persona, not a real attendee. Figures are the share of the 125 surveyed who wanted each feature. Photo: the sample profile used in the guide."/></div>
+          note="A composite persona, not a real attendee. Figures are the share of the 125 past participants surveyed who wanted each feature. Photo: the sample profile used in the guide."/></div>
       </ChapterStep>
     </Chapter>
 
@@ -140,8 +140,8 @@ export default function GrundfosCase() {
     </Chapter>
 
     <Chapter id="testing" tone="band" eyebrow="Testing."
-      title="19 people. 5 tasks. 3 fixes."
-      intro={<><strong>I tested the routes</strong> from sign-in to the agenda, session details and colleague profiles. Registration needed clearer feedback, and people asked how long it would take.</>}>
+      title="19 colleagues. 5 tasks. 3 fixes."
+      intro={<><strong>I tested with a smaller, local group of colleagues,</strong> on the routes from sign-in to the agenda, session details and colleague profiles. Registration needed clearer feedback, and people asked how long it would take.</>}>
       <div className="container"><FigureCards
         items={[
           { figure: 'Fix 1', title: 'Show progress.', label: 'Registration', detail: { eyebrow: 'Proposed after testing', parts: [
