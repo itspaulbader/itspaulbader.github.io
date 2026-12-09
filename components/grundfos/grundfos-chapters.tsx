@@ -4,7 +4,7 @@
    from components/site/product-sections.tsx. Styles: styles/grundfos.css. */
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BellRing, CalendarDays, ChevronDown, LogOut, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
+import { ArrowRight, BellRing, Plus, CalendarDays, ChevronDown, LogOut, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
 import { SplitBanner } from '@/components/site/product-sections';
 
 function useInView<T extends HTMLElement>() {
@@ -140,18 +140,23 @@ export function GuideShowcase() {
   const [load, setLoad] = useState(false);
   const [ref, inView] = useInView<HTMLDivElement>();
   useEffect(() => { if (inView) setLoad(true); }, [inView]);
+  const pillsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = pillsRef.current; const pill = row?.children[index] as HTMLElement | undefined;
+    if (row && pill && row.scrollWidth > row.clientWidth) row.scrollTo({ left: pill.offsetLeft - 20, behavior: 'smooth' });
+  }, [index]);
   const item = tour[index];
-  return <div ref={ref} className="container gx-tour">
-    <div className="gx-tour__list" role="tablist" aria-label="Parts of the guide" aria-orientation="vertical">
-      {tour.map((t, i) => { const Icon = t.icon; const on = i === index; return <button key={t.view} type="button" role="tab" aria-selected={on} className="gx-tour__item" onClick={() => setIndex(i)}>
-        <span className="gx-tour__icon"><Icon aria-hidden="true" strokeWidth={1.8}/></span>
-        <span className="gx-tour__text"><b>{t.label}</b>{on && <span>{t.copy}</span>}</span>
+  return <div ref={ref} className="container"><div className="gx-look">
+    <div ref={pillsRef} className="gx-look__pills" role="tablist" aria-label="Parts of the guide" aria-orientation="vertical">
+      {tour.map((t, i) => { const on = i === index; return <button key={t.view} type="button" role="tab" aria-selected={on} className="gx-look__pill" onClick={() => setIndex(i)}>
+        <span className="gx-look__plus" aria-hidden="true"><Plus strokeWidth={2.4}/></span>
+        <span className="gx-look__label">{on ? <><b>{t.label}.</b> {t.copy}</> : t.label}</span>
       </button>; })}
     </div>
-    <div className="gx-showcase__frame gx-tour__phone">
-      {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=band&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
+    <div className="gx-showcase__frame gx-look__phone">
+      {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=light&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
     </div>
-  </div>;
+  </div></div>;
 }
 
 /* ───────────── Design system: the guide's own colours, type and components ───────────── */

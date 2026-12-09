@@ -190,3 +190,25 @@
 @media (max-width: 1068px) { .gx-ds__components { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 834px) { .gx-ds { grid-template-columns: 1fr; } }
 @media (max-width: 500px) { .gx-ds__components { grid-template-columns: 1fr; } }
+
+/* The guide, after Apple's "Take a closer look": a stage, pills on the left, the phone on the right */
+.gx-look { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; min-height: 760px; padding: clamp(32px, 5vw, 72px) clamp(24px, 7vw, 120px); border-radius: var(--r-lg); background: var(--c-bg); overflow: hidden; }
+.gx-look__pills { display: grid; justify-items: start; gap: 12px; max-width: 380px; }
+.gx-look__pill { display: flex; align-items: flex-start; gap: 14px; padding: 14px 22px 14px 14px; border: 0; border-radius: 28px; background: #e8e8ed; color: var(--c-ink); text-align: left; font-size: 17px; line-height: 1.35; font-weight: var(--fw-strong); transition: background .25s ease, border-radius .25s ease; }
+.gx-look__pill:hover { background: #dedee3; }
+.gx-look__plus { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c-ink); color: var(--c-bg); transition: rotate .3s ease, background .25s ease; }
+.gx-look__plus svg { width: 15px; height: 15px; }
+.gx-look__label { padding-top: 3px; }
+.gx-look__pill[aria-selected='true'] { padding: 22px 26px 24px 18px; border-radius: 26px; background: rgb(232 232 237 / .9); font-weight: 400; color: var(--c-muted); animation: gx-look-in .35s ease; }
+.gx-look__pill[aria-selected='true'] .gx-look__plus { rotate: 45deg; background: var(--c-muted); }
+.gx-look__pill[aria-selected='true'] b { color: var(--c-ink); font-weight: var(--fw-strong); }
+@keyframes gx-look-in { from { opacity: .6; } to { opacity: 1; } }
+.gx-look__phone { margin-right: clamp(0px, 4vw, 60px); }
+@media (max-width: 834px) {
+  .gx-look { grid-template-columns: 1fr; justify-items: center; min-height: 0; gap: 28px; padding: 28px 0 24px; }
+  .gx-look__phone { order: -1; margin: 0; }
+  .gx-look__pills { display: flex; gap: 8px; max-width: 100%; width: 100%; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; align-items: flex-start; }
+  .gx-look__pill { flex: none; padding: 10px 18px 10px 10px; font-size: 15px; }
+  .gx-look__pill[aria-selected='true'] { flex: 0 0 min(300px, 78vw); padding: 14px 18px 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .gx-look__pill, .gx-look__plus { transition: none; animation: none; } }
