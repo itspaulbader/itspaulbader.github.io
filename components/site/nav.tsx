@@ -1,14 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { ThemeToggle } from './theme';
 
 export type Page = 'home' | 'work' | 'about';
 
 /** Floating pill navigation. Hides while scrolling down, returns on scroll up or focus. */
-/** action: an optional button at the end of the pill, e.g. a case study's prototype. */
-export function SiteNav({ page, action }: { page?: Page; action?: { label: string; href: string } }) {
+export function SiteNav({ page }: { page?: Page }) {
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     let previous = Math.max(0, window.scrollY);
@@ -30,17 +28,14 @@ export function SiteNav({ page, action }: { page?: Page; action?: { label: strin
   }, []);
 
   return <header className="site-nav-shell" data-hidden={hidden} onFocusCapture={() => setHidden(false)}>
-    <nav aria-label="Main" className={action ? 'site-nav site-nav--action' : 'site-nav'}>
+    <nav aria-label="Main" className="site-nav">
       <a href="/" className="site-nav-brand" aria-label="Paul Bader, home">PB</a>
       <div className="site-nav-links">
         <a href="/" aria-current={page === 'home' ? 'page' : undefined}>Home</a>
         <a href="/#work" aria-current={page === 'work' ? 'page' : undefined}>Work</a>
         <a href="/about" aria-current={page === 'about' ? 'page' : undefined}>About</a>
       </div>
-      <div className="site-nav-end">
-        <ThemeToggle/>
-        {action && <a className="site-nav-action" href={action.href} target="_blank" rel="noreferrer">{action.label}<ArrowUpRight aria-hidden/></a>}
-      </div>
+      <ThemeToggle/>
     </nav>
   </header>;
 }

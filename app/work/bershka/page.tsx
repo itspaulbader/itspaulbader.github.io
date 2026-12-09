@@ -32,7 +32,7 @@ const changes: Feature[] = [
 const PROTOTYPE = '/prototypes/bershka/index.html?annotations=1&interactive=1&screen=start&view=after';
 
 export default function BershkaCase() {
-  return <CaseLayout id="bershka" className="editorial-case ec-bershka case--chapters case--alt" navAction={{ label: 'Prototype', href: PROTOTYPE }}>
+  return <CaseLayout id="bershka" className="editorial-case ec-bershka case--chapters case--alt">
     <CaseHero tone="light" company="Bershka" logo="/images/bershka-icon.jpg" titleWidth={10}
       title="Rethinking self‑checkout at Bershka."
       deck="An independent redesign of item review, account choices and the steps after payment."
