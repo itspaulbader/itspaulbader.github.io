@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BellRing, Plus, CalendarDays, ChevronDown, LogOut, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
 import { SplitBanner } from '@/components/site/product-sections';
+import { IosStatusBar } from '@/components/site/ios-status';
 
 function useInView<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -104,7 +105,7 @@ type PhoneRow = { time: string; kind: string; title: string; room: string; was?:
 function IPhone({ day, rows, banner, alert, small = false }: { day: string; rows: PhoneRow[]; banner: string; alert: boolean; small?: boolean }) {
   return <div className={`gx-iphone${small ? ' gx-iphone--sm' : ''}`} data-in={alert} aria-hidden="true">
     <div className="gx-iphone__screen">
-      <div className="gx-iphone__status"><span>9:41</span><i className="gx-iphone__island"/><span className="gx-iphone__icons"><b/><b/><b/></span></div>
+      <IosStatusBar/>
       <div className="gx-iphone__banner"><BellRing/><span><b>Room change</b>{banner}</span><small>now</small></div>
       <p className="gx-iphone__day">{day}</p>
       <ol>{rows.map(row => <li key={row.title} data-moved={!!row.was}>
