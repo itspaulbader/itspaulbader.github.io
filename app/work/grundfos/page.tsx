@@ -4,6 +4,7 @@ import { CaseHero } from '@/components/site/case-hero';
 import { Highlights } from '@/components/site/highlights';
 import { Chapter, ChapterStep } from '@/components/site/chapter';
 import { CardCarousel, CaseTimeline, FigureCards, IconCards, Persona, PhotoChips, Questions } from '@/components/site/product-sections';
+import { FaceVisual, ProgrammeVisual, QrVisual, SessionVisual, SignInVisual } from '@/components/grundfos/grundfos-summary-visuals';
 import { DesignSystem, GuideShowcase, HelpFragment, PaperAndPhone, ProgressFragment, SheetToPhoneBanner, SkipFragment } from '@/components/grundfos/grundfos-chapters';
 
 // The Grundfos case study, built from the same pieces as Bershka (components/site/product-sections.tsx):
@@ -29,11 +30,11 @@ function AppLogo({ logo }: { logo: string }) {
 }
 
 const summary = [
-  { title: 'Sign in with a work account.', text: 'The company Microsoft account, from an email invitation or a QR code.', visual: <img className="alt-carousel__photo" src="/images/grundfos/editorial/login.webp" alt="" loading="lazy"/> },
-  { title: 'Today’s programme, kept current.', text: 'The communications team edits event details in Excel.', visual: <img className="alt-carousel__screen" src="/images/grundfos/atlas/today.webp" alt="" loading="lazy"/> },
-  { title: 'Every session, with a map.', text: 'Time, room, agenda and the building’s address.', visual: <img className="alt-carousel__photo" src="/images/grundfos/editorial/event.webp" alt="" loading="lazy"/> },
-  { title: 'Put a face to a name.', text: 'A directory of colleagues with photo, role and biography.', visual: <img className="alt-carousel__photo" src="/images/grundfos/editorial/profile.webp" alt="" loading="lazy"/> },
-  { title: 'One QR code, everywhere.', text: 'On the brochure, on posters and beside conference rooms.', visual: <img className="alt-carousel__photo" src={source + 'qr.webp'} alt="" loading="lazy"/> },
+  { title: 'Sign in with a work account.', text: 'The company Microsoft account, from an email invitation or a QR code.', visual: <SignInVisual/> },
+  { title: 'Today’s programme, kept current.', text: 'The communications team edits event details in Excel.', visual: <ProgrammeVisual/> },
+  { title: 'Every session, with a map.', text: 'Time, room, agenda and the building’s address.', visual: <SessionVisual/> },
+  { title: 'Put a face to a name.', text: 'A directory of colleagues with photo, role and biography.', visual: <FaceVisual/> },
+  { title: 'One QR code, everywhere.', text: 'On the brochure, on posters and beside conference rooms.', visual: <QrVisual/> },
 ];
 
 export default function GrundfosCase() {
@@ -168,16 +169,16 @@ export default function GrundfosCase() {
       <GuideShowcase/>
     </Chapter>
 
-    <Chapter id="changes" eyebrow="In summary."
-      title="What the guide does."
-      intro={<><strong>Five things the printed programme couldn’t do,</strong> from signing in to finding the right room.</>}>
-      <CardCarousel items={summary} label="What the guide does"/>
-    </Chapter>
-
-    <Chapter id="system" tone="band" eyebrow="Design system."
+    <Chapter id="system" eyebrow="Design system."
       title="Small enough to live in Power Apps."
       intro={<><strong>A few colours, one typeface and a handful of components,</strong> reused on every screen, so the guide stayed consistent as the programme changed.</>}>
       <div className="container"><DesignSystem/></div>
+    </Chapter>
+
+    <Chapter id="changes" tone="band" eyebrow="In summary."
+      title="What the guide does."
+      intro={<><strong>Five things the printed programme couldn’t do,</strong> from signing in to finding the right room.</>}>
+      <CardCarousel items={summary} label="What the guide does"/>
     </Chapter>
 
     <Chapter id="outcome" tone="dark" photo="/images/grundfos/conference-stage.avif" eyebrow="The outcome."

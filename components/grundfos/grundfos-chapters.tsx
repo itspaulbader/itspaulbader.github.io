@@ -176,40 +176,38 @@ const typeScale = [
   { size: 9, weight: 400, role: 'Time', sample: '09:00 AM – 10:00 AM' },
 ];
 export function DesignSystem() {
+  const [ink, blue, ...rest] = palette;
   return <div className="gx-ds">
-    <section className="gx-ds__panel" aria-labelledby="ds-colour">
-      <h3 id="ds-colour">Colour</h3>
-      <ul className="gx-ds__swatches">{palette.map(c => <li key={c.hex}>
-        <i style={{ background: c.hex }}/><b>{c.name}</b><span>{c.hex}</span><small>{c.use}</small>
-      </li>)}</ul>
+    <section className="gx-ds__tile gx-ds__tile--ink" aria-labelledby="ds-type">
+      <h3 id="ds-type" className="gx-ds__kicker">Typeface</h3>
+      <p className="gx-ds__aa" aria-hidden="true">Aa</p>
+      <div className="gx-ds__font"><b>Segoe UI</b><span>The Microsoft 365 typeface, native to Power Apps.</span></div>
+      <p className="gx-ds__chip"><i style={{ background: ink.hex }}/>{ink.name} {ink.hex}</p>
     </section>
-    <section className="gx-ds__panel" aria-labelledby="ds-type">
-      <h3 id="ds-type">Type</h3>
-      <div className="gx-ds__type">
-        <p className="gx-ds__aa" aria-hidden="true">Aa</p>
-        <div><p className="gx-ds__font">Segoe UI</p><small>The Microsoft 365 typeface, native to Power Apps.</small></div>
+    <section className="gx-ds__colours" aria-labelledby="ds-colour">
+      <h3 id="ds-colour" className="sr-only">Colour</h3>
+      <div className="gx-ds__swatch gx-ds__swatch--hero" style={{ background: blue.hex }}>
+        <span className="gx-ds__kicker">Colour</span>
+        <div><b>{blue.name}</b><span>{blue.hex}</span><small>{blue.use}</small></div>
       </div>
+      {rest.map(c => <div key={c.hex} className="gx-ds__swatch" data-tone={c.name === 'Muted' ? 'dark' : 'light'} style={{ background: c.hex }}>
+        <b>{c.name}</b><span>{c.hex}</span><small>{c.use}</small>
+      </div>)}
+    </section>
+    <section className="gx-ds__panel" aria-labelledby="ds-scale">
+      <h3 id="ds-scale" className="gx-ds__kicker">Type scale</h3>
       <ol className="gx-ds__scale">{typeScale.map(t => <li key={t.role}>
-        <span>{t.role}<small>{t.size} · {t.weight === 700 ? 'Bold' : 'Regular'}</small></span>
         <b style={{ fontSize: t.size, fontWeight: t.weight, color: t.blue ? '#008CFF' : undefined }}>{t.sample}</b>
+        <span>{t.role} · {t.size}</span>
       </li>)}</ol>
     </section>
-    <section className="gx-ds__panel gx-ds__panel--wide" aria-labelledby="ds-components">
-      <h3 id="ds-components">Components</h3>
+    <section className="gx-ds__panel gx-ds__panel--stage" aria-labelledby="ds-components">
+      <h3 id="ds-components" className="gx-ds__kicker">Components</h3>
       <ul className="gx-ds__components" aria-hidden="true">
-        <li><div className="gx-ds__canvas">
-          <div className="gx-ds__card"><small>Strategy Session</small><b>Driving Innovation in IT Infrastructure</b><span>Sarah Johnson</span><time>09:00 AM – 10:00 AM</time></div>
-        </div><p>Session card</p></li>
-        <li><div className="gx-ds__canvas">
-          <p className="gx-ds__section"><ChevronDown/>Morning</p>
-          <p className="gx-ds__section gx-ds__section--closed"><ChevronDown/>Afternoon</p>
-        </div><p>Day section</p></li>
-        <li><div className="gx-ds__canvas">
-          <div className="gx-ds__notice"><BellRing/><span><b>Room change</b>Your next session is now in Room B.</span></div>
-        </div><p>Room-change notice</p></li>
-        <li><div className="gx-ds__canvas">
-          <div className="gx-ds__tabs"><span data-on="true"><Home/>Today</span><span><CalendarDays/>Week</span><span><UsersRound/>Colleagues</span><span><LogOut/>Logout</span></div>
-        </div><p>Tab bar</p></li>
+        <li><div className="gx-ds__card"><small>Strategy Session</small><b>Driving Innovation in IT Infrastructure</b><span>Sarah Johnson</span><time>09:00 AM – 10:00 AM</time></div><p>Session card</p></li>
+        <li><div className="gx-ds__notice"><BellRing/><span><b>Room change</b>Your next session is now in Room B.</span></div><p>Room-change notice</p></li>
+        <li><div className="gx-ds__sections"><p className="gx-ds__section"><ChevronDown/>Morning</p><p className="gx-ds__section gx-ds__section--closed"><ChevronDown/>Afternoon</p></div><p>Day section</p></li>
+        <li><div className="gx-ds__tabs"><span data-on="true"><Home/>Today</span><span><CalendarDays/>Week</span><span><UsersRound/>Colleagues</span><span><LogOut/>Logout</span></div><p>Tab bar</p></li>
       </ul>
     </section>
   </div>;
