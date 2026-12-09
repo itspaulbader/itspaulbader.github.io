@@ -90,10 +90,33 @@ export function HelpFragment() {
 }
 
 /* ───────────── Problem panel: the printed page beside the phone ───────────── */
+/** Tuesday 8 May, as printed in the booklet photo; Partnerships for Impact is the session that moved. */
+const tuesday = [
+  { time: '11:30 – 12:15', kind: 'Workshop', title: 'Data, IoT and Performance', room: 'B2' },
+  { time: '13:15 – 14:00', kind: 'Panel', title: 'Partnerships for Impact', room: 'B4', was: 'A1' },
+  { time: '14:15 – 15:00', kind: 'Session', title: 'Regional Update: EMEA', room: 'C2' },
+  { time: '15:15 – 16:00', kind: 'Session', title: 'Product Roadmap 2020+', room: 'A2' },
+];
+function GuidePhone() {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  return <div ref={ref} className="gx-iphone" data-in={inView} aria-hidden="true">
+    <div className="gx-iphone__screen">
+      <div className="gx-iphone__status"><span>9:41</span><i className="gx-iphone__island"/><span className="gx-iphone__icons"><b/><b/><b/></span></div>
+      <div className="gx-iphone__banner"><BellRing/><span><b>Room change</b>Partnerships for Impact is now in B4.</span><small>now</small></div>
+      <p className="gx-iphone__day">Tuesday 8 May</p>
+      <ol>{tuesday.map(row => <li key={row.title} data-moved={!!row.was}>
+        <small>{row.kind}</small><b>{row.title}</b>
+        <span><time>{row.time}</time><em>{row.was && <s>{row.was}</s>}{row.room}</em></span>
+      </li>)}</ol>
+    </div>
+  </div>;
+}
 export function PaperAndPhone() {
   return <div className="gx-duo">
-    <figure><div className="gx-duo__stage"><PaperPage/></div><figcaption><b>On paper.</b> A moved session stayed in its old room.</figcaption></figure>
-    <figure><div className="gx-duo__stage"><LivePhone/></div><figcaption><b>In the guide.</b> The change reaches every phone.</figcaption></figure>
+    <figure><div className="gx-duo__stage gx-duo__stage--photo"><img src="/images/grundfos/brochure-programme.webp" alt="The printed week programme, with cancelled and moved sessions crossed out by hand" loading="lazy" width={1536} height={1024}/></div>
+      <figcaption><b>On paper.</b> Once printed, a change meant crossing it out by hand.</figcaption></figure>
+    <figure><div className="gx-duo__stage gx-duo__stage--phone"><GuidePhone/></div>
+      <figcaption><b>In the guide.</b> The new room reaches every phone.</figcaption></figure>
   </div>;
 }
 
