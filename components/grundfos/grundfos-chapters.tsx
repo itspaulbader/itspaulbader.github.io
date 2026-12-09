@@ -4,7 +4,7 @@
    from components/site/product-sections.tsx. Styles: styles/grundfos.css. */
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BellRing, CalendarDays, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
+import { ArrowRight, BellRing, CalendarDays, ChevronDown, LogOut, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
 import { SplitBanner } from '@/components/site/product-sections';
 
 function useInView<T extends HTMLElement>() {
@@ -151,5 +151,60 @@ export function GuideShowcase() {
     <div className="gx-showcase__frame gx-tour__phone">
       {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=band&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
     </div>
+  </div>;
+}
+
+/* ───────────── Design system: the guide's own colours, type and components ───────────── */
+const palette = [
+  { name: 'Ink', hex: '#01002C', use: 'Text and headings' },
+  { name: 'Action blue', hex: '#008CFF', use: 'Speakers, rooms, active tab' },
+  { name: 'Muted', hex: '#737386', use: 'Times and secondary text' },
+  { name: 'Canvas', hex: '#F1F3F6', use: 'Screen background' },
+  { name: 'Card', hex: '#FFFFFF', use: 'Sessions and profiles' },
+];
+const typeScale = [
+  { size: 28, weight: 700, role: 'Screen title', sample: 'Sarah Johnson' },
+  { size: 18, weight: 700, role: 'Section', sample: 'Morning' },
+  { size: 14, weight: 700, role: 'Card title', sample: 'Driving Innovation in IT' },
+  { size: 11, weight: 400, role: 'Speaker', sample: 'Sarah Johnson', blue: true },
+  { size: 9, weight: 400, role: 'Time', sample: '09:00 AM – 10:00 AM' },
+];
+export function DesignSystem() {
+  return <div className="gx-ds">
+    <section className="gx-ds__panel" aria-labelledby="ds-colour">
+      <h3 id="ds-colour">Colour</h3>
+      <ul className="gx-ds__swatches">{palette.map(c => <li key={c.hex}>
+        <i style={{ background: c.hex }}/><b>{c.name}</b><span>{c.hex}</span><small>{c.use}</small>
+      </li>)}</ul>
+    </section>
+    <section className="gx-ds__panel" aria-labelledby="ds-type">
+      <h3 id="ds-type">Type</h3>
+      <div className="gx-ds__type">
+        <p className="gx-ds__aa" aria-hidden="true">Aa</p>
+        <div><p className="gx-ds__font">Segoe UI</p><small>The Microsoft 365 typeface, native to Power Apps.</small></div>
+      </div>
+      <ol className="gx-ds__scale">{typeScale.map(t => <li key={t.role}>
+        <span>{t.role}<small>{t.size} · {t.weight === 700 ? 'Bold' : 'Regular'}</small></span>
+        <b style={{ fontSize: t.size, fontWeight: t.weight, color: t.blue ? '#008CFF' : undefined }}>{t.sample}</b>
+      </li>)}</ol>
+    </section>
+    <section className="gx-ds__panel gx-ds__panel--wide" aria-labelledby="ds-components">
+      <h3 id="ds-components">Components</h3>
+      <ul className="gx-ds__components" aria-hidden="true">
+        <li><div className="gx-ds__canvas">
+          <div className="gx-ds__card"><small>Strategy Session</small><b>Driving Innovation in IT Infrastructure</b><span>Sarah Johnson</span><time>09:00 AM – 10:00 AM</time></div>
+        </div><p>Session card</p></li>
+        <li><div className="gx-ds__canvas">
+          <p className="gx-ds__section"><ChevronDown/>Morning</p>
+          <p className="gx-ds__section gx-ds__section--closed"><ChevronDown/>Afternoon</p>
+        </div><p>Day section</p></li>
+        <li><div className="gx-ds__canvas">
+          <div className="gx-ds__notice"><BellRing/><span><b>Room change</b>Your next session is now in Room B.</span></div>
+        </div><p>Room-change notice</p></li>
+        <li><div className="gx-ds__canvas">
+          <div className="gx-ds__tabs"><span data-on="true"><Home/>Today</span><span><CalendarDays/>Week</span><span><UsersRound/>Colleagues</span><span><LogOut/>Logout</span></div>
+        </div><p>Tab bar</p></li>
+      </ul>
+    </section>
   </div>;
 }
