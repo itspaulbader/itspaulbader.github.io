@@ -36,10 +36,10 @@ export default function SheerCase() {
     </div>
 
     <Highlights items={[
-      { title: 'User interviews connect onboarding to everyday tasks.', image: '/images/highlights/editorial-sheer-0.webp', alt: 'Laptop showing Sheer beside headphones on a red surface', copyWidth: '52%' },
-      { title: 'Creator details and next actions, together in one view.', image: '/images/highlights/editorial-sheer-1.webp', alt: 'Creator profile with Instagram and Add to list actions beside the summary', copyWidth: '44%' },
-      { title: 'A browser extension focused on the creator in front of you.', tone: 'dark', image: '/images/highlights/editorial-sheer-2.webp', alt: 'Browser extension showing Creator Details beside an Instagram profile', copyWidth: '48%' },
-      { title: 'A working profile prototype within an evolving product.', image: '/images/highlights/editorial-sheer-3.webp', alt: 'Laptop with the creator profile prototype on a red couch', copyWidth: '50%' },
+      { title: 'User interviews connect onboarding to everyday tasks.', image: '/images/highlights/editorial-sheer-0.webp', alt: 'Laptop showing Sheer beside headphones on a red surface' , place: 'top-left', focus: '50% 0%', copyWidth: '50%' },
+      { title: 'Creator details and next actions, together in one view.', image: '/images/highlights/editorial-sheer-1.webp', alt: 'Creator profile with Instagram and Add to list actions beside the summary' , place: 'top-center', focus: '50% 0%', copyWidth: '70%' },
+      { title: 'A browser extension focused on the creator in front of you.', tone: 'dark', image: '/images/highlights/editorial-sheer-2.webp', alt: 'Browser extension showing Creator Details beside an Instagram profile' , place: 'bottom-left' },
+      { title: 'A working profile prototype within an evolving product.', image: '/images/highlights/editorial-sheer-3.webp', alt: 'Laptop with the creator profile prototype on a red couch' , place: 'top-left', focus: '50% 0%', copyWidth: '38%' },
     ]}/>
 
     <Section id="overview" labelledBy="overview-title">
