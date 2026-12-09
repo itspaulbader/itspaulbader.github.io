@@ -1,3 +1,3 @@
-:HL["/_next/static/chunks/02i44ly5eggai.css","style"]
+:HL["/_next/static/chunks/0ujq7zjegclf4.css","style"]
 :HL["/_next/static/chunks/0ozru6h~uy4sy.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"bershka","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"sRYGUng7D-rW7na7sbvKy"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"bershka","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"SueibGFQgfYUPDoFHaBzR"}
