@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════
    REDESIGN POLISH — one system across every redesigned screen.
    Loaded last; touches only .rd-* (the original replica is untouched).
-   - One palette: black, white, neutral greys; blue only for "ready".
+   - One palette: black, white, neutral greys; Bershka's MMBRS blue only for "ready".
+   - Square corners on every control, like bershka.com.
    - One type scale: display 48 · title 22 · body 15 · label 12.
    - One layout: task on the left, a grey rail of 360px on the right,
      actions anchored to the bottom of the rail.
@@ -10,8 +11,8 @@
 :root body .rd-shell, :root body .rd-language-overlay {
   --rd-rail: 360px;
   --rd-pad: 40px;
-  --rd-ok: #0071e3;
-  --rd-ok-soft: #e8f2fd;
+  --rd-ok: #0b11aa;      /* Bershka's MMBRS blue, sampled from bershka.com */
+  --rd-ok-soft: #e7e8f6;
   --pink: var(--rd-neutral-950);
 }
 
@@ -22,7 +23,7 @@
 :root body .rd-steps { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
 :root body .rd-step { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--rd-neutral-400); }
 :root body .rd-step + .rd-step::before { content: ''; width: 18px; height: 1px; margin-right: 0; background: var(--rd-neutral-300); }
-:root body .rd-step i { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--rd-neutral-300); border-radius: 50%; font-style: normal; font-size: 10px; letter-spacing: 0; }
+:root body .rd-step i { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--rd-neutral-300); border-radius: 0; font-style: normal; font-size: 10px; letter-spacing: 0; }
 :root body .rd-step.done { color: var(--rd-neutral-700); }
 :root body .rd-step.done i { border-color: var(--rd-neutral-950); background: var(--rd-neutral-950); color: transparent; position: relative; }
 :root body .rd-step.done i::after { content: ''; position: absolute; width: 8px; height: 4px; border: solid #fff; border-width: 0 0 1.6px 1.6px; transform: translate(0, -1px) rotate(-45deg); }
@@ -115,7 +116,7 @@
 :root body .rd-choice-title { font-size: 26px; }
 :root body .rd-choice-copy { font-size: 14px; }
 :root body .rd-choice-badge { padding: 7px 10px; background: var(--rd-neutral-950); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
-:root body .rd-account-choice::after { content: '\2192'; right: 20px; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; font-size: 18px; opacity: .9; }
+:root body .rd-account-choice::after { content: '\2192'; right: 20px; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 0; font-size: 18px; opacity: .9; }
 :root body .rd-account-choice.join::after, :root body .rd-account-choice.guest::after { border-color: var(--rd-neutral-300); }
 :root body .rd-account-choice.join .rd-choice-badge { margin-right: 56px; }
 :root body .rd-detail-title, :root body .rd-entry-title { font-size: 24px; }
@@ -149,7 +150,7 @@
 :root body .rd-vat-main .rd-display.large { font-size: 52px; }
 :root body .rd-vat-steps { display: grid; gap: 0; max-width: 460px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rd-neutral-200); }
 :root body .rd-vat-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--rd-neutral-200); }
-:root body .rd-vat-steps i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--rd-neutral-950); color: #fff; font-style: normal; font-size: 13px; font-weight: 700; }
+:root body .rd-vat-steps i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 0; background: var(--rd-neutral-950); color: #fff; font-style: normal; font-size: 13px; font-weight: 700; }
 :root body .rd-vat-steps span { display: grid; gap: 3px; font-size: 14px; line-height: 1.4; color: var(--rd-neutral-600); }
 :root body .rd-vat-steps b { font-size: 15px; font-weight: 750; color: var(--rd-neutral-950); }
 :root body .rd-vat-aside { justify-content: flex-end; gap: 10px; padding: 28px 24px 24px; }
