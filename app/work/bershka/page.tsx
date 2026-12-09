@@ -13,7 +13,7 @@ import { AltShopperCards, AltHeuristicBox, AltAccountCompare, AltCardCarousel, A
 import { type Feature } from '@/components/site/feature-grid';
 import { TrayVisual, ReviewVisual, BagVisual, TaxFreeVisual, AlarmVisual, ReceiptVisual } from '@/components/bershka/bershka-change-visuals';
 
-// The Bershka case study. Each chapter borrows one section layout from Apple's iPhone page.
+// The Bershka case study. Each chapter borrows one section layout from Apple's product pages (components/site/product-sections.tsx).
 export const metadata = {
   title: 'Bershka — Rethinking self-checkout · Paul Bader',
   description: 'An independent redesign of the Bershka self-checkout, from in-store observations and 17 reconstructed states to an eight-state proposal.',
@@ -107,7 +107,7 @@ export default function BershkaCase() {
         <AltCardCarousel items={changes.flatMap(c => c.kind === 'visual' ? [c] : [])} label="What changed in the checkout"/>
       </Chapter>
 
-      <Chapter id="outcome" tone="dark" className="chapter--photo" eyebrow="What’s next."
+      <Chapter id="outcome" tone="dark" photo="/images/bershka-manchester.webp" eyebrow="What’s next."
         title="Open questions."
         intro={<><strong>The prototype shows the proposed flow.</strong> Testing with shoppers and working hardware would establish whether it reduces confusion and requests for help.</>}
         action={<a className="btn btn--light" href={PROTOTYPE} target="_blank" rel="noreferrer">Explore the full prototype<ArrowRight aria-hidden="true"/></a>}>
