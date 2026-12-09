@@ -4,7 +4,7 @@
    iPhone product page. The data comes from the components the preview page already uses. */
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
 import { shoppers, heuristics } from './bershka-research';
 import { points, Shot } from './bershka-account-options';
 
@@ -27,28 +27,45 @@ export function AltSubnav({ title, href, cta }: { title: string; href: string; c
 }
 
 /* ───────────── Icon cards (Apple: environment / values) ─────────────
-   One white card per shopper group: a small icon, one sentence, and a plus that opens the details in place. */
+   One white card per shopper group: a small icon, one sentence and a plus. The plus opens the details
+   in a modal, like Apple's: a large white card over a dimmed, blurred page. */
 export function AltShopperCards() {
   const [open, setOpen] = useState<number | null>(null);
-  return <ul className="alt-icards" aria-label="Shopper groups">
-    {shoppers.map(({ icon: Icon, name, who, need, broke, fix }, i) => {
-      const isOpen = open === i;
-      const id = `alt-shopper-${i}`;
-      return <li key={name} className="alt-icard" data-open={isOpen}>
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const show = (index: number, button: HTMLButtonElement) => {
+    opener.current = button;
+    setOpen(index);
+    dialog.current?.showModal();
+  };
+  const close = () => dialog.current?.close();
+  const current = open === null ? null : shoppers[open];
+  const CurrentIcon = current?.icon;
+  return <>
+    <ul className="alt-icards" aria-label="Shopper groups">
+      {shoppers.map(({ icon: Icon, name, who }, i) => <li key={name} className="alt-icard">
         <Icon className="alt-icard__icon" aria-hidden="true" strokeWidth={1.6}/>
         <h4><b>{name}.</b> {who}</h4>
-        <dl id={id} className="alt-icard__more" hidden={!isOpen}>
-          <div><dt>Needs</dt><dd>{need}</dd></div>
-          <div data-kind="issue"><dt>Where it broke</dt><dd>{broke}</dd></div>
-          <div data-kind="fix"><dt>In the redesign</dt><dd>{fix}</dd></div>
-        </dl>
-        <button type="button" className="alt-plus" aria-expanded={isOpen} aria-controls={id}
-          aria-label={isOpen ? `Close ${name}` : `More about ${name.toLowerCase()}`} onClick={() => setOpen(isOpen ? null : i)}>
+        <button type="button" className="alt-plus" aria-haspopup="dialog" aria-label={`More about ${name.toLowerCase()}`}
+          onClick={event => show(i, event.currentTarget)}>
           <Plus aria-hidden="true" strokeWidth={2.4}/>
         </button>
-      </li>;
-    })}
-  </ul>;
+      </li>)}
+    </ul>
+    <dialog ref={dialog} className="alt-modal" aria-labelledby="alt-modal-title"
+      onClose={() => { setOpen(null); opener.current?.focus(); }}
+      onClick={event => { if (event.target === event.currentTarget) close(); }}>
+      {current && CurrentIcon && <div className="alt-modal__card">
+        <button type="button" className="alt-modal__close" aria-label="Close" onClick={close}><X aria-hidden="true" strokeWidth={2.6}/></button>
+        <CurrentIcon className="alt-modal__icon" aria-hidden="true" strokeWidth={1.5}/>
+        <h3 id="alt-modal-title">{current.name}</h3>
+        <p className="alt-modal__lede">{current.who}</p>
+        <div className="alt-modal__part"><h4>What they needed.</h4><p>{current.need}</p></div>
+        <div className="alt-modal__part"><h4>Where it broke.</h4><p>{current.broke}</p></div>
+        <div className="alt-modal__part"><h4>In the redesign.</h4><p>{current.fix}</p></div>
+      </div>}
+    </dialog>
+  </>;
 }
 
 /* ───────────── Compare box (Apple: "Compare with") ─────────────

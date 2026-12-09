@@ -460,12 +460,6 @@ body:has(.site-nav-shell[data-hidden='false']) .alt-subnav { opacity: 0; transla
 .alt-icard__icon { width: 34px; height: 34px; color: var(--c-positive); }
 .alt-icard h4 { font-size: clamp(19px, 1.6vw, 22px); font-weight: var(--fw-body); line-height: 1.3; letter-spacing: var(--ls-h4); color: var(--c-muted); text-wrap: pretty; }
 .alt-icard h4 b { font-weight: var(--fw-title); color: var(--c-ink); }
-.alt-icard__more { display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid var(--c-line); }
-.alt-icard__more[hidden] { display: none; }
-.alt-icard__more dt { font-size: 12px; font-weight: var(--fw-strong); color: var(--c-ink); }
-.alt-icard__more [data-kind='issue'] dt { color: #c2362f; }
-.alt-icard__more [data-kind='fix'] dt { color: var(--c-positive-ink); }
-.alt-icard__more dd { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--c-muted); }
 .alt-icard .alt-plus { position: absolute; right: 22px; bottom: 22px; }
 @media (max-width: 1068px) { .alt-icards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .alt-icards { grid-template-columns: 1fr; } .alt-icard { min-height: 0; } }
@@ -546,3 +540,25 @@ body:has(.site-nav-shell[data-hidden='false']) .alt-subnav { opacity: 0; transla
 .alt-faq__item[open] summary svg { rotate: 180deg; }
 .alt-faq__item summary:focus-visible { outline: 2px solid var(--c-positive); outline-offset: 4px; border-radius: 6px; }
 .alt-faq__answer { max-width: 68ch; padding-bottom: 28px; font-size: 17px; line-height: 1.55; color: var(--c-muted); }
+
+/* Modal (Apple: the card that opens from a plus). Native <dialog>, so Esc, focus trapping and the top layer come free. */
+.alt-modal { width: min(816px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 28px;
+  background: var(--c-surface); color: var(--c-ink); overflow: auto; overscroll-behavior: contain; }
+.alt-modal::backdrop { background: rgb(0 0 0 / .48); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); }
+.alt-modal[open] { animation: alt-modal-in .45s cubic-bezier(.2, .8, .2, 1); }
+.alt-modal[open]::backdrop { animation: alt-backdrop-in .35s ease; }
+@keyframes alt-modal-in { from { opacity: 0; translate: 0 24px; scale: .98; } }
+@keyframes alt-backdrop-in { from { opacity: 0; } }
+.alt-modal__card { position: relative; display: grid; gap: 28px; padding: clamp(56px, 7vw, 88px) clamp(28px, 7vw, 76px) clamp(48px, 6vw, 76px); }
+.alt-modal__close { position: sticky; top: 0; justify-self: end; display: grid; place-items: center; width: 36px; height: 36px; margin: calc(-1 * clamp(36px, 5vw, 60px)) calc(-1 * clamp(8px, 4vw, 52px)) -64px 0;
+  padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--c-ink); color: var(--c-bg); }
+.alt-modal__close svg { width: 18px; height: 18px; }
+.alt-modal__close:hover { background: color-mix(in srgb, var(--c-ink) 82%, var(--c-bg)); }
+.alt-modal__close:focus-visible { outline: 2px solid var(--c-positive); outline-offset: 3px; }
+.alt-modal__icon { width: 44px; height: 44px; color: var(--c-positive); }
+.alt-modal h3 { margin-top: -12px; font-size: clamp(40px, 5vw, 56px); font-weight: var(--fw-display); line-height: 1.05; letter-spacing: var(--ls-display); }
+.alt-modal__lede { margin-top: -16px; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.35; letter-spacing: var(--ls-h4); color: var(--c-muted); }
+.alt-modal__part h4 { font-size: 17px; font-weight: var(--fw-strong); line-height: 1.5; }
+.alt-modal__part p { max-width: 60ch; font-size: 17px; line-height: 1.6; color: var(--c-ink-2); text-wrap: pretty; }
+body:has(.alt-modal[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .alt-modal[open], .alt-modal[open]::backdrop { animation: none; } }
