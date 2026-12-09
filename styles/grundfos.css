@@ -250,11 +250,6 @@
 .gfv-ms i:nth-child(3) { background: #00a4ef; } .gfv-ms i:nth-child(4) { background: #ffb900; }
 .gfv-status svg { width: 14px; height: 14px; color: #008cff; }
 .gfv-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #01002c; color: #fff; font-size: 13px; font-weight: var(--fw-strong); }
-.gfv-plan { display: block; width: 100%; height: auto; font: 600 11px/1 inherit; }
-.gfv-plan text { text-anchor: middle; fill: var(--c-muted); }
-.gfv-plan__floor { fill: var(--c-surface); }
-.gfv-plan__room { fill: var(--c-bg); stroke: var(--c-line); }
-.gfv-plan__target { fill: #008cff; }
-.gfv-plan .gfv-plan__label { fill: #fff; font-weight: 700; }
-.gfv-plan__route { fill: none; stroke: #008cff; stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }
-.gfv-plan__you { fill: #01002c; stroke: #fff; stroke-width: 2.5; }
+.gfv-mapcard { padding: 10px 10px 14px; }
+.gfv-mapcard img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.gfv-mapcard .cv-row__text { padding: 0 6px; }
