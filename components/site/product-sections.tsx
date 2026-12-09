@@ -292,3 +292,26 @@ export function PickerPanel({ title, pickerLabel, options }: { title: ReactNode;
     </ul>
   </div>;
 }
+
+/* ───────────── Persona (Tessera: "Who it's for") ─────────────
+   A photo tile beside the person's goals and frustrations, closed by a quote from the research. */
+export function Persona({ photo, name, role, tags, goals, frustrations, quote, note }: {
+  photo: ReactNode; name: string; role: string; tags: string[];
+  goals: { title: string; figure?: string }[]; frustrations: string[];
+  quote?: { text: string; cite: string }; note: string;
+}) {
+  return <div className="ts-persona">
+    <div className="ts-persona__photo">{photo}<span className="ts-chip ts-persona__chip"><span><b>Composite persona</b><small>Built from the research</small></span></span></div>
+    <div className="ts-persona__body">
+      <h3>{name}</h3>
+      <p className="ts-persona__role">{role}</p>
+      <ul className="ts-persona__tags">{tags.map(t => <li key={t}>{t}</li>)}</ul>
+      <div className="ts-persona__cols">
+        <div><h4>Goals</h4><ul>{goals.map(g => <li key={g.title}>{g.figure && <span>{g.figure}</span>}{g.title}</li>)}</ul></div>
+        <div><h4>Frustrations</h4><ul className="ts-persona__pains">{frustrations.map(f => <li key={f}>{f}</li>)}</ul></div>
+      </div>
+      {quote && <blockquote className="ts-persona__quote">“{quote.text}”<cite>{quote.cite}</cite></blockquote>}
+      <p className="ts-persona__note">{note}</p>
+    </div>
+  </div>;
+}
