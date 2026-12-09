@@ -122,3 +122,22 @@
 .gx-bench__take { padding-top: 12px; border-top: 1px solid var(--c-line); font-size: 15px; line-height: 1.4; font-weight: var(--fw-strong); text-wrap: pretty; }
 .gx-bench__take small { display: block; margin-bottom: 4px; font-size: 13px; font-weight: var(--fw-strong); color: var(--c-positive-ink); }
 @media (max-width: 834px) { .gx-bench { grid-template-columns: 1fr; } }
+
+.gx-iphone--sm { width: 290px; height: 610px; }
+@media (max-width: 500px) { .gx-iphone--sm { width: 270px; height: 570px; } }
+
+/* The guide: a list of parts beside the phone */
+.gx-tour { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 6vw, 96px); }
+.gx-tour__list { display: grid; gap: 4px; max-width: 460px; }
+.gx-tour__item { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 16px; padding: 16px 18px; border: 0; border-radius: 18px; background: none; text-align: left; color: var(--c-muted); transition: background .2s ease, color .2s ease; }
+.gx-tour__item:hover { color: var(--c-ink); }
+.gx-tour__item[aria-selected='true'] { background: var(--c-surface); color: var(--c-ink); }
+.gx-tour__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--c-surface); }
+.gx-tour__item[aria-selected='true'] .gx-tour__icon { background: var(--c-ink); color: var(--c-bg); }
+.gx-tour__icon svg { width: 20px; height: 20px; }
+.gx-tour__text { display: grid; gap: 4px; padding-top: 10px; }
+.gx-tour__text b { font-size: 19px; font-weight: var(--fw-title); letter-spacing: var(--ls-h4); }
+.gx-tour__text span { font-size: 15px; line-height: 1.45; color: var(--c-muted); text-wrap: pretty; }
+.gx-tour .gx-showcase__open { margin: 14px 0 0 18px; }
+@media (max-width: 834px) { .gx-tour { grid-template-columns: 1fr; justify-items: center; } .gx-tour__phone { order: -1; } .gx-tour__list { width: 100%; } }
+@media (max-width: 500px) { .gx-sheet th:nth-child(3), .gx-sheet td:nth-child(3) { display: none; } .gx-sheet { padding: 12px; } .gx-sheet th, .gx-sheet td { padding: 7px 8px; } }

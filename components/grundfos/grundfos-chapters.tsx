@@ -73,7 +73,9 @@ export function SheetToPhoneBanner() {
       </table>
     </div>}
     bridge={<><span>Power Apps</span><ArrowRight aria-hidden="true"/></>}
-    right={<PhoneList room={room}/>}/></div>;
+    right={<IPhone small day="Today" alert={step === 1} banner="Market Outlook and Growth is now in B4."
+      rows={morning.map(row => ({ time: row.time, kind: row.moved ? 'Keynote' : 'Session', title: row.title,
+        room: row.moved ? room : row.room, was: row.moved && room !== row.room ? row.room : undefined }))}/>}/></div>;
 }
 
 /* ───────────── Testing: one fragment of the registration screen per change ───────────── */
@@ -97,19 +99,24 @@ const tuesday = [
   { time: '14:15 – 15:00', kind: 'Session', title: 'Regional Update: EMEA', room: 'C2' },
   { time: '15:15 – 16:00', kind: 'Session', title: 'Product Roadmap 2020+', room: 'A2' },
 ];
-function GuidePhone() {
-  const [ref, inView] = useInView<HTMLDivElement>();
-  return <div ref={ref} className="gx-iphone" data-in={inView} aria-hidden="true">
+type PhoneRow = { time: string; kind: string; title: string; room: string; was?: string };
+/** A proper iPhone with the guide's day list; the banner slides in when `alert` is on. */
+function IPhone({ day, rows, banner, alert, small = false }: { day: string; rows: PhoneRow[]; banner: string; alert: boolean; small?: boolean }) {
+  return <div className={`gx-iphone${small ? ' gx-iphone--sm' : ''}`} data-in={alert} aria-hidden="true">
     <div className="gx-iphone__screen">
       <div className="gx-iphone__status"><span>9:41</span><i className="gx-iphone__island"/><span className="gx-iphone__icons"><b/><b/><b/></span></div>
-      <div className="gx-iphone__banner"><BellRing/><span><b>Room change</b>Partnerships for Impact is now in B4.</span><small>now</small></div>
-      <p className="gx-iphone__day">Tuesday 8 May</p>
-      <ol>{tuesday.map(row => <li key={row.title} data-moved={!!row.was}>
+      <div className="gx-iphone__banner"><BellRing/><span><b>Room change</b>{banner}</span><small>now</small></div>
+      <p className="gx-iphone__day">{day}</p>
+      <ol>{rows.map(row => <li key={row.title} data-moved={!!row.was}>
         <small>{row.kind}</small><b>{row.title}</b>
         <span><time>{row.time}</time><em>{row.was && <s>{row.was}</s>}{row.room}</em></span>
       </li>)}</ol>
     </div>
   </div>;
+}
+function GuidePhone() {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  return <div ref={ref}><IPhone day="Tuesday 8 May" rows={tuesday} banner="Partnerships for Impact is now in B4." alert={inView}/></div>;
 }
 export function PaperAndPhone() {
   return <div className="gx-duo">
@@ -120,8 +127,7 @@ export function PaperAndPhone() {
   </div>;
 }
 
-/* ───────────── The guide, in the same showcase as the Bershka kiosk ─────────────
-   The live reconstruction in the middle, a dark tab bar below and one sentence under it. */
+/* ───────────── The guide: the parts as a list, the live reconstruction beside it ───────────── */
 const tour = [
   { view: 'today', label: 'Today', icon: Home, copy: 'Opens on the day’s agenda. Select a session for its time, speaker and venue map.' },
   { view: 'week', label: 'Week', icon: CalendarDays, copy: 'Grouped by day and location; inside each day, morning, afternoon and evening.' },
@@ -135,18 +141,16 @@ export function GuideShowcase() {
   const [ref, inView] = useInView<HTMLDivElement>();
   useEffect(() => { if (inView) setLoad(true); }, [inView]);
   const item = tour[index];
-  return <div ref={ref} className="kiosk-showcase container gx-showcase">
-    <div className="gx-showcase__frame">
-      {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=band&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
-    </div>
-    <div className="kiosk-showcase__tabs" role="tablist" aria-label="Parts of the guide">
-      {tour.map((t, i) => { const Icon = t.icon; return <button key={t.view} type="button" role="tab" className="kiosk-showcase__tab" aria-selected={i === index} onClick={() => setIndex(i)}>
-        <Icon aria-hidden="true" strokeWidth={1.7}/><span>{t.label}</span>
+  return <div ref={ref} className="container gx-tour">
+    <div className="gx-tour__list" role="tablist" aria-label="Parts of the guide" aria-orientation="vertical">
+      {tour.map((t, i) => { const Icon = t.icon; const on = i === index; return <button key={t.view} type="button" role="tab" aria-selected={on} className="gx-tour__item" onClick={() => setIndex(i)}>
+        <span className="gx-tour__icon"><Icon aria-hidden="true" strokeWidth={1.8}/></span>
+        <span className="gx-tour__text"><b>{t.label}</b>{on && <span>{t.copy}</span>}</span>
       </button>; })}
+      <a className="gx-showcase__open" href={`/work/grundfos/prototype/?view=${item.view}`}>Open {item.label} full screen<ChevronRight aria-hidden="true"/></a>
     </div>
-    <div className="kiosk-showcase__caption" aria-live="polite">
-      <p className="kiosk-story__meta"><span data-kind="solution">Live</span>{item.label}</p>
-      <p>{item.copy} <a className="gx-showcase__open" href={`/work/grundfos/prototype/?view=${item.view}`}>Open full screen<ChevronRight aria-hidden="true"/></a></p>
+    <div className="gx-showcase__frame gx-tour__phone">
+      {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=band&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
     </div>
   </div>;
 }
