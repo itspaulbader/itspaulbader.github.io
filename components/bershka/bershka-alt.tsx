@@ -68,33 +68,24 @@ export function AltShopperCards() {
   </>;
 }
 
-/* ───────────── Compare box (Apple: "Compare with") ─────────────
-   A rounded panel: three large figures, then a dropdown that narrows the issues to one heuristic. */
+/* ───────────── Top problems ─────────────
+   The heuristic review in three plain sentences: the three heuristics that held half of the 48 issues. */
+const topProblems = [
+  { count: 10, title: 'The kiosk didn’t say what was happening.', heuristic: 'Visibility of system status' },
+  { count: 8, title: 'Shoppers couldn’t change course.', heuristic: 'User control and freedom' },
+  { count: 6, title: 'Too much on screen at once.', heuristic: 'Minimalist design' },
+];
+
 export function AltHeuristicBox() {
-  const [pick, setPick] = useState('all');
-  const shown = pick === 'all' ? heuristics : heuristics.filter(h => h.name === pick);
-  return <div className="alt-box">
-    <dl className="alt-box__stats">
-      <div><dt>Screens reviewed</dt><dd>16</dd></div>
-      <div><dt>Issues found</dt><dd>48</dd></div>
-      <div><dt>Rated critical</dt><dd>27</dd></div>
-    </dl>
-    <div className="alt-box__filter">
-      <label htmlFor="alt-heuristic">Show</label>
-      <span className="alt-select">
-        <select id="alt-heuristic" value={pick} onChange={event => setPick(event.target.value)}>
-          <option value="all">All ten heuristics</option>
-          {heuristics.map(h => <option key={h.name} value={h.name}>{h.name}</option>)}
-        </select>
-        <ChevronDown aria-hidden="true" strokeWidth={2}/>
-      </span>
-    </div>
-    <ul className="alt-box__list" aria-live="polite">
-      {shown.map(h => <li key={h.name}>
-        <strong>{h.count}</strong>
-        <span><b>{h.name}.</b> For example: {h.example.toLowerCase()}.</span>
+  return <div className="alt-top">
+    <ol className="alt-top__list">
+      {topProblems.map(problem => <li key={problem.heuristic}>
+        <p className="alt-top__count">{problem.count} issues</p>
+        <h4>{problem.title}</h4>
+        <p className="alt-top__heuristic">{problem.heuristic}</p>
       </li>)}
-    </ul>
+    </ol>
+    <p className="alt-top__rest">The other {heuristics.reduce((sum, h) => sum + h.count, 0) - topProblems.reduce((sum, p) => sum + p.count, 0)} were spread across seven more heuristics.</p>
   </div>;
 }
 
