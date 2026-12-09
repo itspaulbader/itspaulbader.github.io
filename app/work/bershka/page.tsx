@@ -10,6 +10,7 @@ import { ResearchNote } from '@/components/bershka/bershka-journey';
 import { BershkaChapters, KioskShowcase, KioskStory } from '@/components/bershka/bershka-chapters';
 import { BershkaIssueRail } from '@/components/bershka/bershka-issue-rail';
 import { AltShopperCards, AltHeuristicBox, AltAccountCompare, AltCardCarousel, AltQuestions } from '@/components/bershka/bershka-alt';
+import { CaseTimeline } from '@/components/site/product-sections';
 import { type Feature } from '@/components/site/feature-grid';
 import { TrayVisual, ReviewVisual, BagVisual, TaxFreeVisual, AlarmVisual, ReceiptVisual } from '@/components/bershka/bershka-change-visuals';
 
@@ -56,6 +57,18 @@ export default function BershkaCase() {
     ]}/>
 
     <BershkaChapters>
+      <Chapter id="structure" eyebrow="Case structure."
+        title="From the shop floor to a prototype."
+        intro={<><strong>An independent redesign in five phases.</strong> Each one handed the next something to build on.</>}>
+        <div className="container"><CaseTimeline label="Project phases" items={[
+          { phase: 'Observation', title: 'Three months in store.', text: 'Working at Bershka, beside the self-checkout.' },
+          { phase: 'Reconstruction', title: '17 states rebuilt.', text: 'The original checkout, from reference photos.' },
+          { phase: 'Review', title: '48 issues found.', text: 'Every screen against ten usability heuristics.' },
+          { phase: 'Redesign', title: 'Eight states.', text: 'Clothes first, then account and receipt.' },
+          { phase: 'Prototype', title: 'Tray to exit.', text: 'A clickable kiosk, ready to test with shoppers.' },
+        ]}/></div>
+      </Chapter>
+
       <Chapter id="research" tone="band" eyebrow="The problem."
         title="Shoppers needed help with more than payment."
         intro={<><strong>During three months working at Bershka,</strong> I saw customers hesitate at account choices, backtrack through checkout and miss instructions after payment. I reconstructed the checkout from reference photos, mapped it against what I saw on the shop floor and reviewed every screen against usability heuristics.</>}

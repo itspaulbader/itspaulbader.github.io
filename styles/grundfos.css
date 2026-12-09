@@ -63,31 +63,21 @@
 .gx-frag__tip { position: relative; padding: 10px 12px; border-radius: 10px; background: var(--gx-navy); color: #fff; font-size: 12px; line-height: 1.35; }
 .gx-frag__tip::before { content: ''; position: absolute; top: -5px; left: 92px; width: 10px; height: 10px; rotate: 45deg; background: inherit; }
 
-/* The guide viewer ("Design."): pills on the left, the live phone on the right. */
-.gx-viewer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 6vw, 96px); padding: clamp(28px, 4vw, 56px) clamp(24px, 5vw, 80px); border-radius: var(--r-lg); background: var(--c-band); }
-.chapter--band .gx-viewer { background: var(--c-surface); }
-.gx-viewer__pills { display: grid; justify-items: start; gap: 12px; list-style: none; }
-.gx-viewer__pills button { display: flex; align-items: flex-start; gap: 12px; max-width: 340px; padding: 10px 20px 10px 10px; border: 0; border-radius: 28px; text-align: left; cursor: pointer;
-  background: var(--c-surface); color: var(--c-ink); font: inherit; box-shadow: inset 0 0 0 1px var(--c-line); transition: background .2s; }
-.chapter--band .gx-viewer__pills button { background: var(--c-band); }
-.gx-viewer__pills button[aria-expanded='true'] { padding-block: 14px 16px; }
-.gx-viewer__pills button:focus-visible { outline: 2px solid var(--c-positive); outline-offset: 3px; }
-.gx-viewer__icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c-ink); color: var(--c-bg); }
-.gx-viewer__icon svg { width: 15px; height: 15px; stroke-width: 2.6; }
-.gx-viewer__text { display: grid; gap: 6px; padding-top: 4px; font-size: 17px; }
-.gx-viewer__text b { font-weight: var(--fw-strong); }
-.gx-viewer__text span { font-size: 15px; line-height: 1.45; color: var(--c-muted); animation: ap-fade .35s ease; }
-.gx-viewer__stage { display: grid; justify-items: center; gap: 16px; }
-.gx-viewer__frame { width: min(380px, 78vw); aspect-ratio: 419 / 875; }
-.gx-viewer__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-.gx-viewer__open { display: inline-flex; align-items: center; font-size: 15px; font-weight: var(--fw-strong); color: var(--c-positive-ink); }
-.gx-viewer__open svg { width: 16px; height: 16px; }
-@media (max-width: 834px) {
-  .gx-viewer { grid-template-columns: 1fr; padding-inline: 20px; }
-  .gx-viewer__pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
-  .gx-viewer__pills button { flex: none; padding-block: 8px; }
-  .gx-viewer__pills button[aria-expanded='true'] { padding-block: 8px; }
-  .gx-viewer__text span { display: none; }
-}
+/* Paper beside phone, in the problem chapter's panel. */
+.gx-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.gx-duo figure { display: grid; grid-template-rows: 1fr auto; gap: 20px; padding: clamp(24px, 3vw, 40px); border-radius: 18px; background: var(--c-band); }
+.gx-duo__stage { display: grid; place-items: center; min-height: 360px; }
+.gx-duo figcaption { font-size: 16px; line-height: 1.45; color: var(--c-muted); }
+.gx-duo figcaption b { color: var(--c-ink); font-weight: var(--fw-strong); }
+@media (max-width: 834px) { .gx-duo { grid-template-columns: 1fr; } .gx-duo__stage { min-height: 0; } }
+
+/* The guide showcase: Bershka's kiosk showcase with a phone. */
+.gx-showcase__frame { width: min(380px, 82vw); aspect-ratio: 419 / 875; }
+.gx-showcase__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gx-showcase__open { display: inline-flex; align-items: center; font-weight: var(--fw-strong); color: var(--c-positive-ink); white-space: nowrap; }
+.gx-showcase__open svg { width: 16px; height: 16px; }
 
 @media (prefers-reduced-motion: reduce) { .gx-toast, .gx-paper li::after { transition: none; } }
+
+.gx-dialog-visual { display: grid; place-items: center; padding: 32px; border-radius: 18px; background: var(--c-band); }
+.chapter:not(.chapter--band) .ap-split { background: var(--c-band); }
