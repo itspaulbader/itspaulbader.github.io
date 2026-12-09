@@ -71,21 +71,80 @@ export function AltShopperCards() {
 /* ───────────── Top problems ─────────────
    The heuristic review in three plain sentences: the three heuristics that held half of the 48 issues. */
 const topProblems = [
-  { count: 10, title: 'The kiosk didn’t say what was happening.', heuristic: 'Visibility of system status' },
-  { count: 8, title: 'Shoppers couldn’t change course.', heuristic: 'User control and freedom' },
-  { count: 6, title: 'Too much on screen at once.', heuristic: 'Minimalist design' },
-];
+  { count: 10, title: 'The kiosk didn’t say what was happening.', heuristic: 'Visibility of system status',
+    examples: [
+      ['Payment', 'No instruction for the card terminal, and no sign of when it was ready.'],
+      ['Processing', 'No meaningful progress while the payment went through.'],
+      ['Basket', 'Only a total, not what had been scanned.'],
+      ['Thank you', 'The last screen didn’t explain the steps left: the alarm tags and the bag.'],
+    ],
+    fix: 'Every step says what is happening and what to do next. The terminal shows when it is ready, in Bershka’s blue.' },
+  { count: 8, title: 'Shoppers couldn’t change course.', heuristic: 'User control and freedom',
+    examples: [
+      ['Account choice', 'An account decision came before the purchase.'],
+      ['Guest receipt', 'Choosing no account still asked for an email or phone number.'],
+      ['Tax free', 'The question came after payment, once the receipt was already printing.'],
+      ['Help', 'Tax free checkout depended on finding a colleague.'],
+    ],
+    fix: 'Items come first. Account and receipt are one optional step, and tax free is asked before paying, with help on screen.' },
+  { count: 6, title: 'Too much on screen at once.', heuristic: 'Minimalist design',
+    examples: [
+      ['Privacy', 'Privacy copy took over the screen and hid the task.'],
+      ['Create account', 'The keyboard filled most of the form.'],
+      ['Bags', 'Tapping a bag opened a large photo instead of choosing it.'],
+    ],
+    fix: 'Each screen holds one task. Bags are added with a stepper in place, with no detour through a photo.' },
+] as const;
 
 export function AltHeuristicBox() {
+  const [open, setOpen] = useState<number | 'all' | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const show = (which: number | 'all', button: HTMLButtonElement) => {
+    opener.current = button;
+    setOpen(which);
+    dialog.current?.showModal();
+  };
+  const close = () => dialog.current?.close();
+  const total = heuristics.reduce((sum, h) => sum + h.count, 0);
+  const rest = total - topProblems.reduce((sum, p) => sum + p.count, 0);
+  const current = typeof open === 'number' ? topProblems[open] : null;
   return <div className="alt-top">
     <ol className="alt-top__list">
-      {topProblems.map(problem => <li key={problem.heuristic}>
+      {topProblems.map((problem, i) => <li key={problem.heuristic}>
         <p className="alt-top__count">{problem.count} issues</p>
         <h4>{problem.title}</h4>
         <p className="alt-top__heuristic">{problem.heuristic}</p>
+        <button type="button" className="alt-plus" aria-haspopup="dialog" aria-label={`More about ${problem.heuristic.toLowerCase()}`}
+          onClick={event => show(i, event.currentTarget)}>
+          <Plus aria-hidden="true" strokeWidth={2.4}/>
+        </button>
       </li>)}
     </ol>
-    <p className="alt-top__rest">The other {heuristics.reduce((sum, h) => sum + h.count, 0) - topProblems.reduce((sum, p) => sum + p.count, 0)} were spread across seven more heuristics.</p>
+    <p className="alt-top__rest">The other {rest} were spread across seven more heuristics.{' '}
+      <button type="button" className="alt-top__all" aria-haspopup="dialog" onClick={event => show('all', event.currentTarget)}>See all ten</button>
+    </p>
+    <dialog ref={dialog} className="alt-modal" aria-labelledby="alt-top-title"
+      onClose={() => { setOpen(null); opener.current?.focus(); }}
+      onClick={event => { if (event.target === event.currentTarget) close(); }}>
+      {open !== null && <div className="alt-modal__card">
+        <button type="button" className="alt-modal__close" aria-label="Close" onClick={close}><X aria-hidden="true" strokeWidth={2.6}/></button>
+        {current ? <>
+          <p className="alt-modal__eyebrow">{current.heuristic} · {current.count} issues</p>
+          <h3 id="alt-top-title">{current.title}</h3>
+          <div className="alt-modal__part"><h4>Where it happened.</h4>
+            <ul className="alt-modal__list">{current.examples.map(([screen, text]) => <li key={screen + text}><b>{screen}.</b> {text}</li>)}</ul>
+          </div>
+          <div className="alt-modal__part"><h4>In the redesign.</h4><p>{current.fix}</p></div>
+        </> : <>
+          <p className="alt-modal__eyebrow">{total} issues · 16 screens</p>
+          <h3 id="alt-top-title">All ten heuristics.</h3>
+          <ol className="alt-modal__counts">{heuristics.map(h => <li key={h.name}>
+            <span><b>{h.name}</b><small>{h.example}.</small></span><strong>{h.count}</strong>
+          </li>)}</ol>
+        </>}
+      </div>}
+    </dialog>
   </div>;
 }
 
