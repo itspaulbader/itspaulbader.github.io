@@ -29,7 +29,7 @@ export const shoppers: { icon: LucideIcon; name: string; who: string; need: stri
     what the group needed, where the original failed them and what the redesign does instead. */
 export function ShopperTypes() {
   const [open, setOpen] = useState<number | null>(null);
-  return <ul className="shoppers" aria-label="Shopper groups" data-reveal>
+  return <ul className="shoppers" aria-label="Kiosk user groups" data-reveal>
     {shoppers.map(({ icon: Icon, name, who, need, broke, fix }, i) => {
       const isOpen = open === i;
       const id = `shopper-${i}`;

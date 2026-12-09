@@ -63,8 +63,8 @@ export default function BershkaAlt() {
         intro={<><strong>During three months working at Bershka,</strong> I saw customers hesitate at account choices, backtrack through checkout and miss instructions after payment. I reconstructed the checkout from reference photos, mapped it against what I saw on the shop floor and reviewed every screen against usability heuristics.</>}
         action={<ResearchNote/>}>
         <div className="container"><div className="chapter__panel"><BershkaFlowMap bare/></div></div>
-        <ChapterStep id="shoppers" title="One screen, four kinds of shopper."
-          intro={<p className="chapter__step-intro">A self-checkout serves everyone who walks in. From the shop floor, four groups stood out, each with a different need.</p>}>
+        <ChapterStep id="shoppers" title="One screen, four kinds of user."
+          intro={<p className="chapter__step-intro">A self-checkout serves everyone who walks in, and the staff who step in when it can’t. From the shop floor, four groups stood out, each with a different need.</p>}>
           <div className="container"><AltShopperCards/></div>
         </ChapterStep>
         <ChapterStep id="heuristics" title="48 issues across 16 screens."
