@@ -4,7 +4,7 @@
    from components/site/product-sections.tsx. Styles: styles/grundfos.css. */
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BellRing, CalendarDays, ChevronRight, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
+import { ArrowRight, BellRing, CalendarDays, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
 import { SplitBanner } from '@/components/site/product-sections';
 
 function useInView<T extends HTMLElement>() {
@@ -147,7 +147,6 @@ export function GuideShowcase() {
         <span className="gx-tour__icon"><Icon aria-hidden="true" strokeWidth={1.8}/></span>
         <span className="gx-tour__text"><b>{t.label}</b>{on && <span>{t.copy}</span>}</span>
       </button>; })}
-      <a className="gx-showcase__open" href={`/work/grundfos/prototype/?view=${item.view}`}>Open {item.label} full screen<ChevronRight aria-hidden="true"/></a>
     </div>
     <div className="gx-showcase__frame gx-tour__phone">
       {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=band&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
