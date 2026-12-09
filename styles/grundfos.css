@@ -141,3 +141,10 @@
 .gx-tour .gx-showcase__open { margin: 14px 0 0 18px; }
 @media (max-width: 834px) { .gx-tour { grid-template-columns: 1fr; justify-items: center; } .gx-tour__phone { order: -1; } .gx-tour__list { width: 100%; } }
 @media (max-width: 500px) { .gx-sheet th:nth-child(3), .gx-sheet td:nth-child(3) { display: none; } .gx-sheet { padding: 12px; } .gx-sheet th, .gx-sheet td { padding: 7px 8px; } }
+
+/* Platform: the phone runs into the panel's bottom edge, cut at about its middle */
+.gx-platform .ap-split { padding-bottom: 0; }
+.gx-platform .ap-split__halves { align-items: end; }
+.gx-platform .ap-split__halves > div:first-child, .gx-platform .ap-split__bridge { align-self: center; padding-bottom: 24px; }
+.gx-cut { height: 400px; overflow: hidden; }
+@media (max-width: 834px) { .gx-cut { height: 380px; } .gx-platform .ap-split__halves > div:first-child, .gx-platform .ap-split__bridge { padding-bottom: 0; } }

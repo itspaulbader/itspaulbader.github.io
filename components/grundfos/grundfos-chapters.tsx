@@ -63,7 +63,7 @@ export function SheetToPhoneBanner() {
     return () => window.clearInterval(timer);
   }, [inView]);
   const room = rooms[step];
-  return <div ref={ref}><SplitBanner eyebrow="Power Apps and Excel" title="Change a cell. Every phone follows."
+  return <div ref={ref} className="gx-platform"><SplitBanner eyebrow="Power Apps and Excel" title="Change a cell. Every phone follows."
     left={<div className="gx-sheet" aria-hidden="true">
       <p className="gx-sheet__label"><FileSpreadsheet/>Programme.xlsx</p>
       <table><thead><tr><th/><th>Session</th><th>Time</th><th>Room</th></tr></thead>
@@ -73,9 +73,9 @@ export function SheetToPhoneBanner() {
       </table>
     </div>}
     bridge={<><span>Power Apps</span><ArrowRight aria-hidden="true"/></>}
-    right={<IPhone small day="Today" alert={step === 1} banner="Market Outlook and Growth is now in B4."
+    right={<div className="gx-cut"><IPhone small day="Today" alert={step === 1} banner="Market Outlook and Growth is now in B4."
       rows={morning.map(row => ({ time: row.time, kind: row.moved ? 'Keynote' : 'Session', title: row.title,
-        room: row.moved ? room : row.room, was: row.moved && room !== row.room ? row.room : undefined }))}/>}/></div>;
+        room: row.moved ? room : row.room, was: row.moved && room !== row.room ? row.room : undefined }))}/></div>}/></div>;
 }
 
 /* ───────────── Testing: one fragment of the registration screen per change ───────────── */
