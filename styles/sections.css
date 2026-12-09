@@ -277,3 +277,9 @@ body:has(.alt-modal[open]) { overflow: hidden; }
 .ts-persona__quote cite { display: block; margin-top: 10px; font-size: 13px; font-style: normal; font-weight: 400; color: var(--c-muted); letter-spacing: 0; }
 .ts-persona__note { margin-top: 20px; font-size: 13px; color: var(--c-muted); }
 @media (max-width: 834px) { .ts-persona { grid-template-columns: 1fr; } .ts-persona__photo { min-height: 0; aspect-ratio: 4 / 3; } .ts-persona__body { padding: 8px; } .ts-persona__cols { grid-template-columns: 1fr; } }
+
+/* iOS status bar (components/site/ios-status.tsx) */
+.ios-status { position: relative; display: flex; justify-content: space-between; align-items: center; height: 54px; padding: 6px 26px 0 34px; color: #000; font-family: -apple-system, 'SF Pro Text', system-ui, 'Segoe UI', Inter, sans-serif; }
+.ios-status__time { font-size: 16px; font-weight: 600; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
+.ios-status__island { position: absolute; top: 11px; left: 50%; translate: -50% 0; width: 32%; max-width: 124px; aspect-ratio: 125 / 37; border-radius: 999px; background: #000; }
+.ios-status__icons { display: flex; align-items: center; gap: 6px; }

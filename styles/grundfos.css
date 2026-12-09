@@ -212,3 +212,10 @@
   .gx-look__pill[aria-selected='true'] { flex: 0 0 min(300px, 78vw); padding: 14px 18px 16px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .gx-look__pill, .gx-look__plus { transition: none; animation: none; } }
+
+/* Status bar at the drawn phones' smaller size */
+.gx-iphone .ios-status { height: 44px; padding: 4px 22px 0 30px; }
+.gx-iphone .ios-status__island { top: 10px; width: 30%; }
+.gx-iphone .ios-status__time { font-size: 14px; }
+.gx-iphone .ios-status__icons { gap: 5px; }
+.gx-iphone .ios-status__icons svg { height: 10.5px; width: auto; }

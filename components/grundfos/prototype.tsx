@@ -1,8 +1,9 @@
 'use client';
 
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { BatteryFull, BriefcaseBusiness, CalendarDays, CheckCircle2, ChevronDown, ChevronLeft, Clock3, Globe2, Home, LogOut, MapPin, Search, Signal, UserRound, UsersRound, Wifi, X } from 'lucide-react';
+import { BriefcaseBusiness, CalendarDays, CheckCircle2, ChevronDown, ChevronLeft, Clock3, Globe2, Home, LogOut, MapPin, Search, UserRound, UsersRound, X } from 'lucide-react';
 import { MediaImage } from '@/components/media-image';
+import { IosStatusBar } from '@/components/site/ios-status';
 import { allEvents, mondaySections, people, searchPeople, todaySections, week, type Day, type GuideEvent, type StartView } from './data';
 
 type Route = { view: Exclude<StartView, 'event' | 'profile'> } | { view: 'day'; day: Day } | { view: 'event'; id: string; origin: 'today' | 'week' } | { view: 'person'; id: string } | { view: 'logout' };
@@ -47,7 +48,7 @@ export function GrundfosPrototype({ initialView = 'today' }: { initialView?: Sta
     return match ? <button className="gf-speaker gf-person-link" onClick={() => go({ view: 'person', id: match.id })}><UserRound aria-hidden="true"/>{item.speaker}</button> : <p className="gf-speaker"><UserRound aria-hidden="true"/>{item.speaker}</p>;
   }
   return <section className="gf-phone" aria-label="Grundfos interactive event guide">
-    <div className="gf-status" aria-hidden="true"><span>10:01</span><span className="gf-notch"><i/><b/></span><span className="gf-status-icons"><Signal/><Wifi/><BatteryFull/></span></div>
+    <IosStatusBar time="10:01" className="gf-ios-status"/>
     <div key={route.view} className="gf-scroll" ref={scroll}>
       {route.view === 'today' && <div className="gf-today"><h2 ref={heading} tabIndex={-1}>Today</h2><Schedule sections={todaySections} scheduleKey="today" prefix={uid} expanded={expanded} setExpanded={setExpanded} onOpen={go}/></div>}
       {route.view === 'week' && <div className="gf-today"><h2 ref={heading} tabIndex={-1}>Week Schedule</h2><div className="gf-week">{week.map(day => <button key={day} onClick={() => go({ view: 'day', day })} aria-label={`View ${day} schedule — ${day === 'Friday' ? 'Bjerringbro & Viborg' : 'Bjerringbro'}`}><MediaImage src={`/images/grundfos/${day.toLowerCase()}.png`} width={346} height={104} alt={`${day} · ${day === 'Friday' ? 'Bjerringbro & Viborg' : 'Bjerringbro'}`}/></button>)}</div></div>}
