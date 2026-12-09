@@ -249,7 +249,12 @@
 .gfv-ms i:nth-child(1) { background: #f25022; } .gfv-ms i:nth-child(2) { background: #7fba00; }
 .gfv-ms i:nth-child(3) { background: #00a4ef; } .gfv-ms i:nth-child(4) { background: #ffb900; }
 .gfv-status svg { width: 14px; height: 14px; color: #008cff; }
-.gfv-map { position: relative; height: 70px; border-radius: 12px; background: var(--c-surface);
-  background-image: linear-gradient(90deg, transparent 46%, var(--c-line) 46% 50%, transparent 50%), linear-gradient(transparent 55%, var(--c-line) 55% 60%, transparent 60%); }
-.gfv-map i { position: absolute; left: 62%; top: 30%; width: 14px; height: 14px; border-radius: 50%; background: #008cff; box-shadow: 0 0 0 5px rgb(0 140 255 / .2); }
 .gfv-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #01002c; color: #fff; font-size: 13px; font-weight: var(--fw-strong); }
+.gfv-plan { display: block; width: 100%; height: auto; font: 600 11px/1 inherit; }
+.gfv-plan text { text-anchor: middle; fill: var(--c-muted); }
+.gfv-plan__floor { fill: var(--c-surface); }
+.gfv-plan__room { fill: var(--c-bg); stroke: var(--c-line); }
+.gfv-plan__target { fill: #008cff; }
+.gfv-plan .gfv-plan__label { fill: #fff; font-weight: 700; }
+.gfv-plan__route { fill: none; stroke: #008cff; stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.gfv-plan__you { fill: #01002c; stroke: #fff; stroke-width: 2.5; }
