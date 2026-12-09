@@ -249,7 +249,9 @@
 .gfv-ms i:nth-child(1) { background: #f25022; } .gfv-ms i:nth-child(2) { background: #7fba00; }
 .gfv-ms i:nth-child(3) { background: #00a4ef; } .gfv-ms i:nth-child(4) { background: #ffb900; }
 .gfv-status svg { width: 14px; height: 14px; color: #008cff; }
-.gfv-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #01002c; color: #fff; font-size: 13px; font-weight: var(--fw-strong); }
 .gfv-mapcard { padding: 10px 10px 14px; }
 .gfv-mapcard img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .gfv-mapcard .cv-row__text { padding: 0 6px; }
+.gfv-person { align-items: flex-start; }
+.gfv-person img { flex: none; width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
+.gfv-person small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 12px; line-height: 1.35; }
