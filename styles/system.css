@@ -322,15 +322,17 @@ html[data-theme='night'] .segmented button[aria-pressed='true'] { background: #4
 .highlight-card[data-place='bottom-left'] h3 { bottom: 0; left: 0; }
 .highlight-card[data-place='bottom-right'] h3 { bottom: 0; right: 0; text-align: right; }
 .highlight-card[data-place='center-left'] h3 { top: 50%; left: 0; translate: 0 -50%; }
-.highlight-card--dark { color: #fff; background: #000; }
-.highlight-card[data-split] img { left: auto; width: 54%; }
+.highlight-card--dark { color: #fff; }
 @media (max-width: 700px) {
-  /* Phones: headline above the photo, the way Apple stacks its tiles. */
+  /* Phones: the photo still fills the card; the headline keeps its spot, full width, smaller. */
   .highlight-slide { flex-basis: min(520px, calc(100vw - 40px)); }
-  .highlight-card { display: flex; flex-direction: column; height: 440px; }
-  .highlight-card--dark { background: #0b0b0c; }
-  .highlight-card h3, .highlight-card[data-place] h3 { position: static; translate: none; order: -1; width: 100%; padding: 24px 24px 18px; font-size: 24px; text-align: left; }
-  .highlight-card img, .highlight-card[data-split] img { position: relative; inset: auto; width: 100%; flex: 1; min-height: 0; object-position: var(--focus-mobile, 62% 50%); }
+  .highlight-card { height: 440px; }
+  .highlight-card h3, .highlight-card[data-place] h3 { width: var(--copy-width-mobile, 100%); padding: 22px; font-size: 24px; }
+  .highlight-card[data-place='top-center'] h3 { width: 100%; left: 0; translate: none; }
+  .highlight-card img { object-position: var(--focus-mobile, var(--focus, 50% 50%)); scale: var(--zoom-mobile, 1); transform-origin: left bottom; }
+  .highlight-card[data-place-mobile] h3 { top: auto; right: auto; bottom: auto; left: auto; translate: none; text-align: left; }
+  .highlight-card[data-place-mobile='bottom-left'] h3 { bottom: 0; left: 0; }
+  .highlight-card[data-place-mobile='bottom-right'] h3 { bottom: 0; right: 0; text-align: right; }
 }
 
 /* ───────────────────────── CTA band (full-bleed photo) ───────────────────────── */
