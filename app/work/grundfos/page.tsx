@@ -69,7 +69,7 @@ export default function GrundfosCase() {
 
     <Chapter id="problem" tone="band" eyebrow="The problem."
       title="The printed programme couldn’t keep up."
-      intro={<><strong>The summit brought together Information Solutions (IS),</strong> with its many departments and teams, and colleagues from the Philippines, the US, China and Europe. It ran on a printed booklet: familiar and easy to carry, but fixed the moment it went to print.</>}>
+      intro={<><strong>The summit brought together Information Solutions (IS),</strong> with its many departments and teams, and colleagues from eight countries: Denmark, Germany, Russia, the United Arab Emirates, China, South Korea, the Philippines and the US. It ran on a printed booklet: familiar and easy to carry, but fixed the moment it went to print.</>}>
       <div className="container"><div className="chapter__panel"><PaperAndPhone/></div></div>
 
       <ChapterStep id="survey" title="What 125 past participants asked for."
