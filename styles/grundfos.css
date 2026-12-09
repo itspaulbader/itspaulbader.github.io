@@ -270,3 +270,10 @@
   .gx-fixes { grid-template-columns: 1fr; gap: 44px; }
   .gx-fix__stage { aspect-ratio: 4 / 3; }
 }
+
+/* Dark mode */
+html[data-theme='night'] .gx-ds__scale b { color: var(--c-ink); }
+html[data-theme='night'] .gx-look__pill { background: #2c2c2e; color: var(--c-ink); }
+html[data-theme='night'] .gx-look__pill:hover { background: #3a3a3c; }
+html[data-theme='night'] .gx-look__pill[aria-selected='true'] { background: #2c2c2e; color: var(--c-muted); }
+html[data-theme='night'] .gx-look__pill[aria-selected='true'] .gx-look__plus { background: #636366; color: #fff; }
