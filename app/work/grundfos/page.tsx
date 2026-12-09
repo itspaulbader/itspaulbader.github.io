@@ -95,19 +95,13 @@ export default function GrundfosCase() {
           photo={<img src="/images/grundfos/sarah-profile.png" alt="Portrait of Sarah" loading="lazy" width={346} height={346}/>}
           name="Sarah"
           role="Head of IT Operations, flying in from the US for the summit."
-          tags={['Visiting from abroad', 'New to the site', 'Back-to-back sessions']}
           goals={[
             { figure: '90%', title: 'Know when a session moves.' },
-            { figure: '75%', title: 'Put names to faces before the first hello.' },
-            { figure: '65%', title: 'Find the right building on a site she doesn’t know.' },
-          ]}
-          frustrations={[
-            'The printed programme still shows the old room after a change.',
-            'Finding a colleague means scanning printed profiles page by page.',
-            'Little time between sessions to work out where to go.',
+            { figure: '75%', title: 'Put names to faces.' },
+            { figure: '65%', title: 'Find the right building.' },
           ]}
           quote={{ text: 'Knowing more about other attendees helps break the ice and makes networking easier.', cite: 'Leaders Summit participant interview' }}
-          note="A composite persona, not a real attendee. Figures are the share of the 125 past participants surveyed who wanted each feature. Photo: the sample profile used in the guide."/></div>
+          note="Share of the 125 past participants surveyed who wanted each feature."/></div>
       </ChapterStep>
       <ChapterStep id="benchmark" title="Three event apps, three lessons."
         intro={<p className="chapter__step-intro">Before designing, I compared how established event apps handle programme changes, networking and wayfinding.</p>}>
