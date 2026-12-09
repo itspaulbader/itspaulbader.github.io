@@ -23,4 +23,4 @@ html:has(.summit-embedded),html:has(.summit-embedded) body{background:var(--c-ba
 html:has(.summit-embedded[data-bg='light']),html:has(.summit-embedded[data-bg='light']) body{background:var(--c-bg)!important}
 .summit-embedded{background:var(--c-band)!important}
 .summit-embedded[data-bg='light']{background:var(--c-bg)!important}
-.summit-embedded .gf-phone{box-shadow:none!important;filter:none!important}
+.summit-embedded .gf-phone{box-shadow:0 0 0 10px #111,0 0 0 12px #59595b,0 0 0 13px #242426!important;filter:none!important}

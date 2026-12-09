@@ -137,7 +137,7 @@ export function GuideShowcase() {
   const item = tour[index];
   return <div ref={ref} className="kiosk-showcase container gx-showcase">
     <div className="gx-showcase__frame">
-      {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=light&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
+      {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=band&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
     </div>
     <div className="kiosk-showcase__tabs" role="tablist" aria-label="Parts of the guide">
       {tour.map((t, i) => { const Icon = t.icon; return <button key={t.view} type="button" role="tab" className="kiosk-showcase__tab" aria-selected={i === index} onClick={() => setIndex(i)}>

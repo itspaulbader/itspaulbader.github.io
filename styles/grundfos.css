@@ -110,3 +110,15 @@
 .chapter:not(.chapter--band) .ap-split { background: var(--c-band); }
 @media (max-width: 500px) { .gx-iphone { width: 280px; height: 600px; padding: 10px; border-radius: 52px; } .gx-iphone__screen { border-radius: 42px; } .gx-iphone__status { padding-inline: 24px; } }
 @media (max-width: 834px) { .gx-duo__stage--phone { height: 430px; } }
+
+/* Benchmark: one compact row of three apps */
+.gx-bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; }
+.gx-bench li { display: grid; align-content: start; gap: 12px; padding: 22px 24px 24px; border-radius: 18px; background: var(--c-surface); }
+.gx-bench__head { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.gx-bench__head .app-logo { border-radius: 8px; }
+.gx-bench__head b { font-weight: var(--fw-strong); }
+.gx-bench__head span { margin-left: auto; font-size: 13px; color: var(--c-muted); }
+.gx-bench__well { font-size: 15px; line-height: 1.45; color: var(--c-muted); text-wrap: pretty; }
+.gx-bench__take { padding-top: 12px; border-top: 1px solid var(--c-line); font-size: 15px; line-height: 1.4; font-weight: var(--fw-strong); text-wrap: pretty; }
+.gx-bench__take small { display: block; margin-bottom: 4px; font-size: 13px; font-weight: var(--fw-strong); color: var(--c-positive-ink); }
+@media (max-width: 834px) { .gx-bench { grid-template-columns: 1fr; } }
