@@ -50,8 +50,8 @@ export default function BershkaCase() {
     </div>
 
     <Highlights items={[
-      { title: 'Working in store showed me where shoppers needed help.', image: '/images/paul-bershka-checkout.jpeg', alt: 'Paul beside the Bershka self-checkout he worked with in store', focusMobile: '54% 40%' , place: 'center-left', copyWidth: '46%', split: true },
-      { title: 'Check your items first. Then choose how to check out.', image: '/images/highlights/bershka-garment-scan.webp', alt: 'Hands placing folded clothes into the recessed scanning basket of the checkout', focusMobile: '62% 58%' , place: 'top-left', focus: '50% 0%', copyWidth: '50%' },
+      { title: 'Working in store showed me where shoppers needed help.', image: '/images/paul-bershka-checkout.jpeg', alt: 'Paul beside the Bershka self-checkout he worked with in store', focusMobile: '54% 40%' , place: 'bottom-right', copyWidth: '30%', focus: '50% 45%', copyWidthMobile: '72%', placeMobile: 'bottom-left', zoomMobile: '1.3' },
+      { title: 'Check your items first. Then choose how to check out.', image: '/images/highlights/bershka-garment-scan.webp', alt: 'Hands placing folded clothes into the recessed scanning basket of the checkout' , place: 'top-left', focus: '50% 0%', copyWidth: '50%', focusMobile: '0% 50%' },
       { title: 'Small frictions added up throughout checkout.', image: '/images/highlights/bershka-bag-counter-v2.webp', alt: 'Original bag selection screen on a wooden store counter beside a Bershka paper bag', focusMobile: '55% center' , place: 'top-center', copyWidth: '70%', focus: '50% 0%' },
       { title: 'Getting a receipt shouldn’t mean creating an account.', image: '/images/highlights/bershka-receipts-v2.webp', alt: 'Overlapping printed Bershka receipts with a curling strip of thermal paper' , place: 'top-left', focus: '50% 0%', copyWidth: '50%' },
     ]}/>
