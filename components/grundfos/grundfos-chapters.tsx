@@ -92,6 +92,21 @@ export function HelpFragment() {
     <span className="gx-frag__tip">Shown on your profile, so colleagues can find you.</span><span className="gx-frag__input">IT Operations</span></div>;
 }
 
+const fixes = [
+  { title: 'Show progress.', saw: 'People asked how long registration would take.', Visual: ProgressFragment },
+  { title: 'Skip what’s optional.', saw: 'Optional steps stood between people and the programme.', Visual: SkipFragment },
+  { title: 'Help where it’s needed.', saw: 'Questions came up at the same points in registration.', Visual: HelpFragment },
+];
+/** The three registration fixes, each shown with what testing showed, all visible at once. */
+export function TestingFixes() {
+  return <ol className="gx-fixes">{fixes.map(({ title, saw, Visual }, i) => <li key={title} className="gx-fix">
+    <div className="gx-fix__stage" aria-hidden="true"><Visual/></div>
+    <p className="gx-fix__n">Fix {i + 1}</p>
+    <h3>{title}</h3>
+    <p className="gx-fix__saw"><span>In testing</span>{saw}</p>
+  </li>)}</ol>;
+}
+
 /* ───────────── Problem panel: the printed page beside the phone ───────────── */
 /** Tuesday 8 May, as printed in the booklet photo; Partnerships for Impact is the session that moved. */
 const tuesday = [
