@@ -6,7 +6,8 @@ import { ThemeToggle } from './theme';
 export type Page = 'home' | 'work' | 'about';
 
 /** Floating pill navigation. Hides while scrolling down, returns on scroll up or focus. */
-export function SiteNav({ page }: { page?: Page }) {
+/** action: an optional button at the end of the pill, e.g. a case study's prototype. */
+export function SiteNav({ page, action }: { page?: Page; action?: { label: string; href: string } }) {
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     let previous = Math.max(0, window.scrollY);
@@ -28,14 +29,17 @@ export function SiteNav({ page }: { page?: Page }) {
   }, []);
 
   return <header className="site-nav-shell" data-hidden={hidden} onFocusCapture={() => setHidden(false)}>
-    <nav aria-label="Main" className="site-nav">
+    <nav aria-label="Main" className={action ? 'site-nav site-nav--action' : 'site-nav'}>
       <a href="/" className="site-nav-brand" aria-label="Paul Bader, home">PB</a>
       <div className="site-nav-links">
         <a href="/" aria-current={page === 'home' ? 'page' : undefined}>Home</a>
         <a href="/#work" aria-current={page === 'work' ? 'page' : undefined}>Work</a>
         <a href="/about" aria-current={page === 'about' ? 'page' : undefined}>About</a>
       </div>
-      <ThemeToggle/>
+      <div className="site-nav-end">
+        <ThemeToggle/>
+        {action && <a className="site-nav-action" href={action.href} target="_blank" rel="noreferrer">{action.label}</a>}
+      </div>
     </nav>
   </header>;
 }

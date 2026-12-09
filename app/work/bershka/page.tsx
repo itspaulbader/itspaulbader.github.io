@@ -9,7 +9,7 @@ import { BershkaFlowMap } from '@/components/bershka/bershka-flow-map';
 import { ResearchNote } from '@/components/bershka/bershka-journey';
 import { BershkaChapters, KioskShowcase, KioskStory } from '@/components/bershka/bershka-chapters';
 import { BershkaIssueRail } from '@/components/bershka/bershka-issue-rail';
-import { AltSubnav, AltShopperCards, AltHeuristicBox, AltAccountCompare, AltCardCarousel, AltQuestions } from '@/components/bershka/bershka-alt';
+import { AltShopperCards, AltHeuristicBox, AltAccountCompare, AltCardCarousel, AltQuestions } from '@/components/bershka/bershka-alt';
 import { type Feature } from '@/components/site/feature-grid';
 import { TrayVisual, ReviewVisual, BagVisual, TaxFreeVisual, AlarmVisual, ReceiptVisual } from '@/components/bershka/bershka-change-visuals';
 
@@ -33,8 +33,7 @@ const changes: Feature[] = [
 const PROTOTYPE = '/prototypes/bershka/index.html?annotations=1&interactive=1&screen=start&view=after';
 
 export default function BershkaCase() {
-  return <CaseLayout id="bershka" className="editorial-case ec-bershka case--chapters case--alt">
-    <AltSubnav title="Bershka self-checkout" href={PROTOTYPE} cta="Try the prototype"/>
+  return <CaseLayout id="bershka" className="editorial-case ec-bershka case--chapters case--alt" navAction={{ label: 'Prototype', href: PROTOTYPE }}>
     <CaseHero tone="light" company="Bershka" logo="/images/bershka-icon.jpg" titleWidth={10}
       title="Rethinking self‑checkout at Bershka."
       deck="An independent redesign of item review, account choices and the steps after payment."
@@ -109,10 +108,10 @@ export default function BershkaCase() {
         <AltCardCarousel items={changes.flatMap(c => c.kind === 'visual' ? [c] : [])} label="What changed in the checkout"/>
       </Chapter>
 
-      <Chapter id="outcome" eyebrow="What’s next."
+      <Chapter id="outcome" tone="dark" className="chapter--photo" eyebrow="What’s next."
         title="Open questions."
         intro={<><strong>The prototype shows the proposed flow.</strong> Testing with shoppers and working hardware would establish whether it reduces confusion and requests for help.</>}
-        action={<a className="btn btn--primary" href={PROTOTYPE} target="_blank" rel="noreferrer">Explore the full prototype<ArrowRight aria-hidden="true"/></a>}>
+        action={<a className="btn btn--light" href={PROTOTYPE} target="_blank" rel="noreferrer">Explore the full prototype<ArrowRight aria-hidden="true"/></a>}>
         <div className="container"><AltQuestions items={[
           { q: 'Can customers complete the purchase without help or unexpected detours?',
             a: <p>Compare both flows with first-time shoppers. Track hesitation, backtracking and requests for help; check whether guest and receipt choices are understood. The redesign is not yet validated.</p> },
