@@ -162,7 +162,7 @@ export default function GrundfosCase() {
         footnote="Proposed changes, shown on illustrative registration screens."/></div>
     </Chapter>
 
-    <Chapter id="guide" tone="band" center eyebrow="The guide."
+    <Chapter id="guide" tone="band" eyebrow="The guide."
       title="Take it for a spin."
       intro={<><strong>A working reconstruction of the original app.</strong> Pick a part, then tap around the phone.</>}>
       <GuideShowcase/>
