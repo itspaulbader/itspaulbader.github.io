@@ -3,7 +3,7 @@ import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
 import { Highlights } from '@/components/site/highlights';
 import { Chapter, ChapterStep } from '@/components/site/chapter';
-import { CardCarousel, CaseTimeline, FigureCards, IconCards, Persona, PhotoChips, PickerPanel, Questions } from '@/components/site/product-sections';
+import { CardCarousel, CaseTimeline, FigureCards, IconCards, Persona, PhotoChips, Questions } from '@/components/site/product-sections';
 import { GuideShowcase, HelpFragment, PaperAndPhone, ProgressFragment, SheetToPhoneBanner, SkipFragment } from '@/components/grundfos/grundfos-chapters';
 
 // The Grundfos case study, built from the same pieces as Bershka (components/site/product-sections.tsx):
@@ -22,6 +22,11 @@ const apps = [
   { name: 'EventMobi', logo: 'eventmobi', focus: 'Customisation', features: 'Live updates, polls, Q&A, gamification and meeting scheduling.', takeaway: 'Keep participants informed as the event changes.' },
   { name: 'Cvent', logo: 'cvent', focus: 'Event management', features: 'Registration, personalised schedules, speaker profiles and maps.', takeaway: 'Connect the agenda with the people and places behind it.' },
 ];
+
+function AppLogo({ logo }: { logo: string }) {
+  if (logo === 'attendify') return <span aria-hidden="true" className="app-logo app-logo--sprite"/>;
+  return <img aria-hidden="true" alt="" className="app-logo" src={`/images/grundfos/benchmark-logos/${logo === 'cvent' ? 'cvent.ico' : 'eventmobi.svg'}`} width={32} height={32}/>;
+}
 
 const summary = [
   { title: 'Sign in with a work account.', text: 'The company Microsoft account, from an email invitation or a QR code.', visual: <img className="alt-carousel__photo" src="/images/grundfos/editorial/login.webp" alt="" loading="lazy"/> },
@@ -103,6 +108,16 @@ export default function GrundfosCase() {
           quote={{ text: 'Knowing more about other attendees helps break the ice and makes networking easier.', cite: 'Leaders Summit participant interview' }}
           note="A composite persona, not a real attendee. Figures are the share of the 125 past participants surveyed who wanted each feature. Photo: the sample profile used in the guide."/></div>
       </ChapterStep>
+      <ChapterStep id="benchmark" title="Three event apps, three lessons."
+        intro={<p className="chapter__step-intro">Before designing, I compared how established event apps handle programme changes, networking and wayfinding.</p>}>
+        <div className="container"><ul className="gx-bench" aria-label="Event apps compared">
+          {apps.map(app => <li key={app.name}>
+            <p className="gx-bench__head"><AppLogo logo={app.logo}/><b>{app.name}</b><span>{app.focus}</span></p>
+            <p className="gx-bench__well">{app.features}</p>
+            <p className="gx-bench__take"><small>Takeaway</small>{app.takeaway}</p>
+          </li>)}
+        </ul></div>
+      </ChapterStep>
     </Chapter>
 
     <Chapter id="brochure" eyebrow="A deliberate trade-off."
@@ -116,17 +131,7 @@ export default function GrundfosCase() {
         ]}/></div>
     </Chapter>
 
-    <Chapter id="benchmark" tone="band" eyebrow="Benchmark."
-      title="What other event apps did well."
-      intro={<><strong>I compared three event apps</strong> on programme changes, networking and wayfinding.</>}>
-      <div className="container"><PickerPanel title={<>Three apps.<br/>Three lessons.</>} pickerLabel="Show what we took from" options={apps.map(app => ({
-        value: app.logo, label: app.name, lede: `${app.name} · ${app.focus}`,
-        points: [{ title: 'What it does well', text: app.features }, { title: 'Takeaway for Grundfos', text: app.takeaway }],
-        media: <img src={`${source}${app.logo}.webp`} alt={`${app.name} screens from the benchmark`} loading="lazy" width={1162} height={878}/>,
-      }))}/></div>
-    </Chapter>
-
-    <Chapter id="platform" eyebrow="Platform."
+    <Chapter id="platform" tone="band" eyebrow="Platform."
       title="Built inside Microsoft 365."
       intro={<><strong>Power Apps worked with the accounts employees already used,</strong> and Excel gave the communications team a familiar way to edit event details.</>}>
       <div className="container">
@@ -139,7 +144,7 @@ export default function GrundfosCase() {
       </div>
     </Chapter>
 
-    <Chapter id="testing" tone="band" eyebrow="Testing."
+    <Chapter id="testing" eyebrow="Testing."
       title="19 colleagues. 5 tasks. 3 fixes."
       intro={<><strong>I tested with a smaller, local group of colleagues,</strong> on the routes from sign-in to the agenda, session details and colleague profiles. Registration needed clearer feedback, and people asked how long it would take.</>}>
       <div className="container"><FigureCards
@@ -157,13 +162,13 @@ export default function GrundfosCase() {
         footnote="Proposed changes, shown on illustrative registration screens."/></div>
     </Chapter>
 
-    <Chapter id="guide" center eyebrow="The guide."
+    <Chapter id="guide" tone="band" center eyebrow="The guide."
       title="Take it for a spin."
       intro={<><strong>A working reconstruction of the original app.</strong> Pick a part, then tap around the phone.</>}>
       <GuideShowcase/>
     </Chapter>
 
-    <Chapter id="changes" tone="band" eyebrow="In summary."
+    <Chapter id="changes" eyebrow="In summary."
       title="What the guide does."
       intro={<><strong>Five things the printed programme couldn’t do,</strong> from signing in to finding the right room.</>}>
       <CardCarousel items={summary} label="What the guide does"/>
