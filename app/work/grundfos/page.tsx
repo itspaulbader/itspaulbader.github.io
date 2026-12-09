@@ -3,7 +3,7 @@ import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
 import { Highlights } from '@/components/site/highlights';
 import { Chapter, ChapterStep } from '@/components/site/chapter';
-import { CardCarousel, CaseTimeline, FigureCards, IconCards, PhotoChips, PickerPanel, Questions } from '@/components/site/product-sections';
+import { CardCarousel, CaseTimeline, FigureCards, IconCards, Persona, PhotoChips, PickerPanel, Questions } from '@/components/site/product-sections';
 import { GuideShowcase, HelpFragment, PaperAndPhone, ProgressFragment, SheetToPhoneBanner, SkipFragment } from '@/components/grundfos/grundfos-chapters';
 
 // The Grundfos case study, built from the same pieces as Bershka (components/site/product-sections.tsx):
@@ -100,8 +100,28 @@ export default function GrundfosCase() {
             { figure: '75%', title: 'Participant profiles.', label: 'Put names to faces' },
             { figure: '65%', title: 'Interactive maps.', label: 'Find the right building' },
           ]} footnote="Share of participants who wanted each feature in a mobile guide."/>
-          <blockquote className="quote chapter__quote">“Knowing more about other attendees helps break the ice and makes networking easier.”<cite>Leaders Summit participant interview</cite></blockquote>
         </div>
+      </ChapterStep>
+
+      <ChapterStep id="persona" title="Meet Sarah."
+        intro={<p className="chapter__step-intro">The survey and interviews, brought together in one attendee. The guide was designed around her day.</p>}>
+        <div className="container"><Persona
+          photo={<img src="/images/grundfos/sarah-profile.png" alt="Portrait of Sarah" loading="lazy" width={346} height={346}/>}
+          name="Sarah"
+          role="Head of IT Operations, flying in from the US for the summit."
+          tags={['Visiting from abroad', 'New to the site', 'Back-to-back sessions']}
+          goals={[
+            { figure: '90%', title: 'Know when a session moves.' },
+            { figure: '75%', title: 'Put names to faces before the first hello.' },
+            { figure: '65%', title: 'Find the right building on a site she doesn’t know.' },
+          ]}
+          frustrations={[
+            'The printed programme still shows the old room after a change.',
+            'Finding a colleague means scanning printed profiles page by page.',
+            'Little time between sessions to work out where to go.',
+          ]}
+          quote={{ text: 'Knowing more about other attendees helps break the ice and makes networking easier.', cite: 'Leaders Summit participant interview' }}
+          note="A composite persona, not a real attendee. Figures are the share of the 125 surveyed who wanted each feature. Photo: the sample profile used in the guide."/></div>
       </ChapterStep>
     </Chapter>
 
