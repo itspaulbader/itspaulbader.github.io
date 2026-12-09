@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, Gauge, Globe, Megaphone, QrCode, ShieldCheck, UsersRound } from 'lucide-react';
+import { ArrowRight, CalendarClock, Gauge, QrCode, ShieldCheck } from 'lucide-react';
 import { CaseLayout } from '@/components/site/case-layout';
 import { CaseHero } from '@/components/site/case-hero';
 import { Highlights } from '@/components/site/highlights';
@@ -71,26 +71,6 @@ export default function GrundfosCase() {
       title="The printed programme couldn’t keep up."
       intro={<><strong>The summit ran on a printed booklet.</strong> Familiar and easy to carry, but fixed the moment it went to print.</>}>
       <div className="container"><div className="chapter__panel"><PaperAndPhone/></div></div>
-
-      <ChapterStep id="groups" title="One summit, four kinds of need."
-        intro={<p className="chapter__step-intro">Attendees, visitors and the team behind the event each ran into the booklet’s limits in a different way.</p>}>
-        <div className="container"><IconCards label="Who the guide served" items={[
-          { icon: <CalendarClock/>, name: 'Attendees', lede: 'Moving between sessions all day.', parts: [
-            { title: 'What they needed.', body: 'The current time and room for every session.' },
-            { title: 'Where paper broke.', body: 'When a session moved, every printed copy still showed the original time or room.' },
-            { title: 'In the guide.', body: 'Today’s programme, kept current, with each session’s details one tap away.' } ] },
-          { icon: <UsersRound/>, name: 'Networkers', lede: 'Meeting colleagues from other departments.', parts: [
-            { title: 'What they needed.', body: 'To put names to faces before the first hello.' },
-            { title: 'Where paper broke.', body: 'Even with a name, attendees had to scan printed profiles page by page.' },
-            { title: 'In the guide.', body: 'A searchable directory with photo, role and introduction.' } ] },
-          { icon: <Globe/>, name: 'Visitors', lede: 'From abroad, new to the site.', parts: [
-            { title: 'What they needed.', body: 'Help finding the right building.' },
-            { title: 'In the guide.', body: 'Every session shows its venue and the building’s address on a map.' } ] },
-          { icon: <Megaphone/>, name: 'The team', lede: 'Internal communications, running the event.', parts: [
-            { title: 'What they needed.', body: 'A way to change the programme after it went to print.' },
-            { title: 'In the guide.', body: 'Event details live in Excel, so an edit reaches every phone, and less is spent on reprinting.' } ] },
-        ]}/></div>
-      </ChapterStep>
 
       <ChapterStep id="survey" title="What 125 attendees asked for."
         intro={<p className="chapter__step-intro">A survey across 8 departments, then interviews. Three features stood out.</p>}>
