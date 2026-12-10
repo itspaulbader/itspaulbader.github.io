@@ -164,12 +164,18 @@
 .gx-look__pill[aria-selected='true'] b { color: var(--c-ink); font-weight: var(--fw-strong); }
 @keyframes gx-look-in { from { opacity: .6; } to { opacity: 1; } }
 .gx-look__phone { margin-right: clamp(0px, 4vw, 60px); }
+.gx-look__caption { display: none; }
 @media (max-width: 834px) {
-  .gx-look { grid-template-columns: 1fr; justify-items: center; min-height: 0; gap: 28px; padding: 28px 0 24px; }
-  .gx-look__phone { order: -1; margin: 0; }
-  .gx-look__pills { display: flex; gap: 8px; max-width: 100%; width: 100%; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; align-items: flex-start; }
-  .gx-look__pill { flex: none; padding: 10px 18px 10px 10px; font-size: 15px; }
-  .gx-look__pill[aria-selected='true'] { flex: 0 0 min(300px, 78vw); padding: 14px 18px 16px 12px; }
+  .gx-look { grid-template-columns: 1fr; justify-items: center; min-height: 0; gap: 16px; padding: 24px 16px 28px; }
+  .gx-look__pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 100%; width: 100%; }
+  .gx-look__pill, .gx-look__pill[aria-selected='true'] { flex: none; align-items: center; padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: var(--fw-strong); animation: none; }
+  .gx-look__pill[aria-selected='true'] { background: var(--c-ink); color: var(--c-bg); }
+  .gx-look__pill[aria-selected='true'] b { color: inherit; }
+  .gx-look__plus, .gx-look__copy, .gx-look__label i { display: none; }
+  .gx-look__label { padding: 0; }
+  .gx-look__caption { display: block; max-width: 34ch; min-height: 3em; text-align: center; font-size: 15px; line-height: 1.45; color: var(--c-muted); }
+  .gx-look__caption b { color: var(--c-ink); font-weight: var(--fw-strong); }
+  .gx-look__phone { order: 0; margin: 8px 0 0; width: min(280px, 70vw); }
 }
 @media (prefers-reduced-motion: reduce) { .gx-look__pill, .gx-look__plus { transition: none; animation: none; } }
 
@@ -280,3 +286,4 @@ html[data-theme='night'] .gx-look__pill[aria-selected='true'] .gx-look__plus { b
 /* Notifications carry the Grundfos app icon, as on the phones at the summit */
 .gx-app-icon { flex: none; width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
 .gx-ds__notice .gx-app-icon { width: 28px; height: 28px; border-radius: 7px; }
+@media (max-width: 834px) { html[data-theme='night'] .gx-look__pill[aria-selected='true'] { background: #f5f5f7; color: #1d1d1f; } }
