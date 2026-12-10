@@ -25,3 +25,5 @@ html:has(.summit-embedded[data-bg='light']),html:has(.summit-embedded[data-bg='l
 .summit-embedded[data-bg='light']{background:var(--c-bg)!important}
 .summit-embedded .gf-phone{box-shadow:0 0 0 10px #111,0 0 0 12px #59595b,0 0 0 13px #242426!important;filter:none!important}
 .gf-phone{container-type:inline-size}.gf-phone .gf-ios-status{height:12.8cqw;flex-shrink:0;padding:1cqw 7cqw 0 9.2cqw}.gf-phone .gf-ios-status .ios-status__island{top:2.8cqw;width:31.8cqw;max-width:none}.gf-phone .gf-ios-status .ios-status__time{font-size:4.1cqw}.gf-phone .gf-ios-status .ios-status__icons{gap:1.5cqw}.gf-phone .gf-ios-status .ios-status__icons svg{height:3cqw;width:auto}
+/* Embedded phone: corners and bezel scale with the phone, so a small phone doesn't look over-rounded */
+.summit-embedded .gf-phone{border-radius:15.3%/7.1%;box-shadow:0 0 0 2.6vw #111,0 0 0 calc(2.6vw + 2px) #59595b,0 0 0 calc(2.6vw + 3px) #242426!important}
