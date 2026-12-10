@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/0o2f~bv0-6t_j.css","style"]
+:HL["/_next/static/chunks/0opp1g6ywb7r8.css","style"]
 :HL["/images/grundfos/benchmark-logos/attendify-icon.webp","image"]
 :HL["/images/grundfos/benchmark-logos/eventmobi.svg","image"]
 :HL["/images/grundfos/benchmark-logos/cvent.ico","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"grundfos","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"SN91F-_NUbbWA8hF3Kelb"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"grundfos","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"SS_fUvujGkUH1kUU9pqCI"}
