@@ -4,7 +4,7 @@
    from components/site/product-sections.tsx. Styles: styles/grundfos.css. */
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BellRing, Plus, CalendarDays, ChevronDown, LogOut, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
+import { ArrowRight, Plus, CalendarDays, ChevronDown, LogOut, CircleHelp, FileSpreadsheet, Home, LogIn, MapPin, UsersRound } from 'lucide-react';
 import { SplitBanner } from '@/components/site/product-sections';
 import { IosStatusBar } from '@/components/site/ios-status';
 
@@ -31,7 +31,7 @@ const morning = [
 
 function PhoneList({ room, toast = false }: { room: string; toast?: boolean }) {
   return <div className="gx-mini-phone" aria-hidden="true">
-    {toast && <div className="gx-toast"><BellRing/><span><b>Room change</b>Market Outlook moves to {room}</span></div>}
+    {toast && <div className="gx-toast"><img className="gx-app-icon" src="/images/grundfos-icon.png" alt="" width={32} height={32}/><span><b>Room change</b>Market Outlook moves to {room}</span></div>}
     <p className="gx-mini-phone__title">Today</p>
     <ol>{morning.map(row => <li key={row.time} data-moved={!!row.moved}>
       <span>{row.time}</span><b>{row.title}</b><i key={row.moved ? room : undefined}>{row.moved ? room : row.room}</i>
@@ -142,7 +142,7 @@ function IPhone({ day, rows, banner, alert, small = false }: { day: string; rows
   return <div className={`gx-iphone${small ? ' gx-iphone--sm' : ''}`} data-in={alert} aria-hidden="true">
     <div className="gx-iphone__screen">
       <IosStatusBar/>
-      <div className="gx-iphone__banner"><BellRing/><span><b>Room change</b>{banner}</span><small>now</small></div>
+      <div className="gx-iphone__banner"><img className="gx-app-icon" src="/images/grundfos-icon.png" alt="" width={32} height={32}/><span><b>Room change</b>{banner}</span><small>now</small></div>
       <p className="gx-iphone__day">{day}</p>
       <ol>{rows.map(row => <li key={row.title} data-moved={!!row.was}>
         <small>{row.kind}</small><b>{row.title}</b>
@@ -241,7 +241,7 @@ export function DesignSystem() {
       <h3 id="ds-components" className="gx-ds__kicker">Components</h3>
       <ul className="gx-ds__components" aria-hidden="true">
         <li><div className="gx-ds__card"><small>Strategy Session</small><b>Driving Innovation in IT Infrastructure</b><span>Sarah Johnson</span><time>09:00 AM – 10:00 AM</time></div><p>Session card</p></li>
-        <li><div className="gx-ds__notice"><BellRing/><span><b>Room change</b>Your next session is now in Room B.</span></div><p>Room-change notice</p></li>
+        <li><div className="gx-ds__notice"><img className="gx-app-icon" src="/images/grundfos-icon.png" alt="" width={32} height={32}/><span><b>Room change</b>Your next session is now in Room B.</span></div><p>Room-change notice</p></li>
         <li><div className="gx-ds__sections"><p className="gx-ds__section"><ChevronDown/>Morning</p><p className="gx-ds__section gx-ds__section--closed"><ChevronDown/>Afternoon</p></div><p>Day section</p></li>
         <li><div className="gx-ds__tabs"><span data-on="true"><Home/>Today</span><span><CalendarDays/>Week</span><span><UsersRound/>Colleagues</span><span><LogOut/>Logout</span></div><p>Tab bar</p></li>
       </ul>
