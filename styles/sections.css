@@ -278,3 +278,8 @@ body:has(.alt-modal[open]) { overflow: hidden; }
 .ios-status__time { font-size: 16px; font-weight: 600; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
 .ios-status__island { position: absolute; top: 11px; left: 50%; translate: -50% 0; width: 32%; max-width: 124px; aspect-ratio: 125 / 37; border-radius: 999px; background: #000; }
 .ios-status__icons { display: flex; align-items: center; gap: 6px; }
+
+/* A photo shown whole at the top of a dark chapter, fading into black; the copy sits below the stage.
+   The image is 1448 × 1086, so at full width it is 75vw tall. */
+.chapter--stage { --stage-h: 75vw; padding-top: calc(var(--stage-h) * .76); }
+.chapter--stage::before { background: linear-gradient(180deg, rgb(0 0 0 / 0) 0, rgb(0 0 0 / 0) calc(var(--stage-h) * .5), rgb(0 0 0 / .85) calc(var(--stage-h) * .72), #000 var(--stage-h)), var(--chapter-photo) top center / 100% auto no-repeat, #000; }

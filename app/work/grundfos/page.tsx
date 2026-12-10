@@ -164,7 +164,7 @@ export default function GrundfosCase() {
       <CardCarousel items={summary} label="What the guide does"/>
     </Chapter>
 
-    <Chapter id="outcome" tone="dark" photo="/images/grundfos/conference-stage.avif" eyebrow="The outcome."
+    <Chapter id="outcome" tone="dark" photo="/images/grundfos/summit-stage.webp" className="chapter--stage" eyebrow="The outcome."
       title="What changed at the summit."
       intro={<><strong>The communications team could update the programme after it went to print.</strong> Attendees could check the latest details on their phones, and the team spent less on redesigning printed materials.</>}
       action={<a className="btn btn--light" href={RECONSTRUCTION}>Explore the interactive reconstruction<ArrowRight aria-hidden="true"/></a>}>
