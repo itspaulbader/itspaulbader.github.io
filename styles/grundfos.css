@@ -291,3 +291,17 @@ html[data-theme='night'] .gx-look__pill[aria-selected='true'] .gx-look__plus { b
 .gx-app-icon { flex: none; width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
 .gx-ds__notice .gx-app-icon { width: 28px; height: 28px; border-radius: 7px; }
 @media (max-width: 834px) { html[data-theme='night'] .gx-look__pill[aria-selected='true'] { background: #f5f5f7; color: #1d1d1f; } }
+
+/* Design system on phones: the four tiles become a horizontal row of cards that snap, like the testing fixes */
+@media (max-width: 834px) {
+  .gx-ds { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(85%, 340px); align-items: stretch; gap: 14px; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gx-ds::-webkit-scrollbar { display: none; }
+  .gx-ds > *, .gx-ds .gx-ds__tile--ink, .gx-ds .gx-ds__colours, .gx-ds .gx-ds__panel:not(.gx-ds__panel--stage), .gx-ds .gx-ds__panel--stage { grid-column: auto; scroll-snap-align: start; min-height: 0; }
+  .gx-ds__aa { font-size: 140px; }
+  .gx-ds__colours { grid-template-columns: 1fr 1fr; grid-template-rows: 1.6fr 1fr 1fr; gap: 10px; }
+  .gx-ds__swatch--hero { grid-column: 1 / -1; grid-row: auto; padding: 22px; }
+  .gx-ds__swatch--hero b { font-size: 28px; }
+  .gx-ds__swatch { padding: 14px 16px; }
+  .gx-ds__swatch:last-child { grid-column: 1 / -1; }
+  .gx-ds__components { grid-template-columns: 1fr; gap: 16px; zoom: .82; }
+}
