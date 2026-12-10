@@ -303,3 +303,6 @@ html[data-theme='night'] .gx-look__pill[aria-selected='true'] { background: #2c2
 html[data-theme='night'] .gx-look__pill[aria-selected='true'] .gx-look__plus { background: #636366; color: #fff; }
 .gx-fix:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 @media (max-width: 834px) { .gx-fix:nth-child(even) { grid-template-columns: minmax(0, 1fr); } }
+/* Notifications carry the Grundfos app icon, as on the phones at the summit */
+.gx-app-icon { flex: none; width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+.gx-ds__notice .gx-app-icon { width: 28px; height: 28px; border-radius: 7px; }
