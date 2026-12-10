@@ -166,9 +166,10 @@ export function GuideShowcase() {
     <div ref={pillsRef} className="gx-look__pills" role="tablist" aria-label="Parts of the guide" aria-orientation="vertical">
       {tour.map((t, i) => { const on = i === index; return <button key={t.view} type="button" role="tab" aria-selected={on} className="gx-look__pill" onClick={() => setIndex(i)}>
         <span className="gx-look__plus" aria-hidden="true"><Plus strokeWidth={2.4}/></span>
-        <span className="gx-look__label">{on ? <><b>{t.label}.</b> {t.copy}</> : t.label}</span>
+        <span className="gx-look__label">{on ? <><b>{t.label}<i>.</i></b><span className="gx-look__copy"> {t.copy}</span></> : t.label}</span>
       </button>; })}
     </div>
+    <p className="gx-look__caption" aria-live="polite"><b>{item.label}.</b> {item.copy}</p>
     <div className="gx-showcase__frame gx-look__phone">
       {load && <iframe key={item.view} src={`/work/grundfos/prototype/?embed=1&bg=light&view=${item.view}`} title={`Grundfos guide, ${item.label}`} loading="lazy"/>}
     </div>
