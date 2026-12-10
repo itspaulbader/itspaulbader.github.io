@@ -147,7 +147,7 @@ export default function GrundfosCase() {
     </Chapter>
 
     <Chapter id="guide" tone="band" eyebrow="The guide."
-      title="Take it for a spin."
+      title="The whole day, on one phone."
       intro={<><strong>A working reconstruction of the original app.</strong> Pick a part, then tap around the phone.</>}>
       <GuideShowcase/>
     </Chapter>
