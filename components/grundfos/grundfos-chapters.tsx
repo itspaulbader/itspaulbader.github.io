@@ -93,17 +93,38 @@ export function HelpFragment() {
 }
 
 const fixes = [
-  { title: 'Show progress.', saw: 'People asked how long registration would take.', Visual: ProgressFragment },
-  { title: 'Skip what’s optional.', saw: 'Optional steps stood between people and the programme.', Visual: SkipFragment },
-  { title: 'Help where it’s needed.', saw: 'Questions came up at the same points in registration.', Visual: HelpFragment },
+  { title: 'Show progress.', saw: 'People asked how long registration would take.', change: 'A step counter and a progress bar on every registration screen.' },
+  { title: 'Skip what’s optional.', saw: 'Optional steps stood between people and the programme.', change: 'Optional steps get a Skip button beside Continue.' },
+  { title: 'Help where it’s needed.', saw: 'Questions came up at the same points in registration.', change: 'A help icon opens a short explanation next to the field.' },
 ];
-/** The three registration fixes, each shown with what testing showed, all visible at once. */
+/** An illustrative registration screen on a phone; the changed element carries a blue ring. */
+function RegPhone({ fix }: { fix: number }) {
+  const step = fix === 1 ? 3 : 2;
+  return <div className="gx-iphone gx-reg" aria-hidden="true"><div className="gx-iphone__screen">
+    <IosStatusBar/>
+    <div className="gx-reg__body">
+      <p className="gx-reg__app">Leaders Summit</p>
+      <div className="gx-reg__progress" data-fix={fix === 0}><span>Step {step} of 3</span><i><b style={{ width: `${(step / 3) * 100}%` }}/></i></div>
+      <h4>{fix === 1 ? 'Say hello' : 'About you'}</h4>
+      {fix === 0 && <><label>Name<span>Sarah Johnson</span></label><label>Role<span>Head of IT Operations</span></label><label>Country<span>USA</span></label></>}
+      {fix === 1 && <label><p>Short introduction <small>Optional</small></p><span className="gx-reg__area">A line for other attendees</span></label>}
+      {fix === 2 && <><label className="gx-reg__help" data-fix="true">Department <CircleHelp/><em>Shown on your profile, so colleagues can find you.</em><span>IT Operations</span></label><label>Country<span>USA</span></label></>}
+      <div className="gx-reg__actions" data-fix={fix === 1}>{fix === 1 && <span className="gx-reg__ghost">Skip</span>}<span>Continue</span></div>
+    </div>
+  </div></div>;
+}
+/** The three registration fixes, one row each: what testing showed beside the changed screen. */
 export function TestingFixes() {
-  return <ol className="gx-fixes">{fixes.map(({ title, saw, Visual }, i) => <li key={title} className="gx-fix">
-    <div className="gx-fix__stage" aria-hidden="true"><Visual/></div>
-    <p className="gx-fix__n">Fix {i + 1}</p>
-    <h3>{title}</h3>
-    <p className="gx-fix__saw"><span>In testing</span>{saw}</p>
+  return <ol className="gx-fixes">{fixes.map(({ title, saw, change }, i) => <li key={title} className="gx-fix">
+    <div className="gx-fix__copy">
+      <p className="gx-fix__n">Fix {i + 1}</p>
+      <h3>{title}</h3>
+      <dl>
+        <div><dt>In testing</dt><dd>{saw}</dd></div>
+        <div><dt>The change</dt><dd>{change}</dd></div>
+      </dl>
+    </div>
+    <div className="gx-fix__stage"><RegPhone fix={i}/></div>
   </li>)}</ol>;
 }
 
