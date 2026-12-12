@@ -1,0 +1,65 @@
+/* Sheer onboarding case: identity diagrams, screen slots and small text pieces. */
+.sh-avatar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--c-ink); color: var(--c-bg); font-size: 16px; font-weight: var(--fw-title); letter-spacing: .02em; }
+.sh-avatar--sm { width: 36px; height: 36px; border-radius: 10px; font-size: 13px; }
+.sh-card { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: var(--c-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px rgb(0 0 0 / .05); }
+.sh-card p { display: grid; gap: 2px; min-width: 0; }
+.sh-card p b { font-size: 16px; font-weight: var(--fw-strong); color: var(--c-ink); }
+.sh-card p span { font-size: 14px; color: var(--c-muted); }
+.sh-card em { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: var(--c-band); font-style: normal; font-size: 12px; font-weight: var(--fw-strong); color: var(--c-muted); white-space: nowrap; }
+
+.sh-model { display: grid; gap: 20px; padding: clamp(28px, 4vw, 56px); border-radius: var(--r-lg); background: var(--c-band); }
+.chapter--band .sh-model { background: var(--c-surface); }
+.chapter--band .sh-model .sh-card:not(.sh-card--identity) { background: var(--c-band); box-shadow: none; }
+.sh-model figcaption { font-size: 14px; color: var(--c-muted); text-align: center; }
+.sh-model--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; column-gap: clamp(28px, 5vw, 72px); }
+.sh-model--split figcaption { grid-column: 1 / -1; }
+.sh-model__person { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.sh-model__person .sh-avatar { width: 88px; height: 88px; border-radius: 24px; font-size: 28px; margin-bottom: 8px; }
+.sh-model__person b { font-size: clamp(22px, 2vw, 26px); font-weight: var(--fw-title); color: var(--c-ink); }
+.sh-model__person span { font-size: 15px; color: var(--c-muted); }
+.sh-model__profiles { position: relative; display: grid; gap: 12px; list-style: none; }
+.sh-model__profiles::before { content: ''; position: absolute; left: calc(-1 * clamp(28px, 5vw, 72px)); top: 50%; width: clamp(20px, 4vw, 60px); border-top: 2px dashed var(--c-line-strong); }
+
+.sh-model--unified { justify-items: center; margin-top: clamp(28px, 4vw, 48px); }
+.sh-card--identity { display: grid; gap: 18px; width: min(100%, 420px); padding: 22px; }
+.sh-identity__head { display: flex; align-items: center; gap: 14px; }
+.sh-card--identity ul { display: grid; gap: 2px; list-style: none; padding: 6px; border-radius: 14px; background: var(--c-band); }
+.sh-card--identity li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-size: 15px; }
+.sh-card--identity li b { font-weight: var(--fw-strong); color: var(--c-ink); }
+.sh-card--identity li span { margin-left: auto; font-size: 13px; color: var(--c-muted); }
+.sh-dot { width: 10px; height: 10px; border-radius: 50%; }
+.sh-dot--ig { background: #d62976; }
+.sh-dot--tt { background: var(--c-ink); }
+.sh-identity__foot { display: flex !important; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--c-line); font-size: 14px; }
+.sh-identity__foot span { color: var(--c-muted); }
+.sh-identity__foot b { font-weight: var(--fw-strong); color: var(--c-ink); }
+
+.sh-hmw { margin-inline: auto; text-align: center; }
+.sh-hmw p { max-width: 24ch; margin-inline: auto; }
+.sh-hmw p { font-size: clamp(26px, 3vw, 40px); font-weight: var(--fw-title); line-height: 1.15; letter-spacing: var(--ls-h3); color: var(--c-ink); text-wrap: balance; }
+.sh-hmw p::before { content: '“'; } .sh-hmw p::after { content: '”'; }
+
+.sh-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.sh-slot__frame { overflow: hidden; border-radius: var(--r-lg); background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); }
+.chapter--light .sh-slot__frame, .chapter:not(.chapter--band):not(.chapter--dark) .sh-slot__frame { background: var(--c-band); }
+.sh-slot__bar { display: flex; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--c-line); }
+.sh-slot__bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--c-line); }
+.sh-slot__body { display: grid; place-content: center; justify-items: center; gap: 6px; aspect-ratio: 16 / 10; padding: 24px; text-align: center; }
+.sh-slot--wide .sh-slot__body { aspect-ratio: 16 / 8; }
+.sh-slot__body b { font-size: clamp(18px, 1.6vw, 22px); font-weight: var(--fw-title); color: var(--c-ink); }
+.sh-slot__body span { font-size: 14px; color: var(--c-muted); }
+
+.sh-note { max-width: 60ch; margin: 28px auto 0; font-size: 15px; line-height: 1.5; color: var(--c-muted); text-align: center; }
+
+@media (max-width: 834px) {
+  .sh-model--split { grid-template-columns: 1fr; row-gap: 28px; }
+  .sh-model__profiles::before { display: none; }
+  .sh-pair { grid-template-columns: 1fr; }
+  .sh-slot--wide .sh-slot__body { aspect-ratio: 4 / 3; }
+}
+
+/* The explored/shipped columns sit on the dark trade-off chapter. */
+.chapter--dark .alt-compare__col { background: #1d1d1f; }
+.chapter--dark .alt-compare__mark, .chapter--dark .alt-compare__tag { background: #2c2c2e; }
+.chapter--dark .alt-compare__col dl { border-top-color: #333336; }
+.alt-compare__mark svg { width: 26px; height: 26px; color: var(--c-ink); }
