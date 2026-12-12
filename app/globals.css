@@ -10,6 +10,7 @@
 @import '../styles/sections.css';
 @import '../styles/grundfos.css';
 @import '../styles/bershka.css';
+@import '../styles/sheer.css';
 @import '../styles/pages.css';
 
 @custom-variant dark (&:where(html[data-theme='night'], html[data-theme='night'] *));

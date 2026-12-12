@@ -9,8 +9,8 @@ export const projects: { id: CaseId; company: string; logo: string; title: strin
   },
   {
     id: 'sheer', company: 'Sheer', logo: '/images/sheer-icon.jpeg',
-    title: 'Designing the creator profile.',
-    description: 'How teams find, assess and shortlist creators in Sheer.',
+    title: 'Getting started with Sheer.',
+    description: 'Two iterations of onboarding, and a rethink of how creators are represented.',
     image: '/images/sheer-red-couch.webp',
   },
   {
