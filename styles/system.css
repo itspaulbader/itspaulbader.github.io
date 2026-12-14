@@ -557,3 +557,6 @@ html[data-theme='night'] .cta-band__panel .accordion-body { color: var(--c-muted
 .cv-tray .cv-chip { margin-top: 6px; }
 html[data-theme='night'] .cv-tray__basket { background: linear-gradient(#6e6e73, #48484a); }
 html[data-theme='night'] .cv-swatch, html[data-theme='night'] .cv-tray__arrow, html[data-theme='night'] .cv-stepper span.is-on { background: #f5f5f7; border-color: #f5f5f7; color: #1d1d1f; }
+
+/* A case that isn't published yet: a quiet pill where the link would be. */
+.work-cover-soon { display: inline-flex; align-self: flex-start; margin-top: 12px; padding: 8px 16px; border-radius: 999px; background: rgb(255 255 255 / .16); color: #fff; font-size: 15px; font-weight: var(--fw-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
