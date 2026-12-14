@@ -1,6 +1,6 @@
 export type CaseId = 'bershka' | 'sheer' | 'grundfos';
 
-export const projects: { id: CaseId; company: string; logo: string; title: string; description: string; image: string; mobileImage?: string }[] = [
+export const projects: { id: CaseId; company: string; logo: string; title: string; description: string; image: string; mobileImage?: string; /** Shown on the homepage without a link while the case is unfinished. */ comingSoon?: boolean }[] = [
   {
     id: 'bershka', company: 'Bershka', logo: '/images/bershka-icon.jpg',
     title: 'Rethinking self-checkout at Bershka.',
@@ -10,8 +10,8 @@ export const projects: { id: CaseId; company: string; logo: string; title: strin
   {
     id: 'sheer', company: 'Sheer', logo: '/images/sheer-icon.jpeg',
     title: 'Getting started with Sheer.',
-    description: 'Two iterations of onboarding, and a rethink of how creators are represented.',
-    image: '/images/sheer-red-couch.webp',
+    description: 'Onboarding for an influencer marketing platform, in two iterations.',
+    image: '/images/sheer-red-couch.webp', comingSoon: true,
   },
   {
     id: 'grundfos', company: 'Grundfos', logo: '/images/grundfos-icon.png',
