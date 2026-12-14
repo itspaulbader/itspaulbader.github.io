@@ -3,7 +3,7 @@ import './globals.css';
 import { ThemeProvider, themeScript } from '@/components/site/theme';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://itspaulbader.github.io'),
+  metadataBase: new URL('https://itspaulbader.xyz'),
   title: 'Paul Bader — Product & Brand Designer',
   description: 'Selected product and brand work by Copenhagen-based designer Paul Bader.',
   openGraph: {
