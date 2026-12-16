@@ -133,50 +133,42 @@ const stories: Record<StoryKey, Record<View, StoryStep[]>> = {
 };
 
 /**
- * Scroll-driven comparison. The kiosk and an accordion of every step are pinned together;
- * scrolling through the section advances the accordion, fills the active step's line,
- * and holds the kiosk on that step's screen. Clicking a step scrolls to it.
+ * Timed comparison. The kiosk sits beside an accordion of every step. While the section is on screen,
+ * the steps advance on a timer and the active step's line fills as it runs; the page scrolls past freely.
+ * Hovering or focusing the list pauses it, and clicking a step jumps to it.
  */
+const STEP_MS = 6000;
 export function KioskStory({ chapter }: { chapter: StoryKey }) {
   const [view, setView] = useStableSwitch('before');
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
+  const elapsed = useRef(0);
+  const paused = useRef(false);
   const steps = stories[chapter][view];
   const longest = Math.max(stories[chapter].before.length, stories[chapter].after.length);
   const current = Math.min(active, steps.length - 1);
 
-  // Scroll position → which step, and how far through it (drives the progress line without re-rendering).
-  const measure = () => {
-    const el = root.current;
-    const pin = el?.querySelector<HTMLElement>('.kiosk-story__pin');
-    if (!el || !pin) return null;
-    const rect = el.getBoundingClientRect();
-    const travel = Math.max(1, rect.height - pin.offsetHeight);
-    return { rect, travel, progress: Math.min(1, Math.max(0, -rect.top / travel)) };
-  };
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const m = measure();
-      if (!m) return;
-      const position = Math.min(steps.length - 0.0001, m.progress * steps.length);
-      const index = Math.floor(position);
-      setActive(index);
-      root.current?.style.setProperty('--step-fill', String(position - index));
+    const el = root.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let visible = false, frame = 0, last = 0;
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      const dt = last ? now - last : 0;
+      last = now;
+      if (!visible || paused.current || document.hidden) return;
+      elapsed.current += dt;
+      if (elapsed.current >= STEP_MS) { elapsed.current = 0; setActive(i => (i + 1) % steps.length); }
+      el.style.setProperty('--step-fill', String(elapsed.current / STEP_MS));
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.5 });
+    io.observe(el);
+    frame = requestAnimationFrame(tick);
+    return () => { io.disconnect(); cancelAnimationFrame(frame); };
   }, [steps.length]);
-  const jumpTo = (index: number) => {
-    const m = measure();
-    if (!m) return;
-    const top = window.scrollY + m.rect.top + ((index + 0.15) / steps.length) * m.travel;
-    window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
+  useEffect(() => { elapsed.current = 0; root.current?.style.setProperty('--step-fill', '0'); }, [current, view]);
+  const jumpTo = (index: number) => { elapsed.current = 0; setActive(index); };
+  const hold = (on: boolean) => () => { paused.current = on; };
 
   return <div ref={root} className="kiosk-story" data-view={view} style={{ '--story-steps': longest } as CSSProperties}>
     <div className="kiosk-story__pin">
@@ -193,7 +185,7 @@ export function KioskStory({ chapter }: { chapter: StoryKey }) {
       {/* The switch sits with the list it changes. On phones the aside dissolves so the switch can lead the pinned stack. */}
       <div className="kiosk-story__aside">
         <div className="kiosk-story__switch"><BeforeAfterToggle value={view} onChange={setView} label={storyFrames[chapter].label}/></div>
-      <ol className="kiosk-story__steps" aria-label={view === 'before' ? 'Original checkout, step by step' : 'Redesigned checkout, step by step'}>
+      <ol className="kiosk-story__steps" onMouseEnter={hold(true)} onMouseLeave={hold(false)} onFocus={hold(true)} onBlur={hold(false)} aria-label={view === 'before' ? 'Original checkout, step by step' : 'Redesigned checkout, step by step'}>
         {steps.map((step, index) => {
           const Icon = step.icon;
           const open = index === current;
