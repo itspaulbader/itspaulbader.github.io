@@ -457,3 +457,33 @@ html[data-motion] [data-reveal]:not([data-in]) .ks-targets li { opacity: 0; tran
 /* Kiosk system as three equal grey tiles (Apple: accessories). */
 .ks--tiles .ks-tile { background: var(--c-band); }
 
+
+/* Heuristic ranking: all ten as bars; the top three open in place to show where they happened and the fix. */
+.hr-rank { padding: clamp(12px, 2.4vw, 32px) clamp(16px, 3vw, 40px); border-radius: var(--r-lg); background: var(--c-surface); }
+.hr-rank__list { list-style: none; }
+.hr-rank__row { border-top: 1px solid var(--c-line); }
+.hr-rank__row:first-child { border-top: 0; }
+.hr-rank__line {
+  display: grid; grid-template-columns: minmax(150px, 15rem) 1fr 2.5ch 24px; align-items: center; gap: 20px;
+  width: 100%; padding: 18px 0 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left;
+}
+button.hr-rank__line { cursor: pointer; }
+.hr-rank__name { font-size: 17px; font-weight: var(--fw-strong); color: var(--c-ink); }
+.hr-rank__bar { height: 10px; border-radius: var(--r-pill); background: var(--c-surface-2); overflow: hidden; }
+.hr-rank__bar i { display: block; height: 100%; border-radius: inherit; background: var(--c-line-strong); }
+.is-top .hr-rank__bar i { background: var(--c-ink); }
+.hr-rank__count { text-align: right; font-size: 17px; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.hr-rank__toggle { width: 20px; height: 20px; color: var(--c-muted); transition: transform 0.25s; }
+.is-open .hr-rank__toggle { transform: rotate(180deg); }
+button.hr-rank__line:hover .hr-rank__toggle { color: var(--c-ink); }
+.hr-rank__example { padding: 0 0 18px; text-wrap: pretty; font-size: 15px; line-height: 1.5; color: var(--c-muted); }
+.is-top .hr-rank__example { font-size: 17px; color: var(--c-ink-2); }
+.hr-rank__detail { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; padding: 4px 0 24px; }
+.hr-rank__detail[hidden] { display: none; }
+.hr-rank__detail h4 { margin-bottom: 8px; font-size: 15px; font-weight: var(--fw-strong); color: var(--c-ink); }
+.hr-rank__detail p { font-size: 17px; line-height: 1.55; color: var(--c-ink-2); max-width: 46ch; }
+@media (max-width: 834px) {
+  .hr-rank__line { grid-template-columns: 1fr 2.5ch 20px; row-gap: 10px; column-gap: 12px; }
+  .hr-rank__bar { grid-column: 1 / -1; grid-row: 2; }
+  .hr-rank__detail { grid-template-columns: 1fr; gap: 20px; }
+}
