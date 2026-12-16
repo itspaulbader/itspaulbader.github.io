@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { CardCarousel, DetailList, FigureCards, IconCards, Questions } from '@/components/site/product-sections';
+import { CardCarousel, DetailList, IconCards, Questions } from '@/components/site/product-sections';
 import { shoppers, heuristics } from './bershka-research';
 import { points, Shot } from './bershka-account-options';
 
@@ -46,18 +46,35 @@ const topProblems = [
 ] as const;
 
 export function AltHeuristicBox() {
-  const total = heuristics.reduce((sum, h) => sum + h.count, 0);
-  const rest = total - topProblems.reduce((sum, p) => sum + p.count, 0);
-  return <FigureCards
-    items={topProblems.map(p => ({ figure: `${p.count} issues`, title: p.title, label: p.heuristic, detail: {
-      eyebrow: `${p.heuristic} · ${p.count} issues`,
-      parts: [{ title: 'Where it happened.', body: <DetailList items={p.examples.map(([a, b]) => [a, b])}/> }, { title: 'In the redesign.', body: p.fix }],
-    } }))}
-    footnote={`The other ${rest} were spread across seven more heuristics.`}
-    more={{ link: 'See all ten', eyebrow: `${total} issues · 16 screens`, title: 'All ten heuristics.', body:
-      <ol className="alt-modal__counts">{heuristics.map(h => <li key={h.name}>
-        <span><b>{h.name}</b><small>{h.example}.</small></span><strong>{h.count}</strong>
-      </li>)}</ol> }}/>;
+  const max = Math.max(...heuristics.map(h => h.count));
+  const [open, setOpen] = useState<number | null>(0);
+  return <div className="hr-rank" data-reveal>
+    <ol className="hr-rank__list">
+      {heuristics.map((h, i) => {
+        const top = topProblems.find(p => p.heuristic === h.name);
+        const bar = <>
+          <span className="hr-rank__name">{h.name}</span>
+          <span className="hr-rank__bar" aria-hidden="true"><i style={{ width: `${(h.count / max) * 100}%` }}/></span>
+          <strong className="hr-rank__count">{h.count}</strong>
+        </>;
+        if (!top) return <li key={h.name} className="hr-rank__row">
+          <div className="hr-rank__line">{bar}<span className="hr-rank__toggle" aria-hidden="true"/></div>
+          <p className="hr-rank__example">{h.example}.</p>
+        </li>;
+        const isOpen = open === i;
+        return <li key={h.name} className={`hr-rank__row is-top${isOpen ? ' is-open' : ''}`}>
+          <button type="button" className="hr-rank__line" aria-expanded={isOpen} aria-controls={`hr-${i}`} onClick={() => setOpen(isOpen ? null : i)}>
+            {bar}<ChevronDown className="hr-rank__toggle" aria-hidden="true"/>
+          </button>
+          <p className="hr-rank__example">{top.title}</p>
+          <div id={`hr-${i}`} className="hr-rank__detail" hidden={!isOpen}>
+            <div><h4>Where it happened.</h4><DetailList items={top.examples.map(([a, b]) => [a, b])}/></div>
+            <div><h4>In the redesign.</h4><p>{top.fix}</p></div>
+          </div>
+        </li>;
+      })}
+    </ol>
+  </div>;
 }
 
 /* ───────────── Upgrade grid (Apple: "Worth the upgrade?") ─────────────
