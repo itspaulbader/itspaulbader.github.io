@@ -47,24 +47,22 @@ const topProblems = [
 
 export function AltHeuristicBox() {
   const max = Math.max(...heuristics.map(h => h.count));
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
+  const [all, setAll] = useState(false);
+  const rest = heuristics.filter(h => !topProblems.some(p => p.heuristic === h.name));
+  const restCount = rest.reduce((sum, h) => sum + h.count, 0);
+  const bar = (name: string, count: number) => <>
+    <span className="hr-rank__name">{name}</span>
+    <span className="hr-rank__bar" aria-hidden="true"><i style={{ width: `${(count / max) * 100}%` }}/></span>
+    <strong className="hr-rank__count">{count}</strong>
+  </>;
   return <div className="hr-rank" data-reveal>
     <ol className="hr-rank__list">
-      {heuristics.map((h, i) => {
-        const top = topProblems.find(p => p.heuristic === h.name);
-        const bar = <>
-          <span className="hr-rank__name">{h.name}</span>
-          <span className="hr-rank__bar" aria-hidden="true"><i style={{ width: `${(h.count / max) * 100}%` }}/></span>
-          <strong className="hr-rank__count">{h.count}</strong>
-        </>;
-        if (!top) return <li key={h.name} className="hr-rank__row">
-          <div className="hr-rank__line">{bar}<span className="hr-rank__toggle" aria-hidden="true"/></div>
-          <p className="hr-rank__example">{h.example}.</p>
-        </li>;
+      {topProblems.map((top, i) => {
         const isOpen = open === i;
-        return <li key={h.name} className={`hr-rank__row is-top${isOpen ? ' is-open' : ''}`}>
+        return <li key={top.heuristic} className={`hr-rank__row is-top${isOpen ? ' is-open' : ''}`}>
           <button type="button" className="hr-rank__line" aria-expanded={isOpen} aria-controls={`hr-${i}`} onClick={() => setOpen(isOpen ? null : i)}>
-            {bar}<ChevronDown className="hr-rank__toggle" aria-hidden="true"/>
+            {bar(top.heuristic, top.count)}<ChevronDown className="hr-rank__toggle" aria-hidden="true"/>
           </button>
           <p className="hr-rank__example">{top.title}</p>
           <div id={`hr-${i}`} className="hr-rank__detail" hidden={!isOpen}>
@@ -74,6 +72,15 @@ export function AltHeuristicBox() {
         </li>;
       })}
     </ol>
+    <div className={`hr-rank__rest${all ? ' is-open' : ''}`}>
+      <button type="button" className="hr-rank__more" aria-expanded={all} aria-controls="hr-rest" onClick={() => setAll(!all)}>
+        The other {restCount} issues were spread across {rest.length} more heuristics.
+        <ChevronDown className="hr-rank__toggle" aria-hidden="true"/>
+      </button>
+      <ol id="hr-rest" className="hr-rank__mini" hidden={!all}>
+        {rest.map(h => <li key={h.name}><span>{h.name}</span><strong>{h.count}</strong></li>)}
+      </ol>
+    </div>
   </div>;
 }
 
