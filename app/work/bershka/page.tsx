@@ -76,7 +76,7 @@ export default function BershkaCase() {
         <div className="container"><div className="chapter__panel"><BershkaFlowMap bare/></div></div>
         <ChapterStep id="shoppers" title="One screen, four kinds of user."
           intro={<p className="chapter__step-intro">A self-checkout serves everyone who walks in, and the staff who step in when it can’t. From the shop floor, four groups stood out, each with a different need.</p>}>
-          <div className="container"><AltShopperCards/></div>
+          <div className="container bk-shoppers"><AltShopperCards/></div>
         </ChapterStep>
         <ChapterStep id="heuristics" title="48 issues across 16 screens."
           intro={<p className="chapter__step-intro">I reviewed every screen of the original against Nielsen’s ten usability heuristics. Half of the problems fell into three groups.</p>}>
