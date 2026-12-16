@@ -67,16 +67,15 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
 .case--chapters .bf-map--bare { --background: transparent; }
 
 /* ── Scroll-driven kiosk story ────────────────────────────────
-   The section is tall; inside it the kiosk and an accordion of every step stay pinned.
-   Scrolling advances the accordion and fills the active step's line. */
+   The kiosk sits beside an accordion of every step; on screen, the steps advance on a timer
+   and the active step's line fills. The page scrolls past it like any other section. */
 .kiosk-story {
   --story-top: 88px;
-  position: relative; height: calc(100vh + var(--story-steps) * 55vh);
+  position: relative;
   width: min(1320px, calc(100% - 2 * var(--gutter))); margin-inline: auto;
 }
 .kiosk-story__pin {
-  position: sticky; top: var(--story-top);
-  height: calc(100vh - var(--story-top) - 16px); max-height: 900px;
+  padding-block: 8px;
   display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); column-gap: clamp(28px, 4vw, 64px); align-items: center;
 }
 .kiosk-story__stage { display: grid; gap: 20px; }
@@ -123,9 +122,9 @@ html[data-theme='night'] .ec-bershka .bj-account-description p { color: #404040;
 .kiosk-story__step[data-active='true'] .kiosk-story__line i { width: calc(var(--step-fill, 0) * 100%); }
 
 @media (max-width: 900px) {
-  .kiosk-story { --story-top: 60px; width: 100%; height: calc(100vh + var(--story-steps) * 50vh); }
+  .kiosk-story { width: 100%; }
   .kiosk-story__pin {
-    height: calc(100svh - var(--story-top)); max-height: none;
+    min-height: 0;
     grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-content: start; row-gap: 10px;
     padding: 4px var(--gutter) 12px;
   }
