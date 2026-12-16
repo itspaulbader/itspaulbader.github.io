@@ -43,7 +43,7 @@ export default function GrundfosCase() {
       title="From print to PowerApp."
       deck="For the Leaders Summit, I designed and built a mobile guide that kept the programme up to date and helped attendees find each other."
       image={{ src: '/images/reel/grundfos-guide.webp', mobile: '/images/grundfos-mobile.webp', width: 1200, height: 756, alt: 'Colleague profiles and the summit programme against a mountain backdrop' }}
-      style={{ '--hero-focus': '72% center', '--hero-focus-mobile': 'center bottom' } as React.CSSProperties}/>
+      style={{ '--hero-focus': '72% center' } as React.CSSProperties}/>
 
     <div className="container">
       <dl className="case-facts">
