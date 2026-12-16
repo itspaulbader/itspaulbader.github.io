@@ -728,3 +728,6 @@ html[data-theme=night] body .intro-carousel .music-face.music-introduction {
 .music-play-surface { position: absolute; inset: 0; border-radius: inherit; cursor: pointer; }
 .music-play-surface:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 }
+/* Experience card: a light grey fill so it stands apart from the near-white page, like its solid neighbours. */
+html:not([data-theme=night]) body .intro-carousel .cv-paper { background: #ececf0; border-color: #ececf0; }
+html:not([data-theme=night]) .intro-carousel .cv-paper .career-logo:not(.career-logo-round) { background: #fff; }
