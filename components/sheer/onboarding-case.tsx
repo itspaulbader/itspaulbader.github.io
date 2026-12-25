@@ -16,8 +16,8 @@ export function SheerOnboardingCase() {
     <CaseHero tone="dark" company="Sheer" logo="/images/sheer-icon.jpeg" titleWidth={10}
       title="Getting started with Sheer."
       deck="How two iterations of onboarding led us to rethink the way creators are represented across the platform."
-      image={{ src: '/images/sheer-red-couch.webp', width: 2200, height: 1401, alt: 'Sheer on a laptop resting on a sculptural red couch' }}
-      style={{ '--hero-focus': '70% center', '--hero-focus-mobile': '72% center' } as React.CSSProperties}/>
+      image={{ src: '/images/sheer-red-couch.webp', mobile: '/images/sheer-mobile.png', width: 2200, height: 1401, alt: 'Sheer on a laptop resting on a sculptural red couch' }}
+      style={{ '--hero-focus': '45% center' } as React.CSSProperties}/>
 
     <div className="container">
       <dl className="case-facts">

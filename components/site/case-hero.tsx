@@ -45,7 +45,7 @@ export function CaseHero({ company, logo, title, deck, image, tone, titleWidth =
     style={{ '--hero-title-width': `${titleWidth}ch`, ...style } as CSSProperties}>
     <div ref={frame} className="case-hero__frame">
       <picture className="case-hero__media">
-        {image.mobile && <source media="(max-width: 700px)" srcSet={image.mobile}/>}
+        {image.mobile && <source media="(max-width: 640px), (max-aspect-ratio: 1/1)" srcSet={image.mobile}/>}
         <MediaImage src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high"/>
       </picture>
       <div className="case-hero__copy">
