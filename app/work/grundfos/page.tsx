@@ -58,7 +58,7 @@ export default function GrundfosCase() {
       { title: 'Plans change. Everyone stays up to date.', tone: 'dark', image: '/images/grundfos/highlights/guide-1.webp', alt: 'A room change notification says Partnerships for Impact is now in B4.', place: 'top-left', copyWidth: '100%', focus: '50% 0%' },
       { title: 'A familiar face. Before the first hello.', image: '/images/grundfos/highlights/guide-2.webp', alt: 'A colleague profile with portrait, role and introduction' , focus: '50% 0%', place: 'bottom-right', copyWidth: '34%', tone: 'dark', copyWidthMobile: '55%', focusMobile: '65% 50%' },
       { title: 'The next session. The right place.', image: '/images/grundfos/highlights/guide-3-cut.webp', alt: 'The guide shows a map pin for Poul Due Jensen Academy and its address in Bjerringbro.', place: 'bottom-left', copyWidth: '52%', copyWidthMobile: '87%', focus: '50% 28%', focusMobile: '74% 50%' },
-      { title: 'From paper to pocket.', image: '/images/grundfos/highlights/guide-4.webp', alt: 'The printed programme beside the mobile guide' , place: 'center-left', copyWidth: '40%', copyWidthMobile: '56%', focusMobile: '0% 50%' },
+      { title: 'From paper to pocket.', image: '/images/grundfos/highlights/guide-4.webp', alt: 'The weekly summit schedule with Week selected in the labelled navigation bar.', place: 'center-left', copyWidth: '40%', placeMobile: 'top-left', copyWidthMobile: 'max-content' },
     ]}/>
 
     <Chapter id="structure" eyebrow="Case structure."
