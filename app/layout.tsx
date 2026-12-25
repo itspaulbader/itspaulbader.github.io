@@ -13,7 +13,13 @@ export const metadata: Metadata = {
     description: 'Product, UX/UI and brand design by Paul Bader, Copenhagen.',
     locale: 'en_GB',
   },
-  icons: { icon: '/favicon.svg' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico?v=pb', sizes: '48x48' },
+      { url: '/favicon.svg?v=pb', type: 'image/svg+xml', sizes: 'any' },
+    ],
+    apple: '/apple-touch-icon.png?v=pb',
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
